@@ -13,6 +13,7 @@
     "Bristol Brewhouse"
   ],
   "status": "Open",
+  "capacity": 140,
   "city": "Bristol",
   "area": "Stokes Croft",
   "address": "117-119 Stokes Croft, Bristol BS1 3RW",
@@ -59,6 +60,14 @@
     {
       "title": "Bristol24/7 on The Croft's reopening",
       "url": "https://www.bristol247.com/culture/music/the-croft-gears-up-for-big-opening-weekend/"
+    },
+    {
+      "title": "Music Venue Properties, The Croft (capacity)",
+      "url": "https://www.musicvenueproperties.com/thecroft"
+    },
+    {
+      "title": "The Croft, About (capacity)",
+      "url": "https://www.thecroftbristol.co.uk/about-us"
     }
   ]
 }

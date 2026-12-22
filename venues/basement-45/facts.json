@@ -11,6 +11,7 @@
   "lng": -2.600762,
   "status": "Open",
   "capacity": 300,
+  "capacity_approx": true,
   "room_count": 2,
   "floor_count": 2,
   "genres": [

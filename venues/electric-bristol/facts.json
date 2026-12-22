@@ -15,6 +15,7 @@
   "area": "City centre",
   "address": "15 Nelson Street, Bristol BS1 2JY",
   "capacity": 1800,
+  "capacity_approx": true,
   "floor_count": 3,
   "smoking_area": true,
   "cloakroom": "Paid",

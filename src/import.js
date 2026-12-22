@@ -21,7 +21,7 @@ function venue(s, checked) {
   for (const [key, v] of Object.entries(s.values)) {
     if (!filled(v.value)) continue;
     cite(v);
-    if (v.confidence !== "rumour" && FACT_KEYS.has(key)) facts[key] = v.value;
+    if (v.confidence !== "rumour" && FACT_KEYS.has(key)) { facts[key] = v.value; if (key === "capacity" && v.confidence !== "confirmed") facts.capacity_approx = true; }
     else if (v.confidence !== "rumour" && SCALE_KEYS.has(key)) scales[key.slice(6)] = v.value;
     else extra.push(`- ${v.label ?? label(key)}: ${say(v.value)}${doubt(v)}`);
   }
@@ -32,7 +32,7 @@ function venue(s, checked) {
       if (!filled(v.value)) continue;
       cite(v);
       if (key === "genres_hosted" && v.confidence !== "rumour") v.value.forEach((g) => genres.add(g));
-      else if (["capacity", "ceiling_height", "floor"].includes(key) && v.confidence !== "rumour") room[key] = Array.isArray(v.value) ? v.value.join(", ") : v.value;
+      else if (["capacity", "ceiling_height", "floor"].includes(key) && v.confidence !== "rumour") { room[key] = Array.isArray(v.value) ? v.value.join(", ") : v.value; if (key === "capacity" && v.confidence !== "confirmed") room.capacity_approx = true; }
       else more.push(`- ${v.label ?? label(key)}: ${say(v.value)}${doubt(v)}`);
     }
     room.sound = r.systems.map(systemText).join("; ");
@@ -105,6 +105,7 @@ export function mergeVenue(have, incoming) {
   const facts = { ...base };
   for (const [k, v] of Object.entries(incoming.facts)) {
     if (k === "scales") facts.scales = { ...v, ...base.scales };
+    else if (k === "capacity_approx" && filled(base.capacity)) continue; // the figure already here keeps its own wording
     else if (!filled(facts[k])) facts[k] = v;
   }
   return { ...have, facts, notes: have.notes?.trim() ? have.notes : incoming.notes };

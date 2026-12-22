@@ -1,5 +1,13 @@
 {
   "name": "Clock Factory",
   "type": "Club",
-  "summary": "A two-floor club for drum & bass, garage, and house."
+  "summary": "A two-floor club for drum & bass, garage, and house.",
+  "capacity": 800,
+  "capacity_approx": true,
+  "sources": [
+    {
+      "title": "Skiddle, best clubs in Bristol (capacity)",
+      "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    }
+  ]
 }

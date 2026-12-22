@@ -11,6 +11,8 @@
   "city": "Bristol",
   "area": "Clifton Triangle",
   "status": "Open",
+  "capacity": 150,
+  "capacity_approx": true,
   "address": "7-9 Triangle South, Bristol BS8 1EY",
   "genres": [
     "Pop",
@@ -44,6 +46,9 @@
     {
       "title": "Bristol24/7 on Bristol clubs",
       "url": "https://www.bristol247.com/student/nightlife/crazy-clubs-dazzling-dance-floors/"
+    },
+    {
+      "title": "Capacity: an estimate, as no published figure was found"
     }
   ]
 }

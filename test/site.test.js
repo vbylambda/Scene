@@ -6,7 +6,7 @@ import test from "node:test";
 import { build, loadVenues } from "../src/build.js";
 import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
-import { capacityLine, markdown, venueBody } from "../src/render.js";
+import { capacityLine, capacityText, markdown, numbersBody, venueBody } from "../src/render.js";
 import { slugify } from "../src/schema.js";
 import { layOut, parseWriting, toMarkdown } from "../src/writing.js";
 import { fakeGithub } from "./fake-github.js";
@@ -97,4 +97,22 @@ test("the whole site builds, and every link inside it works", async () => {
     }
     for (const l of links) { assert.ok(l.startsWith("/Scene/"), l); await readFile(join(out, l.slice(7), l.endsWith("/") ? "index.html" : "")); }
   } finally { await rm(out, { recursive: true, force: true }); }
+});
+
+test("an approximate capacity shows as c. everywhere, and still counts as a number", () => {
+  const v = (slug, capacity, capacity_approx) => ({ slug, writing: "", facts: { name: slug, type: "Club", capacity, capacity_approx, rooms: [{ name: "Main", capacity, capacity_approx }, { name: "Bar" }] } });
+  const venues = [v("rough", 1200, true), v("firm", 600)], site = { sections: [] };
+  assert.equal(capacityText(venues[0].facts), "c.\u00a01,200"); assert.equal(capacityText(venues[1].facts), "600");
+  const page = venueBody({ v: venues[0], venues, site, base: "/" });
+  assert.equal(page.split("c.\u00a01,200").length - 1, 3); assert.doesNotMatch(page, /approximate/i);
+  assert.doesNotMatch(venueBody({ v: venues[1], venues, site, base: "/" }), /c\.\u00a0/);
+  const numbers = numbersBody({ venues, base: "/" });
+  assert.match(numbers, /c\.\u00a01,800/); assert.match(numbers, /<b>c\.\u00a01,200<\/b>/); assert.match(numbers, /<b>600<\/b>/); assert.doesNotMatch(numbers, /NaN/);
+});
+
+test("an imported approximate mark never lands on a capacity already here", () => {
+  const [v] = readSceneFile(scene);
+  assert.equal(v.facts.capacity_approx, true);
+  assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Club", summary: "x", capacity: 150 }, notes: "" }, v).facts.capacity_approx, undefined);
+  assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Club", summary: "x" }, notes: "" }, v).facts.capacity_approx, true);
 });

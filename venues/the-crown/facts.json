@@ -1,5 +1,12 @@
 {
   "name": "The Crown",
   "type": "Pub or back room",
-  "summary": "An old city pub with dance music nights in its two-room basement six days a week."
+  "summary": "An old city pub with dance music nights in its two-room basement six days a week.",
+  "capacity": 150,
+  "capacity_approx": true,
+  "sources": [
+    {
+      "title": "Capacity: an estimate, as no published figure was found"
+    }
+  ]
 }

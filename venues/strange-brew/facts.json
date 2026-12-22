@@ -13,6 +13,7 @@
   "area": "City centre",
   "address": "10-12 Fairfax Street, Bristol BS1 3DB",
   "capacity": 330,
+  "capacity_approx": true,
   "room_count": 2,
   "closing_time": "03:00",
   "licensed_until": "03:00",
@@ -27,11 +28,13 @@
     {
       "name": "Main Event Room",
       "capacity": 330,
+      "capacity_approx": true,
       "sound": "d&b audiotechnik"
     },
     {
       "name": "Back Room",
-      "capacity": 200
+      "capacity": 200,
+      "capacity_approx": true
     }
   ],
   "history": [

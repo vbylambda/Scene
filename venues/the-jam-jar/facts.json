@@ -14,6 +14,7 @@
   "address": "Unit 4A, The Old Malt House, Little Ann Street, Bristol BS2 9EB",
   "original_use": "Malthouse",
   "capacity": 185,
+  "capacity_approx": true,
   "genres": [
     "Live bands",
     "Afrobeats & amapiano",
@@ -23,7 +24,8 @@
   "rooms": [
     {
       "name": "Main room",
-      "capacity": 185
+      "capacity": 185,
+      "capacity_approx": true
     }
   ],
   "history": [

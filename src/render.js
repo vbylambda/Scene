@@ -7,6 +7,8 @@ import { countWords, layOut } from "./writing.js";
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const safeLink = (u) => (/^(https?:|mailto:|[/#.]|[\w-]+(\/|$))/i.test(u ?? "") ? u : "#");
 const num = (n) => Number(n).toLocaleString("en-GB");
+/** A capacity as shown on the page: "600", or "c. 600" when it is approximate. Works for a venue or a room. */
+export const capacityText = (x) => `${x.capacity_approx ? "c.\u00a0" : ""}${num(x.capacity)}`;
 const money = (n) => `£${Number.isInteger(Number(n)) ? n : Number(n).toFixed(2)}`;
 const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
 
@@ -88,7 +90,7 @@ export function capacityLine(v, venues) {
 }
 
 const headline = (f) => [
-  [filled(f.capacity) && num(f.capacity), "capacity"], [filled(f.room_count) && num(f.room_count), Number(f.room_count) === 1 ? "room" : "rooms"],
+  [filled(f.capacity) && capacityText(f), "capacity"], [filled(f.room_count) && num(f.room_count), Number(f.room_count) === 1 ? "room" : "rooms"],
   [f.closing_time, "usually closes"], [entry(f), "entry"],
 ].filter(([v]) => filled(v) && v !== false);
 
@@ -106,7 +108,7 @@ function factsPanel(v, venues, base) {
     if (!rows.length) return "";
     const map = g.title === "Where" && filled(facts.lat) && filled(facts.lng)
       ? `<p class="aside-note"><a href="https://www.openstreetmap.org/?mlat=${Number(facts.lat)}&amp;mlon=${Number(facts.lng)}#map=18/${Number(facts.lat)}/${Number(facts.lng)}" rel="noopener">See it on a map</a></p>` : "";
-    return `<section class="facts"><h2>${g.title}</h2><dl>${rows.map((f) => `<div><dt>${f.label}</dt><dd>${f.key === "area" ? `<a href="${base}venues/?area=${encodeURIComponent(facts.area)}">${esc(facts.area)}</a>` : factText(f, facts[f.key])}</dd></div>`).join("")}</dl>${g.title === "The place" && size ? `<p class="aside-note">${size}</p>` : ""}${map}</section>`;
+    return `<section class="facts"><h2>${g.title}</h2><dl>${rows.map((f) => `<div><dt>${f.label}</dt><dd>${f.key === "area" ? `<a href="${base}venues/?area=${encodeURIComponent(facts.area)}">${esc(facts.area)}</a>` : f.key === "capacity" ? capacityText(facts) : factText(f, facts[f.key])}</dd></div>`).join("")}</dl>${g.title === "The place" && size ? `<p class="aside-note">${size}</p>` : ""}${map}</section>`;
   });
   const scales = SCALES.filter((s) => filled(facts.scales?.[s.key]));
   if (scales.length) groups.unshift(`<section class="facts scales"><h2>What it’s like</h2>${scales.map((s) => {
@@ -117,9 +119,9 @@ function factsPanel(v, venues, base) {
 }
 
 const roomsTable = (rooms) => {
-  const cols = [["capacity", "Capacity", num], ["ceiling_height", "Ceiling", (x) => `${num(x)} m`], ["floor", "Floor", esc], ["sound", "Sound system", esc]].filter(([k]) => rooms.some((r) => filled(r[k])));
+  const cols = [["capacity", "Capacity", (_, r) => capacityText(r)], ["ceiling_height", "Ceiling", (x) => `${num(x)} m`], ["floor", "Floor", esc], ["sound", "Sound system", esc]].filter(([k]) => rooms.some((r) => filled(r[k])));
   if (!cols.length && rooms.length < 2) return "";
-  return `<div class="scroll"><table><thead><tr><th>Room</th>${cols.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rooms.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${cols.map(([k, , show]) => `<td>${filled(r[k]) ? show(r[k]) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="scroll"><table><thead><tr><th>Room</th>${cols.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rooms.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${cols.map(([k, , show]) => `<td>${filled(r[k]) ? show(r[k], r) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 };
 
 /** photoUrl turns a photo's file name into an address; the editor passes its own for photos not yet published. */
@@ -161,7 +163,7 @@ const row = (v, site, base) => {
   const find = [f.name, f.summary, f.area, f.address, ...(f.former_names ?? []), ...(f.nicknames ?? []), ...(f.tags ?? []), ...(f.genres ?? [])].filter(Boolean).join(" ").toLowerCase();
   return `<li class="row stock-${TYPES[f.type]}" data-find="${esc(find)}" data-type="${esc([f.type, ...(f.other_types ?? [])].join("|"))}" data-area="${esc(f.area ?? "")}" data-music="${esc((f.genres ?? []).join("|"))}" data-name="${esc(f.name)}" data-capacity="${esc(f.capacity ?? "")}" data-gone="${GONE.includes(f.status)}">
 <a href="${base}venues/${v.slug}/"><span class="row-name">${esc(f.name)}</span>${f.summary ? `<span class="row-sum">${esc(f.summary)}</span>` : ""}</a>
-<span class="row-type">${esc(f.type)}${f.status && f.status !== "Open" ? `, ${esc(f.status.toLowerCase())}` : ""}</span><span class="row-area">${esc(f.area ?? "")}</span><span class="row-cap">${f.capacity ? `${num(f.capacity)}<small> cap.</small>` : ""}</span>
+<span class="row-type">${esc(f.type)}${f.status && f.status !== "Open" ? `, ${esc(f.status.toLowerCase())}` : ""}</span><span class="row-area">${esc(f.area ?? "")}</span><span class="row-cap">${f.capacity ? `${capacityText(f)}<small> cap.</small>` : ""}</span>
 <span class="row-words" data-owner hidden>${n ? plural(n, "word") : "Not written yet"}</span></li>`;
 };
 
@@ -200,26 +202,27 @@ const proseBlock = (text, base, name, prompt) => {
 export const aboutBody = ({ base, text }) => `<div class="wide top"><h1>About</h1>${editLink(base, "page=about")}</div>
 ${proseBlock(text, base, "about", "Say who writes this, how you choose venues, and how to get in touch.")}`;
 
-const bars = (title, list, note, of = Math.max(...list.map(([, n]) => n))) => `<section class="chart"><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}<table class="bars"><tbody>${list.map(([l, n, href]) => `<tr><th scope="row">${href ? `<a href="${esc(href)}">${esc(l)}</a>` : esc(l)}</th><td><span class="bar" style="width:${(n / of) * 100}%"></span><b>${num(n)}</b></td></tr>`).join("")}</tbody></table></section>`;
+const bars = (title, list, note, of = Math.max(...list.map(([, n]) => n))) => `<section class="chart"><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}<table class="bars"><tbody>${list.map(([l, n, href, shown = num(n)]) => `<tr><th scope="row">${href ? `<a href="${esc(href)}">${esc(l)}</a>` : esc(l)}</th><td><span class="bar" style="width:${(n / of) * 100}%"></span><b>${shown}</b></td></tr>`).join("")}</tbody></table></section>`;
 
 export function numbersBody({ venues, base }) {
   const live = venues.filter((v) => !GONE.includes(v.facts.status)), all = live.length;
   const known = (key) => live.filter((v) => filled(v.facts[key]));
   const sized = known("capacity").sort((a, b) => b.facts.capacity - a.facts.capacity);
+  const approx = sized.some((v) => v.facts.capacity_approx), total = (n) => capacityText({ capacity: n, capacity_approx: approx });
   const mid = (l) => (l.length % 2 ? l[(l.length - 1) / 2] : Math.round((l[l.length / 2 - 1] + l[l.length / 2]) / 2));
   const closes = known("closing_time").filter((v) => /^\d\d:\d\d$/.test(v.facts.closing_time));
   // Clubs' clocks start in the evening, so 01:00 comes after 23:00.
   const late = (t) => (Number(t.slice(0, 2)) + 12) % 24;
   const yes = [["step_free", "Step-free entry"], ["accessible_toilets", "Accessible toilets"], ["seating", "Seating"], ["smoking_area", "Smoking area"], ["yard", "Yard"], ["terrace", "Terrace"]].filter(([k]) => known(k).length);
   const to = (q, x) => `${base}venues/?${q}=${encodeURIComponent(x)}`;
-  const tiles = [[num(all), all === venues.length ? "venues" : `venues still going, and ${venues.length - all} gone`], sized.length && [num(sized.reduce((n, v) => n + v.facts.capacity, 0)), `people, if the ${sized.length} with a known capacity all filled up`], sized.length && [num(mid(sized.map((v) => v.facts.capacity))), "typical (median) capacity"]].filter(Boolean);
+  const tiles = [[num(all), all === venues.length ? "venues" : `venues still going, and ${venues.length - all} gone`], sized.length && [total(sized.reduce((n, v) => n + v.facts.capacity, 0)), `people, if the ${sized.length} with a known capacity all filled up`], sized.length && [total(mid(sized.map((v) => v.facts.capacity))), "typical (median) capacity"]].filter(Boolean);
   return `<div class="wide top"><h1>Numbers</h1></div>
 <p class="wide lede">Counted from the facts on each venue’s page. Blanks are left out, never counted as a no.</p>
 <dl class="wide headline big">${tiles.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join("")}</dl>
 <div class="wide charts">
 ${bars("Venues by type", tally(live.map((v) => v.facts.type)).map(([t, n]) => [t, n, to("type", t)]))}
 ${bars("Venues by area", tally(known("area").map((v) => v.facts.area)).map(([a, n]) => [a, n, to("area", a)]))}
-${sized.length ? bars("Capacity", sized.map((v) => [v.facts.name, v.facts.capacity, `${base}venues/${v.slug}/`]), `Known for ${sized.length} of ${all}.`) : ""}
+${sized.length ? bars("Capacity", sized.map((v) => [v.facts.name, v.facts.capacity, `${base}venues/${v.slug}/`, capacityText(v.facts)]), `Known for ${sized.length} of ${all}.${approx ? " “c.” marks an approximate figure." : ""}`) : ""}
 ${known("genres").length ? bars("Music", tally(live.flatMap((v) => v.facts.genres ?? [])).map(([g, n]) => [g, n, to("music", g)]), `Venues where you can hear each kind. Known for ${known("genres").length} of ${all}.`) : ""}
 ${closes.length ? bars("Usual closing time", tally(closes.map((v) => v.facts.closing_time)).sort((a, b) => late(a[0]) - late(b[0]) || a[0].localeCompare(b[0])), `Known for ${closes.length} of ${all}.`) : ""}
 ${yes.length ? `<section class="chart"><h2>Has it got…</h2><p>Out of ${all} venues. “Not known” means nobody has checked yet.</p><div class="scroll"><table class="has"><thead><tr><th></th><th>Yes</th><th>No</th><th>Not known</th></tr></thead><tbody>${yes.map(([k, l]) => { const y = known(k).filter((v) => v.facts[k] === true).length, n = known(k).length - y; return `<tr><th scope="row">${l}</th><td>${y}</td><td>${n}</td><td>${all - y - n}</td></tr>`; }).join("")}</tbody></table></div></section>` : ""}

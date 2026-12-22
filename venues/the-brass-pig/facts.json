@@ -10,6 +10,7 @@
   "area": "Clifton Triangle",
   "address": "1 Clifton Heights, 45 Triangle West, Bristol BS8 1EJ",
   "capacity": 700,
+  "capacity_approx": true,
   "floor_count": 2,
   "smoking_area": true,
   "terrace": true,

@@ -29,7 +29,8 @@
   "rooms": [
     {
       "name": "Attic Bar",
-      "capacity": 240
+      "capacity": 240,
+      "capacity_approx": true
     },
     {
       "name": "Pub"

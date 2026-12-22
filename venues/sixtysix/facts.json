@@ -2,6 +2,8 @@
   "name": "SIXTYSIX",
   "type": "Club",
   "summary": "An underground house, garage, and disco club on the Triangle.",
+  "capacity": 200,
+  "capacity_approx": true,
   "lat": 51.457181,
   "lng": -2.607471,
   "checked": "2026-12-22",
@@ -26,6 +28,9 @@
     {
       "title": "Rave Essentials, SIXTYSIX Bristol events",
       "url": "https://raveessentials.co.uk/clubs/sixtysix-bristol-bristol/"
+    },
+    {
+      "title": "Capacity: an estimate"
     }
   ]
 }

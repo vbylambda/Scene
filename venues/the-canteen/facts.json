@@ -6,6 +6,8 @@
   "lng": -2.589727,
   "checked": "2026-12-22",
   "status": "Open",
+  "capacity": 120,
+  "capacity_approx": true,
   "city": "Bristol",
   "area": "Stokes Croft",
   "address": "Hamilton House, 80 Stokes Croft, Bristol BS1 3QY",
@@ -39,6 +41,10 @@
     {
       "title": "CAMRA, Canteen",
       "url": "https://camra.org.uk/index.php/pubs/canteen-bristol-114560"
+    },
+    {
+      "title": "GigXchange, The Canteen (capacity)",
+      "url": "https://gigxchange.app/gigs/venues/bristol/the-canteen"
     }
   ]
 }

@@ -17,6 +17,7 @@
   "address": "45 Feeder Road, Bristol BS2 0SE",
   "original_use": "Warehouse",
   "capacity": 5000,
+  "capacity_approx": true,
   "room_count": 2,
   "yard": true,
   "step_free": true,

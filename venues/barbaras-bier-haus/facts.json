@@ -31,15 +31,18 @@
   "rooms": [
     {
       "name": "Bar 1",
-      "capacity": 300
+      "capacity": 300,
+      "capacity_approx": true
     },
     {
       "name": "Bar 2",
-      "capacity": 450
+      "capacity": 450,
+      "capacity_approx": true
     },
     {
       "name": "Karaoke Room",
-      "capacity": 40
+      "capacity": 40,
+      "capacity_approx": true
     }
   ],
   "sources": [

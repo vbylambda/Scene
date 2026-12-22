@@ -13,6 +13,7 @@
   "area": "Clifton Triangle",
   "address": "38-40 Triangle West, Bristol BS8 1ER",
   "capacity": 380,
+  "capacity_approx": true,
   "closing_time": "04:00",
   "entry_min": 0,
   "drink_price": "Cheap",
@@ -24,7 +25,8 @@
   "rooms": [
     {
       "name": "Main room",
-      "capacity": 380
+      "capacity": 380,
+      "capacity_approx": true
     }
   ],
   "history": [
@@ -45,6 +47,10 @@
     {
       "title": "Skiddle, best student bars and clubs in Bristol",
       "url": "https://www.skiddle.com/news/all/The-best-student-bars-and-clubs-in-Bristol/56506/"
+    },
+    {
+      "title": "Tagvenue, Daisy’s (capacity)",
+      "url": "https://www.tagvenue.com/venues/bristol/61266/daisy-s-bristol"
     }
   ]
 }

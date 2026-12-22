@@ -9,6 +9,8 @@
   "lat": 51.461748,
   "lng": -2.579361,
   "status": "Occasional",
+  "capacity": 1800,
+  "capacity_approx": true,
   "room_count": 4,
   "genres": [
     "Drum & bass",
@@ -34,6 +36,10 @@
     {
       "title": "Headfirst, The Boxing Gym venue page",
       "url": "https://www.headfirstbristol.co.uk/whats-on/the-boxing-gym"
+    },
+    {
+      "title": "Skiddle, The Boxing Gym (capacity)",
+      "url": "https://www.skiddle.com/venues/121235/"
     }
   ]
 }

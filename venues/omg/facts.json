@@ -1,5 +1,12 @@
 {
   "name": "OMG",
   "type": "Club",
-  "summary": "A late-night student and gay club with drag shows, podiums, and a cage."
+  "summary": "A late-night student and gay club with drag shows, podiums, and a cage.",
+  "capacity": 1200,
+  "capacity_approx": true,
+  "sources": [
+    {
+      "title": "Capacity: an estimate, as no published figure was found"
+    }
+  ]
 }

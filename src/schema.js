@@ -26,7 +26,7 @@ export const FACT_GROUPS = [
   ] },
   { title: "The place", fields: [
     f("status", "Status", "choice", { options: STATUSES, strict: true }),
-    f("capacity", "Capacity", "number"), f("room_count", "Rooms", "number"), f("floor_count", "Floors", "number"),
+    f("capacity", "Capacity", "number"), f("capacity_approx", "Capacity is approximate (shown as “c.”)", "yesno", { hidden: true }), f("room_count", "Rooms", "number"), f("floor_count", "Floors", "number"),
     f("genres", "Music", "list", { options: GENRES }),
     f("other_types", "Also a", "list", { options: Object.keys(TYPES) }),
     f("former_names", "Formerly", "list"), f("nicknames", "Also known as", "list"),
@@ -76,7 +76,7 @@ export const SCALES = [
 
 // Lists with several boxes per line.
 export const TABLES = {
-  rooms: { title: "Rooms", add: "Add a room", cols: [f("name", "Room"), f("capacity", "Capacity", "number"), f("ceiling_height", "Ceiling, m", "number"), f("floor", "Floor"), f("sound", "Sound system")] },
+  rooms: { title: "Rooms", add: "Add a room", cols: [f("name", "Room"), f("capacity", "Capacity", "number"), f("capacity_approx", "Approximate?", "yesno"), f("ceiling_height", "Ceiling, m", "number"), f("floor", "Floor"), f("sound", "Sound system")] },
   history: { title: "History", add: "Add a date", cols: [f("date", "When"), f("title", "What happened")] },
   sources: { title: "Sources", add: "Add a source", cols: [f("title", "Name"), f("url", "Link")] },
 };

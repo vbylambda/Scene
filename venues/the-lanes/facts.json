@@ -11,6 +11,7 @@
   "address": "22 Nelson Street, Bristol BS1 2LE",
   "original_use": "Unemployment benefit office",
   "capacity": 500,
+  "capacity_approx": true,
   "yard": true,
   "closing_time": "03:00",
   "entry_min": 0,

@@ -17,6 +17,7 @@
   ],
   "original_use": "Sawmill and timber yard",
   "capacity": 4000,
+  "capacity_approx": true,
   "yard": true,
   "outdoor_music": true,
   "step_free": true,

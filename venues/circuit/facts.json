@@ -1,5 +1,13 @@
 {
   "name": "Circuit",
   "type": "Club",
-  "summary": "A mainstream club in part of the old Pryzm building."
+  "summary": "A mainstream club in part of the old Pryzm building.",
+  "capacity": 1250,
+  "capacity_approx": true,
+  "sources": [
+    {
+      "title": "Tagvenue, Circuit Bristol (capacity: its four spaces added together)",
+      "url": "https://www.tagvenue.com/venues/bristol/25395/pryzm-bristol-2"
+    }
+  ]
 }

@@ -6,6 +6,8 @@
   "lng": -2.593105,
   "checked": "2026-12-22",
   "status": "Open",
+  "capacity": 40,
+  "capacity_approx": true,
   "city": "Bristol",
   "area": "Old City",
   "address": "7-9 St Nicholas Street, Bristol BS1 1UE",
@@ -23,7 +25,9 @@
       "name": "Upstairs stage"
     },
     {
-      "name": "Basement"
+      "name": "Basement",
+      "capacity": 40,
+      "capacity_approx": true
     }
   ],
   "history": [
@@ -48,6 +52,10 @@
     {
       "title": "Headfirst, The Mothers Ruin venue page",
       "url": "https://www.headfirstbristol.co.uk/whats-on/mothers-ruin"
+    },
+    {
+      "title": "Ents24, The Mothers’ Ruin (capacity of the basement)",
+      "url": "https://blog.ents24.com/the-mothers-ruin/"
     }
   ]
 }

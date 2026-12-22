@@ -9,6 +9,8 @@
     "Cosies Wine Bar"
   ],
   "status": "Open",
+  "capacity": 80,
+  "capacity_approx": true,
   "city": "Bristol",
   "area": "St Pauls",
   "address": "34 Portland Square, Bristol BS2 8RG",
@@ -48,6 +50,9 @@
     {
       "title": "Bristol24/7 on Cosies at 40",
       "url": "https://www.bristol247.com/culture/clubs/cosies-celebrate-40th-anniversary/"
+    },
+    {
+      "title": "Capacity: an estimate"
     }
   ]
 }
