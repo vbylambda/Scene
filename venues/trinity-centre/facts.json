@@ -2,19 +2,20 @@
   "name": "Trinity Centre",
   "type": "Arts space",
   "summary": "A converted church hosting gigs and dance music nights.",
+  "checked": "2026-12-22",
+  "address": "Trinity Road, Bristol BS2 0NW",
+  "city": "Bristol",
   "lat": 51.458642,
   "lng": -2.5764,
-  "checked": "2026-12-22",
   "status": "Open",
-  "city": "Bristol",
-  "address": "Trinity Road, Bristol BS2 0NW",
-  "original_use": "Church",
-  "listed": "Grade II*",
+  "capacity": 600,
   "genres": [
     "Dub & reggae",
     "Jungle",
     "Live bands"
   ],
+  "original_use": "Church",
+  "listed": "Grade II*",
   "rooms": [
     {
       "name": "Main Hall",
