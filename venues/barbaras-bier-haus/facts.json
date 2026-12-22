@@ -1,32 +1,33 @@
 {
   "name": "Barbara's Bier Haus",
   "type": "Club",
+  "summary": "An après-ski party bar with beer towers, a dance floor, and karaoke",
+  "checked": "2026-12-22",
+  "address": "Barbara's Bier Haus, Canon's Road, Bristol BS1 5UH (part of The South Buildings)",
+  "area": "Harbourside",
+  "city": "Bristol",
   "lat": 51.450853,
   "lng": -2.598378,
-  "checked": "2026-12-22",
-  "nicknames": [
-    "Barbara's"
-  ],
   "status": "Open",
-  "city": "Bristol",
-  "area": "Harbourside",
-  "address": "Barbara's Bier Haus, Canon's Road, Bristol BS1 5UH (part of The South Buildings)",
   "room_count": 3,
   "floor_count": 2,
-  "smoking_area": true,
-  "terrace": true,
-  "closing_time": "03:00",
-  "licensed_until": "03:00",
-  "drink_price": "Fair",
-  "step_free": true,
-  "seating": true,
-  "late_food": "Pizza at the bar",
   "genres": [
     "Pop",
     "Live bands",
     "Hip-hop",
     "R&B"
   ],
+  "nicknames": [
+    "Barbara's"
+  ],
+  "closing_time": "03:00",
+  "licensed_until": "03:00",
+  "drink_price": "Fair",
+  "smoking_area": true,
+  "terrace": true,
+  "step_free": true,
+  "seating": true,
+  "late_food": "Pizza at the bar",
   "rooms": [
     {
       "name": "Bar 1",
