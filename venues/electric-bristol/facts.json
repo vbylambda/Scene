@@ -1,6 +1,7 @@
 {
   "name": "Electric Bristol",
   "type": "Club",
+  "summary": "A large events venue, hosting club nights, concerts, and gigs.",
   "lat": 51.456675,
   "lng": -2.592164,
   "checked": "2026-12-22",

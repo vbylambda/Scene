@@ -1,6 +1,7 @@
 {
   "name": "The Love Inn",
   "type": "Pub or back room",
+  "summary": "A small Stokes Croft pub with DJs until late.",
   "lat": 51.463178,
   "lng": -2.589823,
   "checked": "2026-12-22",

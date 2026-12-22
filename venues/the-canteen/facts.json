@@ -1,6 +1,7 @@
 {
   "name": "The Canteen",
   "type": "Pub or back room",
+  "summary": "A Stokes Croft bar with live music most nights.",
   "lat": 51.462779,
   "lng": -2.589727,
   "checked": "2026-12-22",

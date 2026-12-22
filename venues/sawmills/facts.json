@@ -1,6 +1,7 @@
 {
   "name": "Sawmills",
   "type": "Warehouse",
+  "summary": "A large temporary rave venue in an old sawmill that is due for demolition.",
   "tags": [
     "industrial"
   ],

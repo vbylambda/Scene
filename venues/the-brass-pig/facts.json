@@ -1,6 +1,7 @@
 {
   "name": "The Brass Pig",
   "type": "Club",
+  "summary": "A two-floor bar and student club with a balcony terrace.",
   "lat": 51.456263,
   "lng": -2.608229,
   "checked": "2026-12-22",

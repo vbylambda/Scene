@@ -1,6 +1,7 @@
 {
   "name": "The Lanes",
   "type": "Club",
+  "summary": "A bowling alley and karaoke bar, with its own varied club nights.",
   "lat": 51.456536,
   "lng": -2.593248,
   "checked": "2026-12-22",

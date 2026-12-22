@@ -1,6 +1,7 @@
 {
   "name": "DOCUMENT",
   "type": "Warehouse",
+  "summary": "A former document store hosting occasional large raves.",
   "tags": [
     "industrial"
   ],

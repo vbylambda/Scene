@@ -1,6 +1,7 @@
 {
   "name": "La Rocca",
   "type": "Club",
+  "summary": "A basement club on the Triangle, popular with students.",
   "lat": 51.456184,
   "lng": -2.607285,
   "checked": "2026-12-22",
