@@ -6,7 +6,7 @@
   "lng": -2.593105,
   "checked": "2026-12-22",
   "status": "Open",
-  "capacity": 40,
+  "capacity": 50,
   "city": "Bristol",
   "area": "Old City",
   "address": "7-9 St Nicholas Street, Bristol BS1 1UE",
@@ -57,12 +57,16 @@
       "url": "https://www.headfirstbristol.co.uk/whats-on/mothers-ruin"
     },
     {
-      "title": "Ents24, The Mothers’ Ruin (capacity of the basement)",
+      "title": "Ents24, The Mothers’ Ruin",
       "url": "https://blog.ents24.com/the-mothers-ruin/"
     },
     {
       "title": "The Mothers' Ruin, FAQs",
       "url": "https://www.mothersruinbristol.co.uk/faqs"
+    },
+    {
+      "title": "The Mothers' Ruin, The Rathouse (capacity of the basement)",
+      "url": "https://www.mothersruinbristol.co.uk/rathouse"
     }
   ]
 }

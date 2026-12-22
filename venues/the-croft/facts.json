@@ -19,7 +19,7 @@
   "address": "117-119 Stokes Croft, Bristol BS1 3RW",
   "room_count": 2,
   "closing_time": "03:00",
-  "step_free": true,
+  "step_free": false,
   "accessible_toilets": true,
   "seating": true,
   "genres": [

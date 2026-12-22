@@ -17,7 +17,7 @@
   "material": [
     "Stone"
   ],
-  "capacity": 400,
+  "capacity": 330,
   "closing_time": "04:00",
   "accessible_toilets": true,
   "genres": [
@@ -38,7 +38,8 @@
   "rooms": [
     {
       "name": "Tunnels",
-      "capacity": 400
+      "capacity": 330,
+      "capacity_approx": true
     }
   ],
   "website": "https://www.locoklub.com/",
@@ -69,12 +70,16 @@
       "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
     },
     {
-      "title": "The Loco Klub, spaces to hire, from a test copy of its website (capacity)",
+      "title": "The Loco Klub, spaces to hire, from a test copy of its website",
       "url": "https://locoklub.dev.docandtee.com/?p=198"
     },
     {
       "title": "The Loco Klub, About and FAQs",
       "url": "https://www.locoklub.com/about/"
+    },
+    {
+      "title": "Capacity: an estimate"
     }
-  ]
+  ],
+  "capacity_approx": true
 }

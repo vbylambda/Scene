@@ -2,7 +2,7 @@
   "name": "Clock Factory",
   "type": "Club",
   "summary": "A two-floor club for drum & bass, garage, and house.",
-  "capacity": 800,
+  "capacity": 700,
   "closing_time": "03:00",
   "last_entry": "00:00",
   "entry_min": 0,
@@ -41,7 +41,7 @@
   "checked": "2026-12-22",
   "sources": [
     {
-      "title": "Skiddle, best clubs in Bristol (capacity)",
+      "title": "Skiddle, best clubs in Bristol",
       "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
     },
     {
@@ -67,6 +67,10 @@
     {
       "title": "Ticket Fairy, Clock Factory",
       "url": "https://www.ticketfairy.com/events-in-bristol/clock-factory"
+    },
+    {
+      "title": "Headfirst, Clock Factory venue page (capacity)",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/clock-factory"
     }
   ]
 }
