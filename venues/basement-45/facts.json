@@ -1,16 +1,26 @@
 {
   "name": "Basement 45",
   "type": "Basement",
+  "summary": "A city centre basement club known for supporting grassroots dance music.",
+  "checked": "2026-12-22",
+  "address": "8 Frogmore Street, Bristol BS1 5NA",
+  "area": "City centre",
+  "city": "Bristol",
+  "website": "https://www.basement45.co.uk/",
   "lat": 51.453609,
   "lng": -2.600762,
-  "checked": "2026-12-22",
   "status": "Open",
-  "city": "Bristol",
-  "area": "City centre",
-  "address": "8 Frogmore Street, Bristol BS1 5NA",
   "capacity": 300,
   "room_count": 2,
-  "seating": true,
+  "floor_count": 2,
+  "genres": [
+    "Drum & bass",
+    "Dubstep",
+    "Garage",
+    "Techno",
+    "House",
+    "Pop"
+  ],
   "former_names": [
     "Mandrake"
   ],
@@ -20,13 +30,7 @@
   ],
   "closing_time": "04:00",
   "drink_price": "Cheap",
-  "genres": [
-    "Drum & bass",
-    "Dubstep",
-    "Garage",
-    "Techno",
-    "House"
-  ],
+  "seating": true,
   "rooms": [
     {
       "name": "Main room"
