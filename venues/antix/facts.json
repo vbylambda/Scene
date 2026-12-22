@@ -1,21 +1,29 @@
 {
   "name": "Antix",
-  "type": "Pub or back room",
+  "type": "Club",
+  "checked": "2026-12-22",
+  "address": "44 Park Street, Bristol BS1 5JG",
+  "area": "Park Street",
+  "city": "Bristol",
+  "website": "barantix.com",
   "lat": 51.454288,
   "lng": -2.602326,
-  "checked": "2026-12-22",
-  "city": "Bristol",
-  "area": "Park Street",
-  "address": "44 Park Street, Bristol BS1 5JG",
-  "closing_time": "06:00",
-  "drink_price": "Fair",
   "status": "Open",
-  "entry_min": 0,
+  "capacity": 150,
+  "room_count": 1,
+  "floor_count": 1,
   "genres": [
     "House",
     "R&B",
     "Pop"
   ],
+  "other_types": [
+    "Bar"
+  ],
+  "closing_time": "06:00",
+  "entry_min": 0,
+  "entry_max": 8,
+  "smoking_area": true,
   "sources": [
     {
       "title": "Nightflow, Antix",
@@ -28,6 +36,10 @@
     {
       "title": "Antix, official site",
       "url": "https://barantix.com/"
+    },
+    {
+      "title": "Headbox, Antix",
+      "url": "https://www.headbox.com/spaces/43398-book-antix-antix-bristol"
     }
   ]
 }
