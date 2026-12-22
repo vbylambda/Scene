@@ -17,8 +17,7 @@
   "address": "30 Pennywell Road, Bristol BS5 0TH",
   "original_use": "Document storage",
   "era": "1970s–1990s",
-  "capacity": 3000,
-  "capacity_approx": true,
+  "capacity": 3200,
   "yard": true,
   "step_free": true,
   "lift": true,
@@ -37,8 +36,7 @@
     },
     {
       "name": "Yard",
-      "capacity": 100,
-      "capacity_approx": true
+      "capacity": 100
     }
   ],
   "history": [
@@ -63,6 +61,9 @@
     {
       "title": "Tagvenue, DOCUMENT",
       "url": "https://tagvenue.com/venues/bristol/42589/document"
+    },
+    {
+      "title": "Capacity: an estimate"
     }
   ]
 }

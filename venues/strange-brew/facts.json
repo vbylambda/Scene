@@ -10,7 +10,6 @@
   "lng": -2.592634,
   "status": "Open",
   "capacity": 330,
-  "capacity_approx": false,
   "room_count": 2,
   "genres": [
     "Experimental",
@@ -28,13 +27,11 @@
     {
       "name": "Main Event Room",
       "capacity": 330,
-      "capacity_approx": true,
       "sound": "d&b audiotechnik"
     },
     {
       "name": "Back Room",
-      "capacity": 200,
-      "capacity_approx": true
+      "capacity": 200
     }
   ],
   "history": [

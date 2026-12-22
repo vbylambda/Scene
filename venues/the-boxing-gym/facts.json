@@ -10,7 +10,6 @@
   "lng": -2.579361,
   "status": "Occasional",
   "capacity": 1800,
-  "capacity_approx": true,
   "room_count": 4,
   "genres": [
     "Drum & bass",
@@ -31,8 +30,7 @@
   "rooms": [
     {
       "name": "Outdoor area",
-      "capacity": 1200,
-      "capacity_approx": true
+      "capacity": 1200
     }
   ],
   "sources": [

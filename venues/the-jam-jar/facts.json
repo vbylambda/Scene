@@ -13,7 +13,7 @@
   "area": "St Jude's",
   "address": "Unit 4A, The Old Malt House, Little Ann Street, Bristol BS2 9EB",
   "original_use": "Malthouse",
-  "capacity": 185,
+  "capacity": 220,
   "capacity_approx": true,
   "genres": [
     "Live bands",
@@ -24,7 +24,7 @@
   "rooms": [
     {
       "name": "Main room",
-      "capacity": 185,
+      "capacity": 220,
       "capacity_approx": true
     }
   ],
@@ -46,6 +46,9 @@
     {
       "title": "Bristol24/7, The Jam Jar",
       "url": "https://www.bristol247.com/culture/music/venue-of-the-month-the-jam-jar/"
+    },
+    {
+      "title": "Capacity: an estimate"
     }
   ]
 }

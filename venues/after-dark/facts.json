@@ -12,7 +12,6 @@
   "lng": -2.595805,
   "status": "Open",
   "capacity": 180,
-  "capacity_approx": true,
   "room_count": 1,
   "floor_count": 1,
   "genres": [
@@ -29,7 +28,6 @@
     {
       "name": "Main room",
       "capacity": 180,
-      "capacity_approx": true,
       "sound": "Martin Audio"
     }
   ],

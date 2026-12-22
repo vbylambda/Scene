@@ -13,8 +13,7 @@
   "city": "Bristol",
   "area": "Stokes Croft",
   "address": "84 Stokes Croft, Bristol BS1 3QY",
-  "capacity": 175,
-  "capacity_approx": true,
+  "capacity": 200,
   "closing_time": "04:00",
   "drink_price": "Fair",
   "seating": true,
@@ -27,8 +26,7 @@
   "rooms": [
     {
       "name": "Main room",
-      "capacity": 175,
-      "capacity_approx": true
+      "capacity": 200
     }
   ],
   "history": [
@@ -57,6 +55,9 @@
     {
       "title": "Stamp The Wax on The Love Inn",
       "url": "https://www.stampthewax.com/?p=27872"
+    },
+    {
+      "title": "Capacity: an estimate"
     }
   ]
 }

@@ -18,7 +18,6 @@
     "Stone"
   ],
   "capacity": 400,
-  "capacity_approx": true,
   "closing_time": "04:00",
   "accessible_toilets": true,
   "genres": [
@@ -33,8 +32,7 @@
   "rooms": [
     {
       "name": "Tunnels",
-      "capacity": 400,
-      "capacity_approx": true
+      "capacity": 400
     }
   ],
   "sources": [

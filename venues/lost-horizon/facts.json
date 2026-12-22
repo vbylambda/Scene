@@ -13,7 +13,6 @@
   "area": "St Jude's",
   "address": "1-3 Elton Street, Bristol BS2 9EH",
   "capacity": 350,
-  "capacity_approx": true,
   "yard": true,
   "closing_time": "04:00",
   "step_free": true,
@@ -29,8 +28,7 @@
   "rooms": [
     {
       "name": "Main room",
-      "capacity": 350,
-      "capacity_approx": true
+      "capacity": 350
     }
   ],
   "history": [
