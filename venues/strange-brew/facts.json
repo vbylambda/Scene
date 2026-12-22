@@ -2,21 +2,16 @@
   "name": "Strange Brew",
   "type": "Arts space",
   "summary": "A DIY arts space for gigs, club nights, and exhibitions.",
-  "tags": [
-    "DIY"
-  ],
+  "checked": "2026-12-22",
+  "address": "10-12 Fairfax Street, Bristol BS1 3DB",
+  "area": "City centre",
+  "city": "Bristol",
   "lat": 51.456304,
   "lng": -2.592634,
-  "checked": "2026-12-22",
   "status": "Open",
-  "city": "Bristol",
-  "area": "City centre",
-  "address": "10-12 Fairfax Street, Bristol BS1 3DB",
   "capacity": 330,
-  "capacity_approx": true,
+  "capacity_approx": false,
   "room_count": 2,
-  "closing_time": "03:00",
-  "licensed_until": "03:00",
   "genres": [
     "Experimental",
     "Disco",
@@ -24,6 +19,11 @@
     "Techno",
     "Live bands"
   ],
+  "tags": [
+    "DIY"
+  ],
+  "closing_time": "03:00",
+  "licensed_until": "03:00",
   "rooms": [
     {
       "name": "Main Event Room",
