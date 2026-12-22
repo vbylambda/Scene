@@ -1,23 +1,29 @@
 {
   "name": "After Dark",
   "type": "Basement",
+  "summary": "An intimate dance music venue in Bristol's old city.",
+  "updated": "2026-12-22T18:18:40",
+  "checked": "2026-12-22",
+  "address": "Crusader House, 12 St Stephen's Street, Bristol BS1 1EL",
+  "area": "Old City",
+  "city": "Bristol",
+  "website": "https://www.afterdarkbristol.co.uk/",
   "lat": 51.454418,
   "lng": -2.595805,
-  "checked": "2026-12-22",
-  "former_names": [
-    "Death Disco"
-  ],
   "status": "Open",
-  "city": "Bristol",
-  "area": "Old City",
-  "address": "Crusader House, 12 St Stephen's Street, Bristol BS1 1EL",
   "capacity": 180,
-  "closing_time": "04:00",
-  "step_free": false,
+  "room_count": 1,
+  "floor_count": 1,
   "genres": [
     "House",
     "Garage"
   ],
+  "former_names": [
+    "Death Disco"
+  ],
+  "closing_time": "03:00",
+  "entry_min": 0,
+  "step_free": false,
   "rooms": [
     {
       "name": "Main room",

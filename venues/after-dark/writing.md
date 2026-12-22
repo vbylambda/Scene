@@ -32,7 +32,7 @@
 
 ## Outside
 
-<!-- Smoking area, terrace or yard. Is there cover, is there music, can you hear yourself talk? -->
+Uncovered smoking area on the street.
 
 ## Access and welfare
 
