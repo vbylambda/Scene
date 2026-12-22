@@ -28,6 +28,13 @@
   ],
   "original_use": "Gym and youth centre",
   "yard": true,
+  "rooms": [
+    {
+      "name": "Outdoor area",
+      "capacity": 1200,
+      "capacity_approx": true
+    }
+  ],
   "sources": [
     {
       "title": "Bristol24/7 student guide to clubs",

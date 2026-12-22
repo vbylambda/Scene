@@ -26,6 +26,16 @@
       "name": "Fyfe Hall",
       "capacity": 300,
       "ceiling_height": 9.8
+    },
+    {
+      "name": "The Den",
+      "capacity": 500,
+      "capacity_approx": true
+    },
+    {
+      "name": "Graffiti Room",
+      "capacity": 100,
+      "capacity_approx": true
     }
   ],
   "history": [

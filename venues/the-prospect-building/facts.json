@@ -31,10 +31,14 @@
   "rooms": [
     {
       "name": "Room One",
+      "capacity": 3000,
+      "capacity_approx": true,
       "sound": "L-Acoustics K2 and Kara II"
     },
     {
-      "name": "Room Two"
+      "name": "Room Two",
+      "capacity": 1350,
+      "capacity_approx": true
     }
   ],
   "history": [
@@ -62,6 +66,10 @@
     {
       "title": "Epigram on the Prospect Building",
       "url": "https://epigram.org.uk/exploring-the-prospect-building-bristols-new-all-day-music-and-cultural-venue/"
+    },
+    {
+      "title": "Visit West on live music at the Prospect Building (room capacities)",
+      "url": "https://www.visitwest.co.uk/news/read/2025/06/ghostwriter-consultancy-and-events-announces-long-term-live-music-partnership-with-the-prospect-building-in-bristol-b5898"
     }
   ]
 }
