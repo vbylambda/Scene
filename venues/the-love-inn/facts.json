@@ -21,8 +21,12 @@
     "House",
     "Disco",
     "Techno",
-    "Electro"
+    "Drum & bass",
+    "Jungle",
+    "Garage"
   ],
+  "entry_min": 5,
+  "entry_max": 15,
   "rooms": [
     {
       "name": "Main room",

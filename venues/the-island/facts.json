@@ -25,8 +25,12 @@
   "genres": [
     "Techno",
     "Experimental",
-    "House"
+    "House",
+    "Electro"
   ],
+  "closing_time": "04:00",
+  "entry_min": 7,
+  "entry_max": 17,
   "rooms": [
     {
       "name": "Basement venue",

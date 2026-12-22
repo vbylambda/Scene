@@ -16,14 +16,18 @@
   "area": "Clifton Triangle",
   "address": "67 Queens Road, Bristol BS8 1QL",
   "smoking_area": true,
-  "closing_time": "03:00",
+  "closing_time": "04:00",
   "drink_price": "Fair",
   "dress_code": "Dress to impress",
   "seating": true,
   "genres": [
     "R&B",
-    "Hip-hop"
+    "Hip-hop",
+    "Disco"
   ],
+  "last_entry": "02:00",
+  "entry_min": 0,
+  "entry_max": 5,
   "rooms": [
     {
       "name": "Main club",

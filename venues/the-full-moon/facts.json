@@ -24,8 +24,15 @@
     "Dub & reggae",
     "Hip-hop",
     "House",
-    "Live bands"
+    "Live bands",
+    "Techno",
+    "Drum & bass",
+    "Jungle",
+    "Garage"
   ],
+  "last_entry": "01:00",
+  "entry_min": 0,
+  "entry_max": 5,
   "rooms": [
     {
       "name": "Attic Bar",

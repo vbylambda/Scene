@@ -27,8 +27,15 @@
     "House",
     "Techno",
     "Garage",
-    "Hardcore"
+    "Hardcore",
+    "Drum & bass",
+    "Jungle",
+    "Dubstep",
+    "Electro"
   ],
+  "last_entry": "00:30",
+  "entry_min": 0,
+  "entry_max": 11,
   "rooms": [
     {
       "name": "Live room",

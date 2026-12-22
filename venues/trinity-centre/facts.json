@@ -10,12 +10,18 @@
   "status": "Open",
   "capacity": 600,
   "genres": [
-    "Dub & reggae",
+    "Drum & bass",
     "Jungle",
+    "Trance",
+    "Techno",
+    "Garage",
+    "Dubstep",
     "Live bands"
   ],
   "original_use": "Church",
   "listed": "Grade II*",
+  "entry_min": 9,
+  "entry_max": 25,
   "rooms": [
     {
       "name": "Main Hall",

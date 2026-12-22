@@ -19,8 +19,8 @@
   ],
   "capacity": 600,
   "room_count": 2,
-  "closing_time": "04:00",
-  "last_entry": "01:30 or 02:00, depending on the night",
+  "closing_time": "03:00",
+  "last_entry": "01:30",
   "dress_code": "Not strict; no team sportswear",
   "step_free": false,
   "accessible_toilets": false,
@@ -32,6 +32,8 @@
     "Pop",
     "Live bands"
   ],
+  "entry_min": 5,
+  "entry_max": 10,
   "rooms": [
     {
       "name": "Main room",

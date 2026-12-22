@@ -23,10 +23,15 @@
   "lift": true,
   "genres": [
     "House",
-    "Trance",
+    "Garage",
+    "Jungle",
     "Drum & bass",
-    "Jungle"
+    "Techno",
+    "Trance"
   ],
+  "closing_time": "03:00",
+  "entry_min": 10,
+  "entry_max": 50,
   "rooms": [
     {
       "name": "Facility"

@@ -13,12 +13,17 @@
   "floor_count": 2,
   "smoking_area": true,
   "terrace": true,
-  "closing_time": "04:00",
+  "closing_time": "03:00",
   "drink_price": "Cheap",
   "seating": true,
   "genres": [
-    "Pop"
+    "Pop",
+    "House",
+    "Garage"
   ],
+  "last_entry": "02:30",
+  "entry_min": 0,
+  "entry_max": 6,
   "sources": [
     {
       "title": "DesignMyNight, The Brass Pig",

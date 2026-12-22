@@ -4,6 +4,17 @@
   "summary": "A long-running rave complex in a former brewery building.",
   "capacity": 1200,
   "capacity_approx": true,
+  "closing_time": "03:00",
+  "last_entry": "00:00",
+  "entry_min": 0,
+  "entry_max": 20,
+  "genres": [
+    "House",
+    "Drum & bass",
+    "Jungle",
+    "Garage",
+    "Techno"
+  ],
   "sources": [
     {
       "title": "Skiddle, Lakota (capacity)",

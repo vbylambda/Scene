@@ -16,8 +16,9 @@
   "address": "7-9 Triangle South, Bristol BS8 1EY",
   "genres": [
     "Pop",
-    "R&B"
+    "House"
   ],
+  "closing_time": "03:00",
   "rooms": [
     {
       "name": "Main room",

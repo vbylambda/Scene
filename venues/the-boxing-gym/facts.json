@@ -17,7 +17,8 @@
     "House",
     "Techno",
     "Disco",
-    "Dub & reggae"
+    "Dub & reggae",
+    "Hardcore"
   ],
   "other_types": [
     "Outdoor"
@@ -27,6 +28,9 @@
   ],
   "original_use": "Gym and youth centre",
   "yard": true,
+  "closing_time": "04:00",
+  "entry_min": 10,
+  "entry_max": 30,
   "rooms": [
     {
       "name": "Outdoor area",

@@ -4,6 +4,23 @@
   "summary": "An old city pub with dance music nights in its two-room basement six days a week.",
   "capacity": 150,
   "capacity_approx": true,
+  "closing_time": "03:00",
+  "last_entry": "02:45",
+  "entry_min": 0,
+  "entry_max": 8,
+  "genres": [
+    "Drum & bass",
+    "Jungle",
+    "House",
+    "Garage",
+    "Dubstep",
+    "Techno",
+    "Trance",
+    "Breaks",
+    "Hardcore",
+    "Tekno",
+    "Bassline"
+  ],
   "sources": [
     {
       "title": "Capacity: an estimate, as no published figure was found"

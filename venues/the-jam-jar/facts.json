@@ -19,8 +19,14 @@
     "Live bands",
     "Afrobeats & amapiano",
     "Techno",
-    "Dub & reggae"
+    "Dub & reggae",
+    "Disco",
+    "Drum & bass"
   ],
+  "closing_time": "03:00",
+  "last_entry": "02:00",
+  "entry_min": 5,
+  "entry_max": 20,
   "rooms": [
     {
       "name": "Main room",

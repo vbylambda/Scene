@@ -18,15 +18,20 @@
   "yard": true,
   "step_free": true,
   "genres": [
-    "Dub & reggae",
-    "Jungle",
     "Drum & bass",
-    "Dubstep",
+    "Jungle",
+    "Techno",
+    "Dub & reggae",
+    "Tekno",
+    "Trance",
     "Garage",
     "House",
-    "Hardcore",
-    "Techno"
+    "Hardcore"
   ],
+  "closing_time": "04:00",
+  "last_entry": "01:30",
+  "entry_min": 0,
+  "entry_max": 20,
   "rooms": [
     {
       "name": "Main room",

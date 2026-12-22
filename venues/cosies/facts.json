@@ -21,12 +21,13 @@
   "entry_min": 0,
   "entry_max": 5,
   "genres": [
-    "Dub & reggae",
     "Drum & bass",
     "Jungle",
-    "Dubstep",
-    "Garage"
+    "Trance",
+    "Techno",
+    "Dub & reggae"
   ],
+  "last_entry": "01:00",
   "history": [
     {
       "date": "1984",

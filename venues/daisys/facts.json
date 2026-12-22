@@ -13,7 +13,7 @@
   "area": "Clifton Triangle",
   "address": "38-40 Triangle West, Bristol BS8 1ER",
   "capacity": 380,
-  "closing_time": "04:00",
+  "closing_time": "03:00",
   "entry_min": 0,
   "drink_price": "Cheap",
   "seating": true,
@@ -21,6 +21,8 @@
     "Pop",
     "Disco"
   ],
+  "last_entry": "02:30",
+  "entry_max": 5,
   "rooms": [
     {
       "name": "Main room",

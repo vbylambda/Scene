@@ -19,8 +19,14 @@
   "phone_policy": "Photos in the first three songs only, no flash",
   "seating": true,
   "genres": [
+    "Pop",
+    "Indie",
     "Live bands"
   ],
+  "closing_time": "04:00",
+  "last_entry": "02:00",
+  "entry_min": 4,
+  "entry_max": 6,
   "rooms": [
     {
       "name": "Main room",

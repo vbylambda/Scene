@@ -13,16 +13,17 @@
   "capacity": 500,
   "capacity_approx": true,
   "yard": true,
-  "closing_time": "03:00",
-  "entry_min": 0,
+  "entry_min": 5,
   "drink_price": "Fair",
   "late_food": "Pizza until 22:00 at weekends",
   "genres": [
-    "Live bands",
+    "Pop",
     "Hip-hop",
-    "R&B",
-    "Pop"
+    "Metal",
+    "Rock",
+    "Live bands"
   ],
+  "entry_max": 20,
   "sources": [
     {
       "title": "Headfirst, The Lanes venue page",

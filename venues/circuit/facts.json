@@ -3,6 +3,15 @@
   "type": "Club",
   "summary": "A mainstream club in part of the old Pryzm building.",
   "capacity": 1250,
+  "closing_time": "03:00",
+  "last_entry": "00:00",
+  "entry_min": 4,
+  "entry_max": 9,
+  "genres": [
+    "Pop",
+    "House",
+    "Hip-hop"
+  ],
   "sources": [
     {
       "title": "Tagvenue, Circuit Bristol (capacity: its four spaces added together)",

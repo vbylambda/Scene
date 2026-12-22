@@ -15,11 +15,14 @@
   "area": "Clifton Triangle",
   "address": "66 Queens Road, Bristol BS8 1QU",
   "genres": [
-    "Garage",
     "House",
-    "Drum & bass",
+    "Garage",
     "Disco"
   ],
+  "closing_time": "03:00",
+  "last_entry": "02:30",
+  "entry_min": 0,
+  "entry_max": 5,
   "sources": [
     {
       "title": "Skiddle, SIXTYSIX Bristol",

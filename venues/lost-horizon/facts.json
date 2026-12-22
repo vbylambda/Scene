@@ -14,7 +14,7 @@
   "address": "1-3 Elton Street, Bristol BS2 9EH",
   "capacity": 350,
   "yard": true,
-  "closing_time": "04:00",
+  "closing_time": "03:00",
   "step_free": true,
   "genres": [
     "Dub & reggae",
@@ -23,8 +23,12 @@
     "Garage",
     "House",
     "Techno",
-    "Live bands"
+    "Live bands",
+    "Disco"
   ],
+  "last_entry": "01:00",
+  "entry_min": 10,
+  "entry_max": 20,
   "rooms": [
     {
       "name": "Main room",

@@ -4,6 +4,13 @@
   "summary": "A late-night student and gay club with drag shows, podiums, and a cage.",
   "capacity": 1200,
   "capacity_approx": true,
+  "closing_time": "05:00",
+  "last_entry": "03:30",
+  "entry_min": 3,
+  "entry_max": 8,
+  "genres": [
+    "Pop"
+  ],
   "sources": [
     {
       "title": "Capacity: an estimate, as no published figure was found"

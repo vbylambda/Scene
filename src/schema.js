@@ -14,7 +14,7 @@ export const TYPES = {
 export const STATUSES = ["Open", "Occasional", "Temporarily closed", "Under threat", "Closed", "Demolished"];
 export const GONE = ["Closed", "Demolished"];
 
-const GENRES = ["House", "Techno", "Drum & bass", "Jungle", "Dubstep", "Garage", "Disco", "Electro", "Breaks", "Ambient", "Dub & reggae", "Hip-hop", "Grime", "Trance", "Hardcore", "Experimental", "Afrobeats & amapiano", "Pop", "Live bands"];
+const GENRES = ["House", "Techno", "Drum & bass", "Jungle", "Dubstep", "Garage", "Bassline", "Disco", "Electro", "Breaks", "Ambient", "Dub & reggae", "Hip-hop", "Grime", "Trance", "Hardcore", "Tekno", "Experimental", "Afrobeats & amapiano", "Pop", "Indie", "Rock", "Metal", "Live bands"];
 
 // type: text, number, yesno, choice (one of options, or anything typed), list (separated by commas)
 const f = (key, label, type = "text", more = {}) => ({ key, label, type, ...more });

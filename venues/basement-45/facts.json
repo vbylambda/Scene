@@ -14,12 +14,14 @@
   "room_count": 2,
   "floor_count": 2,
   "genres": [
-    "Drum & bass",
-    "Dubstep",
-    "Garage",
-    "Techno",
+    "Trance",
     "House",
-    "Pop"
+    "Disco",
+    "Pop",
+    "Garage",
+    "Drum & bass",
+    "Jungle",
+    "Techno"
   ],
   "former_names": [
     "Mandrake"
@@ -30,6 +32,9 @@
   ],
   "closing_time": "03:00",
   "seating": true,
+  "last_entry": "00:00",
+  "entry_min": 6,
+  "entry_max": 9,
   "rooms": [
     {
       "name": "Main room"

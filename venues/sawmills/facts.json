@@ -11,9 +11,13 @@
   "status": "Under threat",
   "capacity": 4000,
   "genres": [
+    "Drum & bass",
     "House",
-    "Disco",
     "Garage",
+    "Techno",
+    "Jungle",
+    "Grime",
+    "Tekno",
     "Live bands"
   ],
   "other_types": [
@@ -27,6 +31,8 @@
   "outdoor_music": true,
   "step_free": true,
   "accessible_toilets": true,
+  "entry_min": 10,
+  "entry_max": 35,
   "rooms": [
     {
       "name": "Main room",

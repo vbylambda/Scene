@@ -16,8 +16,14 @@
   "accessible_toilets": true,
   "seating": true,
   "genres": [
-    "Live bands"
+    "Live bands",
+    "Pop",
+    "House",
+    "Techno",
+    "Garage"
   ],
+  "entry_min": 5,
+  "entry_max": 15,
   "rooms": [
     {
       "name": "Main room",

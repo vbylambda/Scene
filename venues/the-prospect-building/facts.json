@@ -22,12 +22,16 @@
   "yard": true,
   "step_free": true,
   "genres": [
-    "House",
-    "Techno",
     "Drum & bass",
-    "Dubstep",
+    "Jungle",
+    "House",
+    "Bassline",
+    "Techno",
+    "Garage",
     "Live bands"
   ],
+  "entry_min": 10,
+  "entry_max": 50,
   "rooms": [
     {
       "name": "Room One",

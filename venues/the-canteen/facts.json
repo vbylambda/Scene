@@ -15,9 +15,9 @@
   "era": "1970s–1990s",
   "smoking_area": true,
   "terrace": true,
-  "closing_time": "01:00",
+  "closing_time": "00:00",
   "entry_min": 0,
-  "entry_max": 5,
+  "entry_max": 6,
   "step_free": true,
   "accessible_toilets": true,
   "seating": true,
@@ -25,7 +25,8 @@
     "Live bands",
     "Dub & reggae",
     "Disco",
-    "Hip-hop"
+    "Hip-hop",
+    "House"
   ],
   "history": [
     {

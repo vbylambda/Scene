@@ -13,9 +13,8 @@
   "floor_count": 2,
   "genres": [
     "Pop",
-    "Live bands",
     "Hip-hop",
-    "R&B"
+    "Live bands"
   ],
   "nicknames": [
     "Barbara's"
@@ -28,6 +27,8 @@
   "step_free": true,
   "seating": true,
   "late_food": "Pizza at the bar",
+  "last_entry": "02:00",
+  "entry_min": 0,
   "rooms": [
     {
       "name": "Bar 1",

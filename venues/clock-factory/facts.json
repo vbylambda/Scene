@@ -3,6 +3,19 @@
   "type": "Club",
   "summary": "A two-floor club for drum & bass, garage, and house.",
   "capacity": 800,
+  "closing_time": "03:00",
+  "last_entry": "00:00",
+  "entry_min": 0,
+  "entry_max": 20,
+  "genres": [
+    "Drum & bass",
+    "Jungle",
+    "House",
+    "Garage",
+    "Techno",
+    "Tekno",
+    "Hardcore"
+  ],
   "sources": [
     {
       "title": "Skiddle, best clubs in Bristol (capacity)",

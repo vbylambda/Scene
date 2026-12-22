@@ -16,13 +16,16 @@
     "Disco",
     "House",
     "Techno",
-    "Live bands"
+    "Live bands",
+    "Garage"
   ],
   "tags": [
     "DIY"
   ],
   "closing_time": "03:00",
   "licensed_until": "03:00",
+  "entry_min": 10,
+  "entry_max": 20,
   "rooms": [
     {
       "name": "Main Event Room",

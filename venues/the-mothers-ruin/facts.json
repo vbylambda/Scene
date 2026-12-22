@@ -14,11 +14,13 @@
   "step_free": false,
   "accessible_toilets": false,
   "genres": [
-    "Live bands",
     "House",
     "Garage",
-    "Breaks"
+    "Drum & bass",
+    "Jungle",
+    "Live bands"
   ],
+  "entry_min": 0,
   "rooms": [
     {
       "name": "Upstairs stage"
