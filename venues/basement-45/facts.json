@@ -28,8 +28,7 @@
   "material": [
     "Brick"
   ],
-  "closing_time": "04:00",
-  "drink_price": "Cheap",
+  "closing_time": "03:00",
   "seating": true,
   "rooms": [
     {
