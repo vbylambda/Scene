@@ -55,7 +55,7 @@ export const FACT_GROUPS = [
   ] },
   { title: "Access and welfare", fields: [
     f("step_free", "Step-free entry", "yesno"), f("accessible_toilets", "Accessible toilets", "yesno"), f("lift", "Lift", "yesno"),
-    f("seating", "Seating", "yesno"), f("quiet_area", "Quiet area", "yesno"), f("free_water", "Free water", "yesno"),
+    f("seating", "Seating", "yesno"), f("quiet_area", "Quiet area", "yesno"),
     f("welfare_staff", "Welfare staff", "yesno"), f("medics", "Medics", "yesno"), f("strobe_warnings", "Strobe warnings", "yesno"),
   ] },
   { title: "Getting home", fields: [

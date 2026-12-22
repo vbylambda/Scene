@@ -17,7 +17,7 @@
   "address": "30 Pennywell Road, Bristol BS5 0TH",
   "original_use": "Document storage",
   "era": "1970s–1990s",
-  "capacity": 3200,
+  "capacity": 3000,
   "yard": true,
   "step_free": true,
   "lift": true,
@@ -40,6 +40,9 @@
       "name": "Record"
     },
     {
+      "name": "Gallery"
+    },
+    {
       "name": "Yard",
       "capacity": 100
     }
@@ -50,6 +53,20 @@
       "title": "Launched as DOCUMENT"
     }
   ],
+  "website": "https://document-bristol.com/",
+  "accessible_toilets": true,
+  "cloakroom": "Paid",
+  "payment": "Card only",
+  "re_entry": false,
+  "phone_policy": "Small cameras allowed; no filming performances",
+  "dress_code": "None; no hen or stag outfits",
+  "search_level": "On entry",
+  "room_count": 3,
+  "smoking_area": true,
+  "medics": true,
+  "strobe_warnings": true,
+  "seating": true,
+  "late_food": "Food traders at events",
   "sources": [
     {
       "title": "Bristol24/7 on DOCUMENT's launch",
@@ -68,7 +85,12 @@
       "url": "https://tagvenue.com/venues/bristol/42589/document"
     },
     {
-      "title": "Capacity: an estimate"
+      "title": "DOCUMENT, FAQs",
+      "url": "https://document-bristol.com/faqs/"
+    },
+    {
+      "title": "DOCUMENT, hire (capacity)",
+      "url": "https://document-bristol.com/hire/"
     }
   ]
 }

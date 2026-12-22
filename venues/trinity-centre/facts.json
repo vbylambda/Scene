@@ -51,6 +51,17 @@
       "title": "Reopened as a community arts centre"
     }
   ],
+  "website": "https://www.trinitybristol.org.uk/",
+  "step_free": true,
+  "accessible_toilets": true,
+  "smoking_area": true,
+  "strobe_warnings": true,
+  "floor_count": 2,
+  "room_count": 4,
+  "era": "Georgian",
+  "material": [
+    "Stone"
+  ],
   "sources": [
     {
       "title": "Headfirst, The Trinity Centre venue page",
@@ -67,6 +78,18 @@
     {
       "title": "Trinity Centre, hire rates 2025–26 (room capacities)",
       "url": "https://my.trinitybristol.org.uk/wp-content/uploads/2025/11/Hire-Rates-2025_26.pdf"
+    },
+    {
+      "title": "Trinity Centre, event access",
+      "url": "https://www.trinitybristol.org.uk/accessibility/accessibility"
+    },
+    {
+      "title": "Trinity Centre, access for visitors",
+      "url": "https://www.trinitybristol.org.uk/accessibility/access"
+    },
+    {
+      "title": "Wikipedia, Trinity Centre",
+      "url": "https://en.wikipedia.org/wiki/Trinity_Centre"
     }
   ]
 }

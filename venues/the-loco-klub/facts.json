@@ -37,10 +37,19 @@
   "entry_max": 25,
   "rooms": [
     {
-      "name": "Tunnels",
+      "name": "Main tunnel",
       "capacity": 400
+    },
+    {
+      "name": "Second tunnel (some nights)"
     }
   ],
+  "website": "https://www.locoklub.com/",
+  "step_free": true,
+  "cloakroom": "Paid",
+  "payment": "Both",
+  "search_level": "On entry, with male and female door staff",
+  "medics": true,
   "sources": [
     {
       "title": "Headfirst, Loco Klub venue page",
@@ -65,6 +74,10 @@
     {
       "title": "The Loco Klub, spaces to hire, from a test copy of its website (capacity)",
       "url": "https://locoklub.dev.docandtee.com/?p=198"
+    },
+    {
+      "title": "The Loco Klub, About and FAQs",
+      "url": "https://www.locoklub.com/about/"
     }
   ]
 }

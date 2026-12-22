@@ -49,6 +49,9 @@
       "title": "Opened"
     }
   ],
+  "cloakroom": "Paid",
+  "dress_code": "None, but no football shirts or flip-flops",
+  "accessible_toilets": false,
   "sources": [
     {
       "title": "Headfirst, Basement 45 venue page",
@@ -61,6 +64,10 @@
     {
       "title": "Skiddle, best student bars and clubs in Bristol",
       "url": "https://www.skiddle.com/news/all/The-best-student-bars-and-clubs-in-Bristol/56506/"
+    },
+    {
+      "title": "Basement 45, About us",
+      "url": "https://www.basement45.co.uk/about-us"
     }
   ]
 }

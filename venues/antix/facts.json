@@ -26,6 +26,8 @@
   "entry_min": 0,
   "entry_max": 8,
   "smoking_area": true,
+  "search_level": "Everyone, including with metal detector wands",
+  "dress_code": "Smart casual at weekends; no joggers, caps, or hats",
   "sources": [
     {
       "title": "Nightflow, Antix",
@@ -42,6 +44,10 @@
     {
       "title": "Headbox, Antix",
       "url": "https://www.headbox.com/spaces/43398-book-antix-antix-bristol"
+    },
+    {
+      "title": "Antix, search policy",
+      "url": "https://barantix.com/wp-content/uploads/ANTIX-Search-Policy-2026-for-website.pdf"
     }
   ]
 }

@@ -19,7 +19,7 @@
   "address": "117-119 Stokes Croft, Bristol BS1 3RW",
   "room_count": 2,
   "closing_time": "03:00",
-  "step_free": true,
+  "step_free": false,
   "accessible_toilets": true,
   "seating": true,
   "genres": [
@@ -55,6 +55,10 @@
       "title": "Reopened as The Croft after a refit"
     }
   ],
+  "website": "https://www.thecroftbristol.co.uk/",
+  "era": "Pre-1800",
+  "listed": "Grade II",
+  "strobe_warnings": true,
   "sources": [
     {
       "title": "CAMRA, Croft",
@@ -75,6 +79,18 @@
     {
       "title": "The Croft, About (capacity)",
       "url": "https://www.thecroftbristol.co.uk/about-us"
+    },
+    {
+      "title": "The Croft, Accessibility",
+      "url": "https://www.thecroftbristol.co.uk/accessibility"
+    },
+    {
+      "title": "The Croft, FAQs",
+      "url": "https://www.thecroftbristol.co.uk/faqs"
+    },
+    {
+      "title": "Historic England, 117 and 119 Stokes Croft",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1282098"
     }
   ]
 }

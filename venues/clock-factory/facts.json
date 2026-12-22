@@ -2,7 +2,7 @@
   "name": "Clock Factory",
   "type": "Club",
   "summary": "A two-floor club for drum & bass, garage, and house.",
-  "capacity": 800,
+  "capacity": 700,
   "closing_time": "03:00",
   "last_entry": "00:00",
   "entry_min": 0,
@@ -16,10 +16,61 @@
     "Tekno",
     "Hardcore"
   ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Broadmead",
+  "address": "63 Union Street, Bristol BS1 2AG (entrance on Silver Street)",
+  "room_count": 2,
+  "floor_count": 2,
+  "smoking_area": true,
+  "licensed_until": "03:00",
+  "cloakroom": "Paid",
+  "payment": "Card only",
+  "re_entry": false,
+  "dress_code": "None unless the event sets one",
+  "phone_policy": "Small cameras allowed, no filming on tablets",
+  "step_free": false,
+  "accessible_toilets": false,
+  "lift": false,
+  "medics": true,
+  "strobe_warnings": true,
+  "lat": 51.4575497,
+  "lng": -2.5924648,
+  "website": "https://www.clockfactorybristol.com/",
+  "search_level": "Everyone; no search, no entry",
+  "checked": "2026-12-22",
   "sources": [
     {
-      "title": "Skiddle, best clubs in Bristol (capacity)",
+      "title": "Skiddle, best clubs in Bristol",
       "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "Clock Factory, official site",
+      "url": "https://www.clockfactorybristol.com/"
+    },
+    {
+      "title": "Clock Factory, New Year's Eve listing",
+      "url": "https://www.clockfactorybristol.com/event/clock-factory-nye-the-future-of-jungle/"
+    },
+    {
+      "title": "Clock Factory, terms",
+      "url": "https://www.clockfactorybristol.com/tcs/"
+    },
+    {
+      "title": "Tagvenue, the Light Room",
+      "url": "https://www.tagvenue.com/rooms/bristol/80933/clock-factory/the-light-room"
+    },
+    {
+      "title": "Clock Factory, FAQ",
+      "url": "https://www.clockfactorybristol.com/faq/"
+    },
+    {
+      "title": "Ticket Fairy, Clock Factory",
+      "url": "https://www.ticketfairy.com/events-in-bristol/clock-factory"
+    },
+    {
+      "title": "Headfirst, Clock Factory venue page (capacity)",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/clock-factory"
     }
   ]
 }

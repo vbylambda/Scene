@@ -16,8 +16,7 @@
   "area": "St Philip's",
   "address": "45 Feeder Road, Bristol BS2 0SE",
   "original_use": "Warehouse",
-  "capacity": 5000,
-  "capacity_approx": true,
+  "capacity": 4350,
   "room_count": 2,
   "yard": true,
   "step_free": true,
@@ -54,6 +53,14 @@
       "title": "Propyard closed"
     }
   ],
+  "website": "https://www.theprospectbuilding.com/",
+  "accessible_toilets": true,
+  "search_level": "Everyone, on entry",
+  "cloakroom": "Paid",
+  "smoking_area": true,
+  "welfare_staff": true,
+  "medics": true,
+  "late_food": "Food traders in the courtyard",
   "sources": [
     {
       "title": "Headfirst, The Prospect Building venue page",
@@ -74,6 +81,10 @@
     {
       "title": "Visit West on live music at the Prospect Building (room capacities)",
       "url": "https://www.visitwest.co.uk/news/read/2025/06/ghostwriter-consultancy-and-events-announces-long-term-live-music-partnership-with-the-prospect-building-in-bristol-b5898"
+    },
+    {
+      "title": "The Prospect Building, FAQs",
+      "url": "https://www.theprospectbuilding.com/faqs"
     }
   ]
 }

@@ -35,6 +35,9 @@
       "title": "Mbargo became Daisy's under new owners"
     }
   ],
+  "website": "https://daisysbristol.co.uk/",
+  "dress_code": "No sportswear",
+  "cloakroom": "Yes",
   "sources": [
     {
       "title": "Bristol24/7 on Daisy's",
@@ -51,6 +54,10 @@
     {
       "title": "Tagvenue, Daisy’s (capacity)",
       "url": "https://www.tagvenue.com/venues/bristol/61266/daisy-s-bristol"
+    },
+    {
+      "title": "Daisy's, FAQ",
+      "url": "https://daisysbristol.co.uk/faq/"
     }
   ]
 }

@@ -46,6 +46,7 @@
       "capacity_approx": true
     }
   ],
+  "website": "https://barbarasbierhaus.co.uk/bristol/",
   "sources": [
     {
       "title": "DesignMyNight, Barbara's Bier Haus Bristol",
@@ -54,6 +55,10 @@
     {
       "title": "Tagvenue, Barbara's Bier Haus",
       "url": "https://www.tagvenue.com/venues/bristol/55532/barbara-s-bier-haus-bristol"
+    },
+    {
+      "title": "Barbara's Bier Haus Bristol, official site",
+      "url": "https://barbarasbierhaus.co.uk/bristol/"
     }
   ]
 }

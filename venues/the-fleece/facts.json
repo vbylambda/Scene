@@ -47,6 +47,7 @@
       "title": "New stage, sound, lighting and projection"
     }
   ],
+  "website": "https://thefleece.co.uk/",
   "sources": [
     {
       "title": "Wikipedia, Wool Hall, Bristol",
@@ -63,6 +64,20 @@
     {
       "title": "The Fleece, FAQs",
       "url": "https://thefleece.co.uk/faqs/"
+    },
+    {
+      "title": "The Fleece, Accessibility",
+      "url": "https://thefleece.co.uk/accessibility/"
+    },
+    {
+      "title": "Historic England, Wool Hall",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1207794"
     }
+  ],
+  "step_free": true,
+  "accessible_toilets": true,
+  "strobe_warnings": true,
+  "material": [
+    "Stone"
   ]
 }

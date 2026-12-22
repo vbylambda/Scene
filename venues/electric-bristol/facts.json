@@ -66,6 +66,11 @@
       "title": "SWX became Electric Bristol"
     }
   ],
+  "website": "https://electricbristol.com/",
+  "dress_code": "Casual",
+  "search_level": "Everyone, on arrival",
+  "medics": true,
+  "seating": true,
   "sources": [
     {
       "title": "LSi on the reopening of SWX",
@@ -86,6 +91,10 @@
     {
       "title": "Bristol24/7 on the change of name",
       "url": "https://www.bristol247.com/culture/music/farewell-swx-hello-electric-bristol/"
+    },
+    {
+      "title": "Electric Bristol, FAQs on its own site",
+      "url": "https://electricbristol.com/faqs/"
     }
   ]
 }

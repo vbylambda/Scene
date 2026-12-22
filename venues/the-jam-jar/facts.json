@@ -40,6 +40,14 @@
       "title": "Opened"
     }
   ],
+  "website": "https://www.thejamjarbristol.com/",
+  "step_free": false,
+  "accessible_toilets": false,
+  "seating": true,
+  "cloakroom": "Yes",
+  "licensed_until": "03:00 Sunday to Thursday, 05:00 Friday and Saturday",
+  "room_count": 2,
+  "late_food": "Food on site",
   "sources": [
     {
       "title": "Headfirst, The Jam Jar venue page",
@@ -55,6 +63,14 @@
     },
     {
       "title": "Capacity: an estimate"
+    },
+    {
+      "title": "The Jam Jar, FAQ and accessibility",
+      "url": "https://www.thejamjarbristol.com/accessibility"
+    },
+    {
+      "title": "The Jam Jar, music venue hire",
+      "url": "https://www.thejamjarbristol.com/music-venue-hire"
     }
   ]
 }

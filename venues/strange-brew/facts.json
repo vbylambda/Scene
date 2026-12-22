@@ -47,6 +47,15 @@
       "title": "Opened"
     }
   ],
+  "website": "https://www.strangebrewbristol.com/",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "cloakroom": "Paid",
+  "phone_policy": "Discouraged",
+  "strobe_warnings": true,
+  "last_entry": "01:30",
+  "floor_count": 1,
   "sources": [
     {
       "title": "Headfirst, Strange Brew venue page",
@@ -59,6 +68,10 @@
     {
       "title": "Tagvenue, Strange Brew",
       "url": "https://www.tagvenue.com/venues/bristol/17356/strange-brew"
+    },
+    {
+      "title": "Strange Brew, Info",
+      "url": "https://www.strangebrewbristol.com/info"
     }
   ]
 }

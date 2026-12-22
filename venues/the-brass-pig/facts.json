@@ -24,6 +24,9 @@
   "last_entry": "02:30",
   "entry_min": 0,
   "entry_max": 6,
+  "website": "https://thebrasspig.co.uk/",
+  "dress_code": "None",
+  "cloakroom": "Yes",
   "sources": [
     {
       "title": "DesignMyNight, The Brass Pig",
@@ -40,6 +43,10 @@
     {
       "title": "Tagvenue, The Brass Pig (capacity)",
       "url": "https://www.tagvenue.com/venues/bristol/61271/the-brass-pig"
+    },
+    {
+      "title": "The Brass Pig, FAQs",
+      "url": "https://thebrasspig.co.uk/faqs/"
     }
   ]
 }

@@ -11,9 +11,31 @@
   "genres": [
     "Pop"
   ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "City centre",
+  "address": "1-2 Frog Lane, Bristol BS1 5NF",
+  "drink_price": "Cheap",
+  "step_free": false,
+  "lat": 51.4532673,
+  "lng": -2.6015885,
+  "website": "https://omgclubs.com/bristolclub",
+  "checked": "2026-12-22",
   "sources": [
     {
       "title": "Capacity: an estimate, as no published figure was found"
+    },
+    {
+      "title": "OMG Bristol, official site",
+      "url": "https://omgclubs.com/bristolclub"
+    },
+    {
+      "title": "DesignMyNight, OMG Club",
+      "url": "https://www.designmynight.com/bristol/clubs/city-centre/omg-club"
+    },
+    {
+      "title": "OpenStreetMap, OMG",
+      "url": "https://www.openstreetmap.org/node/5492266407"
     }
   ]
 }

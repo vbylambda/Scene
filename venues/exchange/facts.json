@@ -44,6 +44,10 @@
       "title": "389 people bought shares and it became member-owned"
     }
   ],
+  "website": "https://exchangebristol.com/",
+  "room_count": 2,
+  "floor_count": 2,
+  "strobe_warnings": true,
   "sources": [
     {
       "title": "Exchange, About",
@@ -56,6 +60,10 @@
     {
       "title": "Euan's Guide, Exchange access review",
       "url": "https://www.euansguide.com/venues/exchange-bristol-15992/reviews/brilliant-and-almost-fully-accessible-15447"
+    },
+    {
+      "title": "Exchange, Accessibility",
+      "url": "https://exchangebristol.com/info/accessibility/"
     }
   ]
 }

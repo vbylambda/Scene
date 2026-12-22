@@ -24,6 +24,10 @@
     "Live bands"
   ],
   "entry_max": 20,
+  "website": "https://www.thelanesbristol.com/",
+  "material": [
+    "Brick"
+  ],
   "sources": [
     {
       "title": "Headfirst, The Lanes venue page",
@@ -40,6 +44,10 @@
     {
       "title": "Skiddle, best clubs in Bristol",
       "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "The Lanes, official site",
+      "url": "https://www.thelanesbristol.com/"
     }
   ]
 }

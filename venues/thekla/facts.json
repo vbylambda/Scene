@@ -67,6 +67,10 @@
       "title": "£1 million refit and new hull in dry dock"
     }
   ],
+  "website": "https://www.theklabristol.co.uk/",
+  "search_level": "Bags searched on entry",
+  "seating": true,
+  "strobe_warnings": true,
   "sources": [
     {
       "title": "Wikipedia, The Thekla",

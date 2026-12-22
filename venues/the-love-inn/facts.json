@@ -25,7 +25,7 @@
     "Jungle",
     "Garage"
   ],
-  "entry_min": 5,
+  "entry_min": 0,
   "entry_max": 15,
   "rooms": [
     {
@@ -39,6 +39,7 @@
       "title": "Reopened as The Love Inn"
     }
   ],
+  "website": "https://www.theloveinn.com/",
   "sources": [
     {
       "title": "CAMRA, Love Inn",
@@ -62,6 +63,10 @@
     },
     {
       "title": "Capacity: an estimate"
+    },
+    {
+      "title": "The Love Inn, official site",
+      "url": "https://www.theloveinn.com/"
     }
   ]
 }

@@ -34,6 +34,9 @@
       "title": "Opened as a wine bar"
     }
   ],
+  "website": "https://cosies.co.uk/",
+  "era": "Georgian",
+  "listed": "Grade I",
   "sources": [
     {
       "title": "CAMRA, Cosies",
@@ -53,6 +56,14 @@
     },
     {
       "title": "Capacity: an estimate"
+    },
+    {
+      "title": "Cosies, official site",
+      "url": "https://cosies.co.uk/"
+    },
+    {
+      "title": "Historic England, 31–34 Portland Square",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1208879"
     }
   ]
 }

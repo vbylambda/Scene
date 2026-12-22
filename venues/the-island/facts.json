@@ -5,18 +5,18 @@
   "tags": [
     "community-run"
   ],
-  "lat": 51.456965,
-  "lng": -2.593564,
+  "lat": 51.457102,
+  "lng": -2.593134,
   "checked": "2026-12-22",
   "status": "Open",
   "city": "Bristol",
   "area": "City centre",
-  "address": "Nelson Street, Bristol BS1 2BE (entrance on an alley off Bridewell Street)",
+  "address": "Bridewell Street, Bristol BS1 2QD (entrance on an alley off the street)",
   "other_types": [
     "Basement"
   ],
   "original_use": "Police or fire station",
-  "era": "Edwardian",
+  "era": "Interwar",
   "listed": "Grade II",
   "capacity": 300,
   "yard": true,
@@ -43,6 +43,7 @@
       "title": "Artspace Lifespace took over the old police station"
     }
   ],
+  "website": "https://artspace.uk/venue/the-island/",
   "sources": [
     {
       "title": "Headfirst, The Island venue page",
@@ -55,6 +56,14 @@
     {
       "title": "Artspace Lifespace, The Island (capacity)",
       "url": "https://artspace.uk/?p=147"
+    },
+    {
+      "title": "Artspace Lifespace, The Island venue",
+      "url": "https://artspace.uk/venue/the-island/venue/"
+    },
+    {
+      "title": "Artspace Lifespace, history of the Old Bridewell",
+      "url": "https://artspace.uk/news/history-of-the-old-bridewell-police-station/"
     }
   ]
 }

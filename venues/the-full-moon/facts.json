@@ -16,7 +16,7 @@
     "Outdoor"
   ],
   "original_use": "Travellers' inn",
-  "era": "Georgian",
+  "era": "Pre-1800",
   "yard": true,
   "terrace": true,
   "closing_time": "02:00",
@@ -43,6 +43,14 @@
       "name": "Pub"
     }
   ],
+  "website": "https://fmbristol.co.uk/",
+  "listed": "Grade II",
+  "material": [
+    "Stone",
+    "Brick"
+  ],
+  "payment": "Card only",
+  "room_count": 2,
   "sources": [
     {
       "title": "Headfirst, The Full Moon & Attic Bar venue page",
@@ -55,6 +63,14 @@
     {
       "title": "DesignMyNight, Attic Bar",
       "url": "https://www.designmynight.com/bristol/clubs/stokes-croft/attic-bar"
+    },
+    {
+      "title": "The Full Moon and Attic Bar, official site",
+      "url": "https://fmbristol.co.uk/"
+    },
+    {
+      "title": "Historic England, The Full Moon Public House",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1282188"
     }
   ]
 }

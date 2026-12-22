@@ -34,6 +34,7 @@
       "title": "Opened in Hamilton House"
     }
   ],
+  "website": "https://www.canteenbristol.co.uk/",
   "sources": [
     {
       "title": "Headfirst, The Canteen venue page",
@@ -46,6 +47,10 @@
     {
       "title": "GigXchange, The Canteen (capacity)",
       "url": "https://gigxchange.app/gigs/venues/bristol/the-canteen"
+    },
+    {
+      "title": "The Canteen, About",
+      "url": "https://www.canteenbristol.co.uk/about-the-canteen-bristol/"
     }
   ]
 }

@@ -5,6 +5,6 @@ The pin is the centre of the postcode.
 - Description: Vaulted tunnels under Temple Meads, home to raves, cabaret and immersive theatre.
 - Features: Vaulted ash-pit tunnels from Brunel's station
 
-### Tunnels
+### Main tunnel
 
 - Crowd type: Queer
