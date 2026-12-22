@@ -1,0 +1,30 @@
+{
+  "name": "SIXTYSIX",
+  "type": "Club",
+  "lat": 51.457181,
+  "lng": -2.607471,
+  "checked": "2026-12-22",
+  "nicknames": [
+    "66",
+    "Sixty Six"
+  ],
+  "city": "Bristol",
+  "area": "Clifton Triangle",
+  "address": "66 Queens Road, Bristol BS8 1QU",
+  "genres": [
+    "Garage",
+    "House",
+    "Drum & bass",
+    "Disco"
+  ],
+  "sources": [
+    {
+      "title": "Skiddle, SIXTYSIX Bristol",
+      "url": "https://www.skiddle.com/whats-on/Bristol/SIXTYSIX-Bristol/"
+    },
+    {
+      "title": "Rave Essentials, SIXTYSIX Bristol events",
+      "url": "https://raveessentials.co.uk/clubs/sixtysix-bristol-bristol/"
+    }
+  ]
+}

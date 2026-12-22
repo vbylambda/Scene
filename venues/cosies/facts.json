@@ -1,0 +1,52 @@
+{
+  "name": "Cosies",
+  "type": "Basement",
+  "lat": 51.460816,
+  "lng": -2.586146,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Cosies Wine Bar"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "St Pauls",
+  "address": "34 Portland Square, Bristol BS2 8RG",
+  "original_use": "Cellar",
+  "material": [
+    "Brick"
+  ],
+  "closing_time": "03:00",
+  "entry_min": 0,
+  "entry_max": 5,
+  "genres": [
+    "Dub & reggae",
+    "Drum & bass",
+    "Jungle",
+    "Dubstep",
+    "Garage"
+  ],
+  "history": [
+    {
+      "date": "1984",
+      "title": "Opened as a wine bar"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CAMRA, Cosies",
+      "url": "https://camra.org.uk/pubs/cosies-bristol-113695"
+    },
+    {
+      "title": "Bristol24/7, Cosies",
+      "url": "https://www.bristol247.com/news-and-features/news/cosies-bristol/"
+    },
+    {
+      "title": "Headfirst, Cosies venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/cosies"
+    },
+    {
+      "title": "Bristol24/7 on Cosies at 40",
+      "url": "https://www.bristol247.com/culture/clubs/cosies-celebrate-40th-anniversary/"
+    }
+  ]
+}

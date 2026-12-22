@@ -1,0 +1,54 @@
+{
+  "name": "Exchange",
+  "type": "Club",
+  "tags": [
+    "community-run"
+  ],
+  "lat": 51.4556,
+  "lng": -2.582493,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Old Market",
+  "address": "72-73 Old Market Street, Bristol BS2 0EJ",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "genres": [
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 250
+    },
+    {
+      "name": "Basement",
+      "capacity": 60
+    }
+  ],
+  "history": [
+    {
+      "date": "2012-08",
+      "title": "Opened"
+    },
+    {
+      "date": "2018-10",
+      "title": "389 people bought shares and it became member-owned"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Exchange, About",
+      "url": "https://exchangebristol.com/?p=115"
+    },
+    {
+      "title": "Headfirst, Exchange venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/exchange"
+    },
+    {
+      "title": "Euan's Guide, Exchange access review",
+      "url": "https://www.euansguide.com/venues/exchange-bristol-15992/reviews/brilliant-and-almost-fully-accessible-15447"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "After Dark",
+  "type": "Basement",
+  "lat": 51.454418,
+  "lng": -2.595805,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Death Disco"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Old City",
+  "address": "Crusader House, 12 St Stephen's Street, Bristol BS1 1EL",
+  "capacity": 180,
+  "closing_time": "04:00",
+  "step_free": false,
+  "genres": [
+    "House",
+    "Garage"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 180,
+      "sound": "Martin Audio"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, After Dark venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/after-dark"
+    },
+    {
+      "title": "Skiddle, After Dark Bristol",
+      "url": "https://www.skiddle.com/whats-on/Bristol/After-Dark-Bristol/"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "The Loco Klub",
+  "type": "Arts space",
+  "lat": 51.448932,
+  "lng": -2.583545,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Temple Meads",
+  "address": "Clock Tower Yard, Bristol BS1 6QH",
+  "other_types": [
+    "Basement"
+  ],
+  "original_use": "Railway ash pits",
+  "era": "Victorian",
+  "material": [
+    "Stone"
+  ],
+  "capacity": 300,
+  "closing_time": "04:00",
+  "accessible_toilets": true,
+  "genres": [
+    "Techno",
+    "House",
+    "Drum & bass",
+    "Jungle",
+    "Trance",
+    "Dub & reggae",
+    "Garage"
+  ],
+  "rooms": [
+    {
+      "name": "Tunnels",
+      "capacity": 300
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, Loco Klub venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/loco-klub"
+    },
+    {
+      "title": "Bristol24/7, The Loco Klub",
+      "url": "https://www.bristol247.com/culture/music/venue-of-the-month-the-loco-klub/"
+    },
+    {
+      "title": "Tagvenue, The Loco Klub",
+      "url": "https://www.tagvenue.com/venues/bristol/5819/the-loco-klub"
+    },
+    {
+      "title": "Skiddle, best clubs in Bristol",
+      "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "Bristol24/7 student guide to clubs",
+      "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
+    }
+  ]
+}

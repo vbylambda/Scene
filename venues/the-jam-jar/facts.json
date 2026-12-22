@@ -1,0 +1,48 @@
+{
+  "name": "The Jam Jar",
+  "type": "Arts space",
+  "tags": [
+    "community-run"
+  ],
+  "lat": 51.45945,
+  "lng": -2.578468,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "St Jude's",
+  "address": "Unit 4A, The Old Malt House, Little Ann Street, Bristol BS2 9EB",
+  "original_use": "Malthouse",
+  "capacity": 185,
+  "genres": [
+    "Live bands",
+    "Afrobeats & amapiano",
+    "Techno",
+    "Dub & reggae"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 185
+    }
+  ],
+  "history": [
+    {
+      "date": "2014-05",
+      "title": "Opened"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, The Jam Jar venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/jam-jar"
+    },
+    {
+      "title": "Skiddle, The Jam Jar",
+      "url": "https://skiddle.com/whats-on/Bristol/The-Jam-Jar"
+    },
+    {
+      "title": "Bristol24/7, The Jam Jar",
+      "url": "https://www.bristol247.com/culture/music/venue-of-the-month-the-jam-jar/"
+    }
+  ]
+}

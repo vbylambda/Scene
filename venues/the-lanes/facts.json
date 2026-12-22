@@ -1,0 +1,42 @@
+{
+  "name": "The Lanes",
+  "type": "Club",
+  "lat": 51.456536,
+  "lng": -2.593248,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "City centre",
+  "address": "22 Nelson Street, Bristol BS1 2LE",
+  "original_use": "Unemployment benefit office",
+  "capacity": 500,
+  "yard": true,
+  "closing_time": "03:00",
+  "entry_min": 0,
+  "drink_price": "Fair",
+  "late_food": "Pizza until 22:00 at weekends",
+  "genres": [
+    "Live bands",
+    "Hip-hop",
+    "R&B",
+    "Pop"
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, The Lanes venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-lanes"
+    },
+    {
+      "title": "CAMRA, Lanes",
+      "url": "https://camra.org.uk/pubs/lanes-bristol-114028"
+    },
+    {
+      "title": "DesignMyNight, The Lanes",
+      "url": "https://www.designmynight.com/bristol/bars/the-lanes"
+    },
+    {
+      "title": "Skiddle, best clubs in Bristol",
+      "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    }
+  ]
+}

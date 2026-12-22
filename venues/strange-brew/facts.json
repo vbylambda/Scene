@@ -1,0 +1,60 @@
+{
+  "name": "Strange Brew",
+  "type": "Arts space",
+  "tags": [
+    "DIY"
+  ],
+  "lat": 51.456304,
+  "lng": -2.592634,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "City centre",
+  "address": "10-12 Fairfax Street, Bristol BS1 3DB",
+  "capacity": 330,
+  "room_count": 2,
+  "closing_time": "03:00",
+  "licensed_until": "03:00",
+  "genres": [
+    "Experimental",
+    "Disco",
+    "House",
+    "Techno",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main Event Room",
+      "capacity": 330,
+      "sound": "d&b audiotechnik"
+    },
+    {
+      "name": "Back Room",
+      "capacity": 200
+    }
+  ],
+  "history": [
+    {
+      "date": "2019-05",
+      "title": "Raised £50,000 to find a site and licence"
+    },
+    {
+      "date": "2020",
+      "title": "Opened"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, Strange Brew venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/strange-brew"
+    },
+    {
+      "title": "Bristol24/7, Strange Brew",
+      "url": "https://www.bristol247.com/culture/music/venue-of-the-month-strange-brew/"
+    },
+    {
+      "title": "Tagvenue, Strange Brew",
+      "url": "https://www.tagvenue.com/venues/bristol/17356/strange-brew"
+    }
+  ]
+}

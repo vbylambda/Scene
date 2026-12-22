@@ -1,0 +1,52 @@
+{
+  "name": "The Mothers' Ruin",
+  "type": "Pub or back room",
+  "lat": 51.453856,
+  "lng": -2.593105,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Old City",
+  "address": "7-9 St Nicholas Street, Bristol BS1 1UE",
+  "closing_time": "02:00",
+  "step_free": false,
+  "accessible_toilets": false,
+  "genres": [
+    "Live bands",
+    "House",
+    "Garage",
+    "Breaks"
+  ],
+  "rooms": [
+    {
+      "name": "Upstairs stage"
+    },
+    {
+      "name": "Basement"
+    }
+  ],
+  "history": [
+    {
+      "date": "2007",
+      "title": "Opened"
+    },
+    {
+      "date": "2008",
+      "title": "First gig"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bristol24/7, The Mothers' Ruin",
+      "url": "https://www.bristol247.com/culture/music/venue-of-the-month-the-mothers-ruin/"
+    },
+    {
+      "title": "CAMRA, Mothers Ruin",
+      "url": "https://camra.org.uk/pubs/mothers-ruin-bristol-114060"
+    },
+    {
+      "title": "Headfirst, The Mothers Ruin venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/mothers-ruin"
+    }
+  ]
+}

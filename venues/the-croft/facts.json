@@ -1,0 +1,63 @@
+{
+  "name": "The Croft",
+  "type": "Club",
+  "tags": [
+    "community-run"
+  ],
+  "lat": 51.4638,
+  "lng": -2.5899,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Crofters Rights",
+    "Bristol Brewhouse"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Stokes Croft",
+  "address": "117-119 Stokes Croft, Bristol BS1 3RW",
+  "room_count": 2,
+  "closing_time": "03:00",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "genres": [
+    "Live bands",
+    "House",
+    "Techno",
+    "Garage",
+    "Hardcore"
+  ],
+  "rooms": [
+    {
+      "name": "Live room",
+      "capacity": 140
+    },
+    {
+      "name": "Back room"
+    }
+  ],
+  "history": [
+    {
+      "date": "2024",
+      "title": "Closed as Crofters Rights"
+    },
+    {
+      "date": "2025-09-12",
+      "title": "Reopened as The Croft after a refit"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CAMRA, Croft",
+      "url": "https://camra.org.uk/pubs/croft-bristol-114569"
+    },
+    {
+      "title": "Headfirst, The Croft venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-croft"
+    },
+    {
+      "title": "Bristol24/7 on The Croft's reopening",
+      "url": "https://www.bristol247.com/culture/music/the-croft-gears-up-for-big-opening-weekend/"
+    }
+  ]
+}

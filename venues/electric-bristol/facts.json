@@ -1,0 +1,82 @@
+{
+  "name": "Electric Bristol",
+  "type": "Club",
+  "lat": 51.456675,
+  "lng": -2.592164,
+  "checked": "2026-12-22",
+  "former_names": [
+    "SWX",
+    "Syndicate",
+    "Top Rank Suite"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "City centre",
+  "address": "15 Nelson Street, Bristol BS1 2JY",
+  "capacity": 1800,
+  "floor_count": 3,
+  "smoking_area": true,
+  "cloakroom": "Paid",
+  "re_entry": false,
+  "phone_policy": "Small cameras allowed; no filming on tablets",
+  "lift": true,
+  "step_free": true,
+  "strobe_warnings": true,
+  "genres": [
+    "Drum & bass",
+    "Jungle",
+    "Techno",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "floor": "Sprung",
+      "sound": "L-Acoustics Kara II"
+    }
+  ],
+  "history": [
+    {
+      "date": "2015",
+      "title": "Syndicate became SWX"
+    },
+    {
+      "date": "2017",
+      "title": "Bought by the Electric Group"
+    },
+    {
+      "date": "2021",
+      "title": "Closed by an arson attack"
+    },
+    {
+      "date": "2022-09-09",
+      "title": "Reopened after a full rebuild"
+    },
+    {
+      "date": "2025-04",
+      "title": "SWX became Electric Bristol"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LSi on the reopening of SWX",
+      "url": "https://www.lsionline.com/news/out-of-the-fire-swx-bristol-reopens"
+    },
+    {
+      "title": "Headfirst, Electric Bristol venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/electric-bristol"
+    },
+    {
+      "title": "Electric Bristol, FAQs",
+      "url": "https://support.universe.com/hc/en-us/articles/40692822707469-Electric-Bristol-FAQs"
+    },
+    {
+      "title": "Time Out, Syndicate relaunched as SWX",
+      "url": "https://www.timeout.com/bristol/blog/syndicate-nightclub-relaunched-as-swx-bristol-090115"
+    },
+    {
+      "title": "Bristol24/7 on the change of name",
+      "url": "https://www.bristol247.com/culture/music/farewell-swx-hello-electric-bristol/"
+    }
+  ]
+}

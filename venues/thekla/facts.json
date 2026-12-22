@@ -1,0 +1,92 @@
+{
+  "name": "Thekla",
+  "type": "Boat",
+  "lat": 51.44917,
+  "lng": -2.59518,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Old Profanity Showboat"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Harbourside",
+  "address": "The Grove, East Mud Dock, Bristol BS1 4RB",
+  "original_use": "Vessel",
+  "era": "Post-war",
+  "material": [
+    "Steel"
+  ],
+  "capacity": 400,
+  "room_count": 2,
+  "closing_time": "04:00",
+  "last_entry": "01:30 or 02:00, depending on the night",
+  "dress_code": "Not strict; no team sportswear",
+  "step_free": false,
+  "accessible_toilets": false,
+  "lift": false,
+  "genres": [
+    "Drum & bass",
+    "House",
+    "Techno",
+    "Pop",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 400
+    },
+    {
+      "name": "Top deck bar",
+      "capacity": 170
+    }
+  ],
+  "history": [
+    {
+      "date": "1958-07-12",
+      "title": "Launched as a cargo ship in Büsum, Germany"
+    },
+    {
+      "date": "1983-08-04",
+      "title": "Arrived in Bristol"
+    },
+    {
+      "date": "1984-05-01",
+      "title": "Opened as the Old Profanity Showboat"
+    },
+    {
+      "date": "2006",
+      "title": "Bought by DHP"
+    },
+    {
+      "date": "2019",
+      "title": "£1 million refit and new hull in dry dock"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, The Thekla",
+      "url": "https://en.wikipedia.org/wiki/The_Thekla"
+    },
+    {
+      "title": "Headfirst, Thekla venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/thekla"
+    },
+    {
+      "title": "Skiddle, best clubs in Bristol",
+      "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "Thekla, FAQ",
+      "url": "https://www.theklabristol.co.uk/?p=9139"
+    },
+    {
+      "title": "Thekla, Accessibility",
+      "url": "https://www.theklabristol.co.uk/?p=5697"
+    },
+    {
+      "title": "Skiddle, best student bars and clubs in Bristol",
+      "url": "https://www.skiddle.com/news/all/The-best-student-bars-and-clubs-in-Bristol/56506/"
+    }
+  ]
+}

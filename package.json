@@ -1,0 +1,11 @@
+{
+  "name": "scene-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node src/build.js",
+    "preview": "node src/preview.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

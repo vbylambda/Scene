@@ -1,0 +1,51 @@
+{
+  "name": "Sawmills",
+  "type": "Warehouse",
+  "tags": [
+    "industrial"
+  ],
+  "lat": 51.46015,
+  "lng": -2.57889,
+  "checked": "2026-12-22",
+  "status": "Under threat",
+  "city": "Bristol",
+  "area": "St Jude's",
+  "address": "The Crown Sawmills, Eugene Street, Bristol BS5 0TW",
+  "other_types": [
+    "Outdoor"
+  ],
+  "original_use": "Sawmill and timber yard",
+  "capacity": 4000,
+  "yard": true,
+  "outdoor_music": true,
+  "step_free": true,
+  "accessible_toilets": true,
+  "genres": [
+    "House",
+    "Disco",
+    "Garage",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "sound": "Lambda Labs QX3, fully horn-loaded"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-03",
+      "title": "First full programme of events"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bristol24/7 on Sawmills",
+      "url": "https://www.bristol247.com/culture/music/catch-it-while-you-can-venue-brings-cutting-edge-sound-to-historic-setting/"
+    },
+    {
+      "title": "Headfirst, Sawmills venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/sawmills"
+    }
+  ]
+}

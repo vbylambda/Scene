@@ -1,0 +1,54 @@
+{
+  "name": "Green Works",
+  "type": "Warehouse",
+  "tags": [
+    "industrial"
+  ],
+  "lat": 51.432511,
+  "lng": -2.536871,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Brislington",
+  "address": "16 Clothier Road, Bristol BS4 5PS",
+  "original_use": "Warehouse",
+  "capacity": 360,
+  "yard": true,
+  "step_free": true,
+  "genres": [
+    "Dub & reggae",
+    "Jungle",
+    "Drum & bass",
+    "Dubstep",
+    "Garage",
+    "House",
+    "Hardcore",
+    "Techno"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 360
+    }
+  ],
+  "history": [
+    {
+      "date": "2022-10",
+      "title": "First parties over Halloween weekend"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, Green Works venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/green-works"
+    },
+    {
+      "title": "Bristol24/7, get to know Greenworks",
+      "url": "https://www.bristol247.com/culture/music/get-to-know-greenworks/"
+    },
+    {
+      "title": "Bristol24/7 student guide to clubs",
+      "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
+    }
+  ]
+}

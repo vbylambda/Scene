@@ -1,0 +1,48 @@
+{
+  "name": "The Sunken Rooms",
+  "type": "Club",
+  "lat": 51.456483,
+  "lng": -2.607186,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Lola Lo",
+    "Lola Lo's"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Clifton Triangle",
+  "address": "67 Queens Road, Bristol BS8 1QL",
+  "smoking_area": true,
+  "closing_time": "03:00",
+  "drink_price": "Fair",
+  "dress_code": "Dress to impress",
+  "seating": true,
+  "genres": [
+    "R&B",
+    "Hip-hop"
+  ],
+  "rooms": [
+    {
+      "name": "Main club"
+    },
+    {
+      "name": "Flamingo Lounge"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-10-10",
+      "title": "Lola Lo became The Sunken Rooms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lola Lo Bristol, The Sunken Rooms grand opening",
+      "url": "https://www.lolalobristol.com/event/the-sunken-rooms-grand-opening/"
+    },
+    {
+      "title": "DesignMyNight, The Sunken Rooms (formerly Lola Lo)",
+      "url": "https://www.designmynight.com/bristol/clubs/clifton/lola-lo-bristol"
+    }
+  ]
+}

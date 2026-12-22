@@ -1,0 +1,33 @@
+{
+  "name": "Antix",
+  "type": "Pub or back room",
+  "lat": 51.454288,
+  "lng": -2.602326,
+  "checked": "2026-12-22",
+  "city": "Bristol",
+  "area": "Park Street",
+  "address": "44 Park Street, Bristol BS1 5JG",
+  "closing_time": "06:00",
+  "drink_price": "Fair",
+  "status": "Open",
+  "entry_min": 0,
+  "genres": [
+    "House",
+    "R&B",
+    "Pop"
+  ],
+  "sources": [
+    {
+      "title": "Nightflow, Antix",
+      "url": "https://www.nightflow.com/antix-bristol/"
+    },
+    {
+      "title": "CAMRA, Antix",
+      "url": "https://camra.org.uk/pubs/antix-bristol-114572"
+    },
+    {
+      "title": "Antix, official site",
+      "url": "https://barantix.com/"
+    }
+  ]
+}

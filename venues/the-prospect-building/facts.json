@@ -1,0 +1,65 @@
+{
+  "name": "The Prospect Building",
+  "type": "Warehouse",
+  "tags": [
+    "industrial"
+  ],
+  "lat": 51.448961,
+  "lng": -2.574062,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Propyard"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "St Philip's",
+  "address": "45 Feeder Road, Bristol BS2 0SE",
+  "original_use": "Warehouse",
+  "capacity": 5000,
+  "room_count": 2,
+  "yard": true,
+  "step_free": true,
+  "genres": [
+    "House",
+    "Techno",
+    "Drum & bass",
+    "Dubstep",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Room One",
+      "sound": "L-Acoustics K2 and Kara II"
+    },
+    {
+      "name": "Room Two"
+    }
+  ],
+  "history": [
+    {
+      "date": "2024-09-28",
+      "title": "Opened as the Prospect Building with Overmono"
+    },
+    {
+      "title": "Propyard closed"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, The Prospect Building venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-prospect-building"
+    },
+    {
+      "title": "Bristol24/7 on the Prospect Building's launch",
+      "url": "https://www.bristol247.com/culture/clubs/prospect-building-preps-last-details-before-launch/"
+    },
+    {
+      "title": "Skiddle, best clubs in Bristol",
+      "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "Epigram on the Prospect Building",
+      "url": "https://epigram.org.uk/exploring-the-prospect-building-bristols-new-all-day-music-and-cultural-venue/"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Barbara's Bier Haus",
+  "type": "Club",
+  "lat": 51.450853,
+  "lng": -2.598378,
+  "checked": "2026-12-22",
+  "nicknames": [
+    "Barbara's"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Harbourside",
+  "address": "Barbara's Bier Haus, Canon's Road, Bristol BS1 5UH (part of The South Buildings)",
+  "room_count": 3,
+  "floor_count": 2,
+  "smoking_area": true,
+  "terrace": true,
+  "closing_time": "03:00",
+  "licensed_until": "03:00",
+  "drink_price": "Fair",
+  "step_free": true,
+  "seating": true,
+  "late_food": "Pizza at the bar",
+  "genres": [
+    "Pop",
+    "Live bands",
+    "Hip-hop",
+    "R&B"
+  ],
+  "rooms": [
+    {
+      "name": "Bar 1",
+      "capacity": 300
+    },
+    {
+      "name": "Bar 2",
+      "capacity": 450
+    },
+    {
+      "name": "Karaoke Room",
+      "capacity": 40
+    }
+  ],
+  "sources": [
+    {
+      "title": "DesignMyNight, Barbara's Bier Haus Bristol",
+      "url": "https://www.designmynight.com/bristol/bars/harbourside/barbaras-bier-haus-bristol"
+    },
+    {
+      "title": "Tagvenue, Barbara's Bier Haus",
+      "url": "https://www.tagvenue.com/venues/bristol/55532/barbara-s-bier-haus-bristol"
+    }
+  ]
+}

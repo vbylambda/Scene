@@ -1,0 +1,57 @@
+{
+  "name": "Lost Horizon",
+  "type": "Arts space",
+  "lat": 51.460593,
+  "lng": -2.58021,
+  "checked": "2026-12-22",
+  "nicknames": [
+    "Lost Horizon HQ"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "St Jude's",
+  "address": "1-3 Elton Street, Bristol BS2 9EH",
+  "capacity": 350,
+  "yard": true,
+  "closing_time": "04:00",
+  "step_free": true,
+  "genres": [
+    "Dub & reggae",
+    "Drum & bass",
+    "Jungle",
+    "Garage",
+    "House",
+    "Techno",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 350
+    }
+  ],
+  "history": [
+    {
+      "date": "2021-07-01",
+      "title": "Opened as a bar and arts centre"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Skiddle, Lost Horizon HQ",
+      "url": "https://skiddle.com/whats-on/Bristol/Lost-Horizon-HQ"
+    },
+    {
+      "title": "Headfirst, Lost Horizon venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/losthorizon"
+    },
+    {
+      "title": "Bristol24/7 student guide to clubs",
+      "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
+    },
+    {
+      "title": "DJ Mag on Lost Horizon HQ",
+      "url": "https://djmag.com/news/glastonbury-s-shangri-la-opening-new-venue-bristol-lost-horizon-hq"
+    }
+  ]
+}

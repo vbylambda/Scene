@@ -1,0 +1,50 @@
+{
+  "name": "Trinity Centre",
+  "type": "Arts space",
+  "lat": 51.458642,
+  "lng": -2.5764,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "address": "Trinity Road, Bristol BS2 0NW",
+  "original_use": "Church",
+  "listed": "Grade II*",
+  "genres": [
+    "Dub & reggae",
+    "Jungle",
+    "Live bands"
+  ],
+  "rooms": [
+    {
+      "name": "Main Hall",
+      "capacity": 600,
+      "ceiling_height": 3.9,
+      "sound": "L-Acoustics KARAi line array with eight SB18i subs"
+    },
+    {
+      "name": "Fyfe Hall",
+      "capacity": 300,
+      "ceiling_height": 9.8
+    }
+  ],
+  "history": [
+    {
+      "date": "2004",
+      "title": "Reopened as a community arts centre"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, The Trinity Centre venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-trinity-centre"
+    },
+    {
+      "title": "Visit West, Trinity Centre",
+      "url": "https://www.visitwest.co.uk/trade/things-to-do/trinity-centre-p2427933"
+    },
+    {
+      "title": "Trinity Centre, tech spec (archived site)",
+      "url": "https://archive.trinitybristol.org.uk/news/tech-spec"
+    }
+  ]
+}

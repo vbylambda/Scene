@@ -1,0 +1,100 @@
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { build, loadVenues } from "../src/build.js";
+import { Conflict, github } from "../src/github.js";
+import { mergeVenue, readSceneFile } from "../src/import.js";
+import { capacityLine, markdown, venueBody } from "../src/render.js";
+import { slugify } from "../src/schema.js";
+import { layOut, parseWriting, toMarkdown } from "../src/writing.js";
+import { fakeGithub } from "./fake-github.js";
+
+const SECTIONS = [{ heading: "Overview", prompt: "What is it?" }, { heading: "Sound", prompt: "How does it sound?" }];
+
+test("an empty skeleton has headings and prompts, and reads back as empty", () => {
+  const md = toMarkdown(layOut("", SECTIONS));
+  assert.match(md, /## Overview\n\n<!-- What is it\? -->/);
+  assert.deepEqual(layOut(md, SECTIONS).map((s) => s.text), ["", ""]);
+});
+test("writing survives being saved and opened, including extra sections, stray text and code", () => {
+  const md = "Loose opening.\n\n## Sound\n\nLoud.\n\n### Main room\n\nLouder.\n\n```\n## not a heading\n```\n\n## Ghosts\n\nTwo.";
+  const once = layOut(md, SECTIONS), again = layOut(toMarkdown(once), SECTIONS);
+  assert.deepEqual(again, once);
+  assert.equal(once[0].text, "Loose opening.");
+  assert.equal(once.at(-1).heading, "Ghosts");
+  assert.match(once.find((s) => s.heading === "Sound").text, /## not a heading/);
+  assert.equal(parseWriting("## a\r\n\r\nb").at(0).text, "b");
+});
+test("written text can't run code on the page", () => {
+  const out = markdown('<script>alert(1)</script> [x](javascript:alert) <img src=x onerror=alert(1)> ![y](javascript:y)');
+  assert.doesNotMatch(out, /<script|="javascript|<img src=x/);
+  const v = { slug: "x", facts: { name: "<b>X</b>", type: "Club", website: "javascript:alert(1)" }, writing: "" };
+  assert.doesNotMatch(venueBody({ v, venues: [v], site: { sections: SECTIONS }, base: "/" }), /<b>X|href="javascript/);
+});
+test("names become addresses", () => {
+  assert.equal(slugify("The Mothers' Ruin"), "the-mothers-ruin");
+  assert.equal(slugify("Café & Bar"), "cafe-and-bar");
+});
+test("the capacity sentence counts only known capacities", () => {
+  const v = (slug, capacity) => ({ slug, facts: { capacity } }), all = [v("a", 100), v("b", 200), v("c", 300), v("d", 400), v("e")];
+  assert.equal(capacityLine(all[1], all), "Bigger than 1 of the 3 others with a known capacity.");
+  assert.equal(capacityLine(all[3], all), "The biggest here with a known capacity.");
+  assert.equal(capacityLine(all[4], all), "");
+});
+
+const scene = JSON.stringify({ format: "scene-import", version: 1, checked: "2026-12-22", sources: { a: { url: "https://a.example/", title: "A" } }, crews: [{ name: "Crew" }], spaces: [{
+  name: "Test Room", type: "Club", notes: "Note.", values: { capacity: { value: 200, source: "a", confidence: "likely" }, status: { value: "Open", confidence: "rumour" }, yard: { value: false, confidence: "confirmed" }, queue: { value: "Along the wall", confidence: "confirmed" }, scale_light: { value: 2, confidence: "likely" } },
+  rooms: [{ values: { genres_hosted: { value: ["Techno"], confidence: "likely" }, ceiling_height: { value: 2.4, confidence: "likely" }, booth: { value: "Corner", confidence: "likely" } }, systems: [{ name: "Rig", maker: "Maker" }] }], history: [{ kind: "opening", date: "2001", title: "Opened", source: "a" }],
+}] });
+test("a file from the Scene app keeps facts as facts, and doubts and prose as notes", () => {
+  const [v] = readSceneFile(scene);
+  assert.equal(v.facts.capacity, 200); assert.equal(v.facts.yard, false); assert.equal(v.facts.status, undefined);
+  assert.deepEqual(v.facts.genres, ["Techno"]); assert.deepEqual(v.facts.scales, { light: 2 });
+  assert.deepEqual(v.facts.rooms, [{ name: "Main room", ceiling_height: 2.4, sound: "Maker" }]);
+  assert.deepEqual(v.facts.sources, [{ title: "A", url: "https://a.example/" }]);
+  assert.match(v.notes, /Note\.[\s\S]*Queue: Along the wall/); assert.match(v.notes, /Status: Open \(unconfirmed\)/); assert.match(v.notes, /Booth: Corner/);
+  assert.throws(() => readSceneFile("{}"), /isn’t a Scene export/);
+});
+test("importing never changes what is already there", () => {
+  const [v] = readSceneFile(scene), mine = { facts: { name: "Test Room", type: "Basement", capacity: 150, yard: false, scales: { light: 5 } }, notes: "Mine" };
+  const out = mergeVenue(mine, v);
+  assert.equal(out.facts.capacity, 150); assert.equal(out.facts.type, "Basement"); assert.equal(out.facts.scales.light, 5); assert.equal(out.notes, "Mine");
+  assert.deepEqual(out.facts.genres, ["Techno"]);
+  assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Boat" } }, v).facts.type, "Club");
+});
+
+const api = (gh, token = "good") => github({ repo: "a/b", branch: "main", token, fetch: gh.fetch });
+test("a save is one commit, keeps other files, and handles accents, pictures and deleting", async () => {
+  const gh = fakeGithub({ "a.txt": "é", "b.txt": "b", "c.txt": "c" }), g = api(gh), snap = await g.snapshot();
+  assert.equal(await g.readBlob(snap.files.get("a.txt")), "é");
+  const before = gh.commits.size;
+  await g.save({ "a.txt": "ü", "p.jpg": { base64: Buffer.from([1, 2, 255]).toString("base64") }, "c.txt": null, "missing.txt": null }, "Edit", { "a.txt": snap.files.get("a.txt") });
+  assert.equal(gh.commits.size, before + 1);
+  assert.equal(gh.text("a.txt"), "ü"); assert.equal(gh.text("b.txt"), "b"); assert.equal(gh.text("c.txt"), undefined); assert.deepEqual([...gh.files()["p.jpg"]], [1, 2, 255]);
+});
+test("a page changed elsewhere is never overwritten, but a change to another page is no obstacle", async () => {
+  const gh = fakeGithub({ "a.txt": "1", "b.txt": "1" }), g = api(gh), seen = { "a.txt": (await g.snapshot()).files.get("a.txt") };
+  gh.beforeRef = () => { gh.beforeRef = null; gh.elsewhere("b.txt", "2"); };
+  await g.save({ "a.txt": "mine" }, "Edit", seen);
+  assert.equal(gh.text("a.txt"), "mine"); assert.equal(gh.text("b.txt"), "2");
+  await assert.rejects(g.save({ "a.txt": "older" }, "Edit", seen), Conflict);
+  assert.equal(gh.text("a.txt"), "mine");
+});
+test("a wrong key can't save", async () => { await assert.rejects(api(fakeGithub({}), "bad").check(), /didn’t accept the key/); });
+
+test("the whole site builds, and every link inside it works", async () => {
+  const out = await mkdtemp(join(tmpdir(), "scene-"));
+  try {
+    await build({ out, base: "/Scene/" });
+    const venues = await loadVenues(), pages = ["", "venues/", "numbers/", "about/", "edit/", ...venues.map((v) => `venues/${v.slug}/`)];
+    const links = new Set();
+    for (const p of pages) {
+      const html = await readFile(join(out, p, "index.html"), "utf8");
+      assert.doesNotMatch(html, /undefined|\[object|NaN/, p);
+      for (const [, h] of html.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) links.add(h);
+    }
+    for (const l of links) { assert.ok(l.startsWith("/Scene/"), l); await readFile(join(out, l.slice(7), l.endsWith("/") ? "index.html" : "")); }
+  } finally { await rm(out, { recursive: true, force: true }); }
+});

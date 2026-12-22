@@ -1,0 +1,38 @@
+{
+  "name": "The Boxing Gym",
+  "type": "Club",
+  "lat": 51.461748,
+  "lng": -2.579361,
+  "checked": "2026-12-22",
+  "former_names": [
+    "High Rise"
+  ],
+  "status": "Occasional",
+  "city": "Bristol",
+  "area": "St Jude's",
+  "address": "Riverside Youth Project, Clement Street, Bristol BS2 9ES",
+  "original_use": "Gym and youth centre",
+  "room_count": 4,
+  "yard": true,
+  "other_types": [
+    "Outdoor"
+  ],
+  "genres": [
+    "Drum & bass",
+    "Jungle",
+    "House",
+    "Techno",
+    "Disco",
+    "Dub & reggae"
+  ],
+  "sources": [
+    {
+      "title": "Bristol24/7 student guide to clubs",
+      "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
+    },
+    {
+      "title": "Headfirst, The Boxing Gym venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-boxing-gym"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "The Island",
+  "type": "Arts space",
+  "tags": [
+    "community-run"
+  ],
+  "lat": 51.456965,
+  "lng": -2.593564,
+  "checked": "2026-12-22",
+  "status": "Open",
+  "city": "Bristol",
+  "area": "City centre",
+  "address": "Nelson Street, Bristol BS1 2BE (entrance on an alley off Bridewell Street)",
+  "other_types": [
+    "Basement"
+  ],
+  "original_use": "Police or fire station",
+  "era": "Edwardian",
+  "listed": "Grade II",
+  "capacity": 300,
+  "yard": true,
+  "step_free": false,
+  "accessible_toilets": false,
+  "genres": [
+    "Techno",
+    "Experimental",
+    "House"
+  ],
+  "rooms": [
+    {
+      "name": "Basement venue",
+      "capacity": 300
+    }
+  ],
+  "history": [
+    {
+      "date": "2008",
+      "title": "Artspace Lifespace took over the old police station"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Headfirst, The Island venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-island"
+    },
+    {
+      "title": "The Island venue, access document",
+      "url": "https://artspace.uk/wp-content/uploads/2023/02/Venue-The-Island-Accessibility.pdf"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "The Love Inn",
+  "type": "Pub or back room",
+  "lat": 51.463178,
+  "lng": -2.589823,
+  "checked": "2026-12-22",
+  "former_names": [
+    "Bank of Stokes Croft",
+    "Mackies"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Stokes Croft",
+  "address": "84 Stokes Croft, Bristol BS1 3QY",
+  "capacity": 175,
+  "closing_time": "04:00",
+  "drink_price": "Fair",
+  "seating": true,
+  "genres": [
+    "House",
+    "Disco",
+    "Techno",
+    "Electro"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "capacity": 175
+    }
+  ],
+  "history": [
+    {
+      "date": "2014-02-07",
+      "title": "Reopened as The Love Inn"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CAMRA, Love Inn",
+      "url": "https://camra.org.uk/pubs/love-inn-bristol-114566"
+    },
+    {
+      "title": "Headfirst, The Love Inn venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/the-love-inn"
+    },
+    {
+      "title": "Skiddle, best clubs in Bristol",
+      "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "DesignMyNight, The Love Inn",
+      "url": "https://www.designmynight.com/bristol/bars/stokes-croft/the-love-inn"
+    },
+    {
+      "title": "Stamp The Wax on The Love Inn",
+      "url": "https://www.stampthewax.com/?p=27872"
+    }
+  ]
+}

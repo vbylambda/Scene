@@ -1,0 +1,48 @@
+{
+  "name": "La Rocca",
+  "type": "Club",
+  "lat": 51.456184,
+  "lng": -2.607285,
+  "checked": "2026-12-22",
+  "other_types": [
+    "Basement"
+  ],
+  "city": "Bristol",
+  "area": "Clifton Triangle",
+  "status": "Open",
+  "address": "7-9 Triangle South, Bristol BS8 1EY",
+  "genres": [
+    "Pop",
+    "R&B"
+  ],
+  "rooms": [
+    {
+      "name": "Main room",
+      "floor": "Tile"
+    }
+  ],
+  "history": [
+    {
+      "date": "1969",
+      "title": "Opened"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nightflow, La Rocca",
+      "url": "https://www.nightflow.com/la-rocca-bristol/"
+    },
+    {
+      "title": "Bristol24/7 student guide to clubs",
+      "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
+    },
+    {
+      "title": "Cvent, La Rocca",
+      "url": "https://www.cvent.com/venues/bristol/bar-club/la-rocca-night-club/venue-128376e2-c697-4eb6-8b10-6753b70fcfca"
+    },
+    {
+      "title": "Bristol24/7 on Bristol clubs",
+      "url": "https://www.bristol247.com/student/nightlife/crazy-clubs-dazzling-dance-floors/"
+    }
+  ]
+}
