@@ -46,6 +46,10 @@
       "title": "Lola Lo became The Sunken Rooms"
     }
   ],
+  "night_bus": "8 from Clifton and, in term time, U1N from the Triangle",
+  "walkability": "Easy walk",
+  "website": "https://www.sunkenrooms.com/",
+  "free_water": true,
   "sources": [
     {
       "title": "Lola Lo Bristol, The Sunken Rooms grand opening",
@@ -58,6 +62,18 @@
     {
       "title": "Hire Space, Lola Lo Bristol (capacity, from before the change of name)",
       "url": "https://hirespace.com/Venues/Bristol/95262/Lola-Lo-Bristol"
+    },
+    {
+      "title": "The Sunken Rooms, official site",
+      "url": "https://www.sunkenrooms.com/"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

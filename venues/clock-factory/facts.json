@@ -16,10 +16,72 @@
     "Tekno",
     "Hardcore"
   ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Broadmead",
+  "address": "63 Union Street, Bristol BS1 2AG (entrance on Silver Street)",
+  "room_count": 2,
+  "floor_count": 2,
+  "smoking_area": true,
+  "licensed_until": "03:00",
+  "cloakroom": "Paid",
+  "payment": "Card only",
+  "re_entry": false,
+  "dress_code": "None unless the event sets one",
+  "phone_policy": "Small cameras allowed, no filming on tablets",
+  "step_free": false,
+  "accessible_toilets": false,
+  "lift": false,
+  "medics": true,
+  "strobe_warnings": true,
+  "walkability": "Easy walk",
+  "lat": 51.4575497,
+  "lng": -2.5924648,
+  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
+  "website": "https://www.clockfactorybristol.com/",
+  "search_level": "Everyone; no search, no entry",
+  "checked": "2026-12-22",
+  "free_water": true,
   "sources": [
     {
       "title": "Skiddle, best clubs in Bristol (capacity)",
       "url": "https://www.skiddle.com/news/all/The-Best-Clubs-in-Bristol/55386/"
+    },
+    {
+      "title": "Clock Factory, official site",
+      "url": "https://www.clockfactorybristol.com/"
+    },
+    {
+      "title": "Clock Factory, New Year's Eve listing",
+      "url": "https://www.clockfactorybristol.com/event/clock-factory-nye-the-future-of-jungle/"
+    },
+    {
+      "title": "Clock Factory, terms",
+      "url": "https://www.clockfactorybristol.com/tcs/"
+    },
+    {
+      "title": "Tagvenue, the Light Room",
+      "url": "https://www.tagvenue.com/rooms/bristol/80933/clock-factory/the-light-room"
+    },
+    {
+      "title": "Clock Factory, FAQ",
+      "url": "https://www.clockfactorybristol.com/faq/"
+    },
+    {
+      "title": "Ticket Fairy, Clock Factory",
+      "url": "https://www.ticketfairy.com/events-in-bristol/clock-factory"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

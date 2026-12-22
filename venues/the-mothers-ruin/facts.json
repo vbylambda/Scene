@@ -39,6 +39,13 @@
       "title": "First gig"
     }
   ],
+  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
+  "walkability": "Easy walk",
+  "website": "https://www.mothersruinbristol.co.uk/",
+  "late_food": "Pizza slices and hot dogs",
+  "room_count": 2,
+  "drink_price": "4 pints for £10, 16:00 to 20:00",
+  "free_water": true,
   "sources": [
     {
       "title": "Bristol24/7, The Mothers' Ruin",
@@ -55,6 +62,22 @@
     {
       "title": "Ents24, The Mothers’ Ruin (capacity of the basement)",
       "url": "https://blog.ents24.com/the-mothers-ruin/"
+    },
+    {
+      "title": "The Mothers' Ruin, FAQs",
+      "url": "https://www.mothersruinbristol.co.uk/faqs"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

@@ -12,10 +12,68 @@
     "House",
     "Hip-hop"
   ],
+  "former_names": [
+    "Oceana",
+    "Pryzm"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Harbourside",
+  "address": "The South Buildings, Canon's Road, Bristol BS1 5UH",
+  "room_count": 4,
+  "smoking_area": true,
+  "terrace": true,
+  "licensed_until": "03:00",
+  "drink_price": "Fair",
+  "cloakroom": "Paid",
+  "dress_code": "Smart casual, no hoodies",
+  "step_free": true,
+  "accessible_toilets": true,
+  "lift": true,
+  "seating": true,
+  "walkability": "Easy walk",
+  "lat": 51.4501018,
+  "lng": -2.5989296,
+  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
+  "website": "https://circuitclub.co.uk/bristol/",
+  "checked": "2026-12-22",
+  "free_water": true,
   "sources": [
     {
       "title": "Tagvenue, Circuit Bristol (capacity: its four spaces added together)",
       "url": "https://www.tagvenue.com/venues/bristol/25395/pryzm-bristol-2"
+    },
+    {
+      "title": "Ticket Fairy, Circuit Bristol",
+      "url": "https://www.ticketfairy.com/events-in-bristol/circuit-bristol"
+    },
+    {
+      "title": "Circuit Bristol, official site",
+      "url": "https://circuitclub.co.uk/bristol"
+    },
+    {
+      "title": "DesignMyNight, Circuit Bristol",
+      "url": "https://www.designmynight.com/bristol/clubs/harbourside/circuit"
+    },
+    {
+      "title": "Circuit Bristol, venue hire",
+      "url": "https://circuitclub.co.uk/bristol/venue-hire/"
+    },
+    {
+      "title": "Tagvenue, Circuit Bristol",
+      "url": "https://www.tagvenue.com/venues/bristol/25395/circuit-bristol"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

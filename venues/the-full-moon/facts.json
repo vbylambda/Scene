@@ -43,6 +43,17 @@
       "name": "Pub"
     }
   ],
+  "night_bus": "75 and 76 from Stokes Croft, plus others from the city centre",
+  "walkability": "Easy walk",
+  "website": "https://fmbristol.co.uk/",
+  "listed": "Grade II",
+  "material": [
+    "Stone",
+    "Brick"
+  ],
+  "payment": "Card only",
+  "room_count": 2,
+  "free_water": true,
   "sources": [
     {
       "title": "Headfirst, The Full Moon & Attic Bar venue page",
@@ -55,6 +66,22 @@
     {
       "title": "DesignMyNight, Attic Bar",
       "url": "https://www.designmynight.com/bristol/clubs/stokes-croft/attic-bar"
+    },
+    {
+      "title": "The Full Moon and Attic Bar, official site",
+      "url": "https://fmbristol.co.uk/"
+    },
+    {
+      "title": "Historic England, The Full Moon Public House",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1282188"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

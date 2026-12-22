@@ -40,6 +40,18 @@
       "title": "Opened"
     }
   ],
+  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
+  "walkability": "Easy walk",
+  "website": "https://www.thejamjarbristol.com/",
+  "step_free": false,
+  "accessible_toilets": false,
+  "seating": true,
+  "cloakroom": "Yes",
+  "free_water": true,
+  "licensed_until": "03:00 Sunday to Thursday, 05:00 Friday and Saturday",
+  "room_count": 2,
+  "taxi": "Drop-off in front of the venue",
+  "late_food": "Food on site",
   "sources": [
     {
       "title": "Headfirst, The Jam Jar venue page",
@@ -55,6 +67,22 @@
     },
     {
       "title": "Capacity: an estimate"
+    },
+    {
+      "title": "The Jam Jar, FAQ and accessibility",
+      "url": "https://www.thejamjarbristol.com/accessibility"
+    },
+    {
+      "title": "The Jam Jar, music venue hire",
+      "url": "https://www.thejamjarbristol.com/music-venue-hire"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
     }
   ]
 }

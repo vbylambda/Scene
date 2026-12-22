@@ -41,6 +41,15 @@
       "capacity": 400
     }
   ],
+  "night_bus": "8 and 70 from Temple Meads",
+  "walkability": "Easy walk",
+  "website": "https://www.locoklub.com/",
+  "step_free": true,
+  "cloakroom": "Paid",
+  "payment": "Both",
+  "search_level": "On entry, with male and female door staff",
+  "medics": true,
+  "free_water": true,
   "sources": [
     {
       "title": "Headfirst, Loco Klub venue page",
@@ -65,6 +74,18 @@
     {
       "title": "The Loco Klub, spaces to hire, from a test copy of its website (capacity)",
       "url": "https://locoklub.dev.docandtee.com/?p=198"
+    },
+    {
+      "title": "The Loco Klub, About and FAQs",
+      "url": "https://www.locoklub.com/about/"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

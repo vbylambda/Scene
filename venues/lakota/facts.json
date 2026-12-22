@@ -15,10 +15,89 @@
     "Garage",
     "Techno"
   ],
+  "other_types": [
+    "Outdoor"
+  ],
+  "status": "Open",
+  "city": "Bristol",
+  "area": "Stokes Croft",
+  "address": "6 Upper York Street, Stokes Croft, Bristol BS2 8QN",
+  "original_use": "Brewery",
+  "era": "Victorian",
+  "listed": "Locally listed",
+  "room_count": 8,
+  "floor_count": 3,
+  "yard": true,
+  "outdoor_music": true,
+  "search_level": "Everyone, on entry, at random, and on exit",
+  "phone_policy": "No filming on the Moon Club dance floor",
+  "step_free": true,
+  "accessible_toilets": true,
+  "lift": false,
+  "seating": true,
+  "free_water": true,
+  "medics": true,
+  "strobe_warnings": true,
+  "night_bus": "75 and 76, from Stokes Croft",
+  "taxi": "Drop-off and pick-up point at the venue; it advises pre-booked licensed taxis",
+  "walkability": "Easy walk",
+  "lat": 51.4616219,
+  "lng": -2.5895712,
+  "website": "https://lakota.co.uk/",
+  "welfare_staff": true,
+  "checked": "2026-12-22",
   "sources": [
     {
       "title": "Skiddle, Lakota (capacity)",
       "url": "https://skiddle.com/whats-on/Bristol/Lakota"
+    },
+    {
+      "title": "Lakota, Gardens",
+      "url": "https://lakota.co.uk/spaces/gardens/"
+    },
+    {
+      "title": "Lakota, Events",
+      "url": "https://lakota.co.uk/events/"
+    },
+    {
+      "title": "Lakota, Getting here",
+      "url": "https://lakota.co.uk/getting-here/"
+    },
+    {
+      "title": "Lakota, Nightclub",
+      "url": "https://lakota.co.uk/spaces/nightclub/"
+    },
+    {
+      "title": "Ticket Fairy, Lakota",
+      "url": "https://www.ticketfairy.com/events-in-bristol/lakota"
+    },
+    {
+      "title": "Bristol Civic Society on the Lakota site",
+      "url": "https://www.bristolcivicsociety.org.uk/?p=2996"
+    },
+    {
+      "title": "Lakota, Hire",
+      "url": "https://lakota.co.uk/hire/"
+    },
+    {
+      "title": "Lakota, Club rules",
+      "url": "https://lakota.co.uk/club-rules/"
+    },
+    {
+      "title": "Lakota, Moon Club phone policy",
+      "url": "https://lakota.co.uk/moon-club-opens-with-a-phone-free-dance-floor-policy/"
+    },
+    {
+      "title": "Headfirst, Lakota venue page",
+      "url": "https://www.headfirstbristol.co.uk/whats-on/lakota"
+    },
+    {
+      "title": "Lakota, Welfare policy",
+      "url": "https://lakota.co.uk/welfare-policy/"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
     }
   ]
 }

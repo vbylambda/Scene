@@ -45,6 +45,10 @@
       "title": "First parties over Halloween weekend"
     }
   ],
+  "night_bus": "39 through Brislington",
+  "walkability": "Needs transport",
+  "accessible_toilets": true,
+  "free_water": true,
   "sources": [
     {
       "title": "Headfirst, Green Works venue page",
@@ -57,6 +61,18 @@
     {
       "title": "Bristol24/7 student guide to clubs",
       "url": "https://www.bristol247.com/student/features-student/bristol-24-7-student-guide-2025-unmissable-clubs"
+    },
+    {
+      "title": "HeadBox, Green Works",
+      "url": "https://www.headbox.com/spaces/32663-book-green-works-green-works-bristol"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

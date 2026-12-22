@@ -49,6 +49,13 @@
       "title": "Opened"
     }
   ],
+  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
+  "walkability": "Easy walk",
+  "cloakroom": "Paid",
+  "dress_code": "None, but no football shirts or flip-flops",
+  "step_free": true,
+  "accessible_toilets": false,
+  "free_water": true,
   "sources": [
     {
       "title": "Headfirst, Basement 45 venue page",
@@ -61,6 +68,22 @@
     {
       "title": "Skiddle, best student bars and clubs in Bristol",
       "url": "https://www.skiddle.com/news/all/The-best-student-bars-and-clubs-in-Bristol/56506/"
+    },
+    {
+      "title": "Basement 45, About us",
+      "url": "https://www.basement45.co.uk/about-us"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
+    },
+    {
+      "title": "Medway Council on the licensing condition for free drinking water",
+      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

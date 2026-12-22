@@ -45,6 +45,18 @@
       "title": "First full programme of events"
     }
   ],
+  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
+  "walkability": "Easy walk",
+  "website": "https://www.sawmills.space/",
+  "re_entry": false,
+  "search_level": "Everyone, on entry",
+  "dress_code": "Casual; no football shirts",
+  "cloakroom": "Lockers, first come first served; no bags bigger than A4",
+  "payment": "Card only",
+  "free_water": true,
+  "welfare_staff": true,
+  "medics": true,
+  "late_food": "Food traders at some events, mostly in the daytime",
   "sources": [
     {
       "title": "Bristol24/7 on Sawmills",
@@ -53,6 +65,18 @@
     {
       "title": "Headfirst, Sawmills venue page",
       "url": "https://www.headfirstbristol.co.uk/whats-on/sawmills"
+    },
+    {
+      "title": "Sawmills, Useful info",
+      "url": "https://www.sawmills.space/general-information"
+    },
+    {
+      "title": "First Bus, night bus network",
+      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
+    },
+    {
+      "title": "Travelwest, night buses",
+      "url": "https://travelwest.info/bus/night-buses/"
     }
   ]
 }
