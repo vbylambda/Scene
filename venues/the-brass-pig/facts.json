@@ -24,12 +24,9 @@
   "last_entry": "02:30",
   "entry_min": 0,
   "entry_max": 6,
-  "night_bus": "8 from Clifton and, in term time, U1N from the Triangle",
-  "walkability": "Easy walk",
   "website": "https://thebrasspig.co.uk/",
   "dress_code": "None",
   "cloakroom": "Yes",
-  "free_water": true,
   "sources": [
     {
       "title": "DesignMyNight, The Brass Pig",
@@ -50,14 +47,6 @@
     {
       "title": "The Brass Pig, FAQs",
       "url": "https://thebrasspig.co.uk/faqs/"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
-    },
-    {
-      "title": "Medway Council on the licensing condition for free drinking water",
-      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

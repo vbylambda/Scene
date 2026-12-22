@@ -41,14 +41,10 @@
       "title": "Opened as a bar and arts centre"
     }
   ],
-  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
-  "walkability": "Easy walk",
   "website": "https://www.losthorizonlive.com/",
   "accessible_toilets": true,
   "strobe_warnings": true,
   "floor_count": 1,
-  "taxi": "Drop-off in front of the venue",
-  "free_water": true,
   "sources": [
     {
       "title": "Skiddle, Lost Horizon HQ",
@@ -69,18 +65,6 @@
     {
       "title": "Lost Horizon, FAQs",
       "url": "https://www.losthorizonlive.com/faqs"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
-    },
-    {
-      "title": "Travelwest, night buses",
-      "url": "https://travelwest.info/bus/night-buses/"
-    },
-    {
-      "title": "Medway Council on the licensing condition for free drinking water",
-      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

@@ -34,10 +34,7 @@
       "title": "Opened in Hamilton House"
     }
   ],
-  "night_bus": "75 and 76 from Stokes Croft, plus others from the city centre",
-  "walkability": "Easy walk",
   "website": "https://www.canteenbristol.co.uk/",
-  "free_water": true,
   "sources": [
     {
       "title": "Headfirst, The Canteen venue page",
@@ -54,14 +51,6 @@
     {
       "title": "The Canteen, About",
       "url": "https://www.canteenbristol.co.uk/about-the-canteen-bristol/"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
-    },
-    {
-      "title": "Medway Council on the licensing condition for free drinking water",
-      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

@@ -35,12 +35,8 @@
   "accessible_toilets": true,
   "lift": false,
   "seating": true,
-  "free_water": true,
   "medics": true,
   "strobe_warnings": true,
-  "night_bus": "75 and 76, from Stokes Croft",
-  "taxi": "Drop-off and pick-up point at the venue; it advises pre-booked licensed taxis",
-  "walkability": "Easy walk",
   "lat": 51.4616219,
   "lng": -2.5895712,
   "website": "https://lakota.co.uk/",
@@ -94,10 +90,6 @@
     {
       "title": "Lakota, Welfare policy",
       "url": "https://lakota.co.uk/welfare-policy/"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
     }
   ]
 }

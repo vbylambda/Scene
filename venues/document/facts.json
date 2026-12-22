@@ -17,7 +17,7 @@
   "address": "30 Pennywell Road, Bristol BS5 0TH",
   "original_use": "Document storage",
   "era": "1970s–1990s",
-  "capacity": 3200,
+  "capacity": 3000,
   "yard": true,
   "step_free": true,
   "lift": true,
@@ -40,6 +40,9 @@
       "name": "Record"
     },
     {
+      "name": "Gallery"
+    },
+    {
       "name": "Yard",
       "capacity": 100
     }
@@ -50,8 +53,6 @@
       "title": "Launched as DOCUMENT"
     }
   ],
-  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
-  "walkability": "Easy walk",
   "website": "https://document-bristol.com/",
   "accessible_toilets": true,
   "cloakroom": "Paid",
@@ -66,8 +67,6 @@
   "strobe_warnings": true,
   "seating": true,
   "late_food": "Food traders at events",
-  "taxi": "Uber and Bolt; about 10 minutes from Temple Meads",
-  "free_water": true,
   "sources": [
     {
       "title": "Bristol24/7 on DOCUMENT's launch",
@@ -86,27 +85,12 @@
       "url": "https://tagvenue.com/venues/bristol/42589/document"
     },
     {
-      "title": "Capacity: an estimate"
-    },
-    {
       "title": "DOCUMENT, FAQs",
       "url": "https://document-bristol.com/faqs/"
     },
     {
-      "title": "DOCUMENT, hire",
+      "title": "DOCUMENT, hire (capacity)",
       "url": "https://document-bristol.com/hire/"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
-    },
-    {
-      "title": "Travelwest, night buses",
-      "url": "https://travelwest.info/bus/night-buses/"
-    },
-    {
-      "title": "Medway Council on the licensing condition for free drinking water",
-      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

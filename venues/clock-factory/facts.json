@@ -34,14 +34,11 @@
   "lift": false,
   "medics": true,
   "strobe_warnings": true,
-  "walkability": "Easy walk",
   "lat": 51.4575497,
   "lng": -2.5924648,
-  "night_bus": "From the city centre until about 04:00, with extra routes on Friday and Saturday",
   "website": "https://www.clockfactorybristol.com/",
   "search_level": "Everyone; no search, no entry",
   "checked": "2026-12-22",
-  "free_water": true,
   "sources": [
     {
       "title": "Skiddle, best clubs in Bristol (capacity)",
@@ -70,18 +67,6 @@
     {
       "title": "Ticket Fairy, Clock Factory",
       "url": "https://www.ticketfairy.com/events-in-bristol/clock-factory"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
-    },
-    {
-      "title": "Travelwest, night buses",
-      "url": "https://travelwest.info/bus/night-buses/"
-    },
-    {
-      "title": "Medway Council on the licensing condition for free drinking water",
-      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }

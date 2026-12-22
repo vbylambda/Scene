@@ -54,8 +54,6 @@
       "title": "Propyard closed"
     }
   ],
-  "night_bus": "8 and 70 from Temple Meads",
-  "walkability": "Easy walk",
   "website": "https://www.theprospectbuilding.com/",
   "accessible_toilets": true,
   "search_level": "Everyone, on entry",
@@ -64,8 +62,6 @@
   "welfare_staff": true,
   "medics": true,
   "late_food": "Food traders in the courtyard",
-  "taxi": "Drop-off just off Feeder Road, BS2 0UJ",
-  "free_water": true,
   "sources": [
     {
       "title": "Headfirst, The Prospect Building venue page",
@@ -90,14 +86,6 @@
     {
       "title": "The Prospect Building, FAQs",
       "url": "https://www.theprospectbuilding.com/faqs"
-    },
-    {
-      "title": "First Bus, night bus network",
-      "url": "https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/night-bus-network"
-    },
-    {
-      "title": "Medway Council on the licensing condition for free drinking water",
-      "url": "https://www.medway.gov.uk/info/200179/licensing/212/free_potable_water"
     }
   ]
 }
