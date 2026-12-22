@@ -1,22 +1,15 @@
 {
   "name": "The Boxing Gym",
   "type": "Club",
+  "summary": "A working gym that becomes a multi-room rave venue about once a month.",
+  "checked": "2026-12-22",
+  "address": "Riverside Youth Project, Clement Street, Bristol BS2 9ES",
+  "area": "St Jude's",
+  "city": "Bristol",
   "lat": 51.461748,
   "lng": -2.579361,
-  "checked": "2026-12-22",
-  "former_names": [
-    "High Rise"
-  ],
   "status": "Occasional",
-  "city": "Bristol",
-  "area": "St Jude's",
-  "address": "Riverside Youth Project, Clement Street, Bristol BS2 9ES",
-  "original_use": "Gym and youth centre",
   "room_count": 4,
-  "yard": true,
-  "other_types": [
-    "Outdoor"
-  ],
   "genres": [
     "Drum & bass",
     "Jungle",
@@ -25,6 +18,14 @@
     "Disco",
     "Dub & reggae"
   ],
+  "other_types": [
+    "Outdoor"
+  ],
+  "former_names": [
+    "High Rise"
+  ],
+  "original_use": "Gym and youth centre",
+  "yard": true,
   "sources": [
     {
       "title": "Bristol24/7 student guide to clubs",
