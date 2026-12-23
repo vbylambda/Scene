@@ -36,6 +36,6 @@ npm run preview    # http://localhost:4000/
 npm test
 ```
 
-The site uses [marked](https://github.com/markedjs/marked) (MIT licence, in `src/vendor`) and the Archivo and Source Serif fonts (SIL Open Font Licence, in `src/assets/fonts`).
+The site uses [marked](https://github.com/markedjs/marked) (MIT licence, in `src/vendor`), [MapLibre](https://maplibre.org/) for the map (BSD licence, same folder), and the Archivo and Source Serif fonts (SIL Open Font Licence, in `src/assets/fonts`).
 
 The streets on the map come from [OpenStreetMap](https://www.openstreetmap.org/copyright) (Open Database Licence) through the [Overture Maps Foundation](https://overturemaps.org/). Their credit has to stay under the map.
