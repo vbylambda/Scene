@@ -32,6 +32,9 @@ SCALE_X, SCALE_Y = 2 * 111320 * math.cos(math.radians(LAT)), 2 * 111195
 LEVELS = {"motorway": 0, "trunk": 0, "primary": 0, "secondary": 1, "tertiary": 1, "residential": 2, "unclassified": 2,
           "living_street": 2, "pedestrian": 2, "steps": 3, "footway": 3, "path": 3, "cycleway": 3}
 WATER = {"river", "canal", "water", "dock", "lake", "basin", "pond", "ocean", "sea"}
+# Names written on the map: every part of the city, and these smaller places. The rest are estates and the like.
+PLACES = {"Old City", "Old Market", "St Jude's", "Stokes Croft", "Clifton Village", "Wapping Wharf", "Lawrence Hill", "Paintworks", "The Dings"}
+WATERS = {"Floating Harbour", "River Avon", "New Cut", "River Frome", "Feeder Canal"}
 GREEN = {"park", "recreation_ground", "nature_reserve", "cemetery", "grave_yard", "allotments", "golf_course"}
 
 s3 = pafs.S3FileSystem(anonymous=True, region="us-west-2")
@@ -110,6 +113,18 @@ for row in fetch("transportation", "segment"):
     elif row["subtype"] == "road" and level is not None and (level < 3 or name):
         streets[level, name].append(shape(row))
 
+places = []
+for row in fetch("divisions", "division"):
+    name, point = (row["names"] or {}).get("primary"), shape(row)
+    if FRAME.contains(point) and (row["subtype"] == "macrohood" or name in PLACES):
+        places.append([name, round(point.x), round(point.y)])
+
+water, flows = fetch("base", "water"), collections.defaultdict(list)
+for row in water:
+    name = (row["names"] or {}).get("primary")
+    if name in WATERS and "LineString" in wkb.loads(row["geometry"]).geom_type:
+        flows[name].append(shape(row))
+
 names = sorted({name for _, name in streets if name})
 where = {name: i for i, name in enumerate(names)}
 roads = [[level, where.get(name, -1), line] for (level, name), shapes in sorted(streets.items())
@@ -118,7 +133,8 @@ roads = [[level, where.get(name, -1), line] for (level, name), shapes in sorted(
 OUT.write_text(json.dumps({
     "at": [LNG, LAT], "scale": [round(SCALE_X, 2), SCALE_Y], "box": [round(n) for n in FRAME.bounds],
     "names": names, "roads": roads, "rail": lines(rail, 4, 60),
-    "water": areas(fetch("base", "water"), WATER, 3, 1200),
+    "places": sorted(places), "flows": [[name, line] for name, shapes in sorted(flows.items()) for line in lines(shapes, 6, 200)],
+    "water": areas(water, WATER, 3, 1200),
     "green": areas(fetch("base", "land_use"), GREEN, 6, 6000),
 }, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print(f"{OUT.name}: {OUT.stat().st_size // 1024} KB, {len(roads)} lines")
