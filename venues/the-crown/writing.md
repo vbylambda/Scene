@@ -1,34 +1,34 @@
 ## Overview
 
-<!-- What is this place, and what should someone know before they go? -->
+The crown is a pub in the old city with a two room former wine cellar at the heart of Bristol's dance music scene.
 
 ## The building
 
-<!-- What was it before? How old is it, what is it made of, how easy is the entrance to find, and what stands out once you are in? -->
+The Crown was built in the 18th century and is a Grade II listed building located just off  St Nicholas Market. The upstairs pub spans three floors, a large bar and plenty of seating area. The cellar is entered through a separate door and has a bar area, two dance floors with low arched ceilings, and toilets.
 
 ## The rooms
 
-<!-- Take the rooms one by one: shape, ceiling, floor, booth, bar, pillars, bottlenecks, where to sit, where you can see from. -->
+A typical clubnight at The Crown has only one room open, with the DJ booth and speakers being located at the front of the rectangular room. Behind this, there is a room containing the bar, a small seating area, and a photo booth. Going the other way off the bar takes you to the toilets and room two, which is similar to room one but slightly smaller and only open for occasional events when specified.
 
 ## Sound
 
-<!-- How does the system sound? Bass, clarity, loudness, the best spot to stand, the dead spots, echo, noise from the next room. -->
+The Crown has a reasonable permanent sound system for its size achieving a good volume with some clarity issues. The venue regularly has touring sound systems in which provide enhanced volume and fidelity.
 
 ## Light
 
-<!-- How dark is it? Strobes, lasers, LEDs, haze, projections, daylight at the end of the night. -->
+The venue is quite dark and room one has some simple LED lighting that will stay one colour throughout an event. Room two's lighting varies by event.
 
 ## Atmosphere
 
-<!-- Who goes, and what are they like together? Energy, talking, heat, air, sweat on the ceiling. -->
+You see people of all ages and cultures at The Crown, with it being particularly popular with people from 'alternative' subcultures. It is a very social venue with the smoking area in St Nicholas Market being a particular hub of conversation. It can be very busy on weekends and special occasions but is often quite quiet on weekdays.
 
 ## Music
 
-<!-- What gets played here, and what suits the room best? -->
+The Crown acts as a hub for Bristol's dance music scene with a large variety of  music frequently being played there. Drum and bass, jungle, hardcore, and garage are the most common genres at the venue. Each Monday, there is an open decks night as part of the venues efforts to platform up and coming artists.
 
 ## Getting in
 
-<!-- The queue, the search, the door staff, ID, re-entry, dress code, phones. -->
+ID will be checked upon entry to the venue and handbags are also sometimes searched. Normally there is no queue into the cellar but there may be one on special occasions like Halloween. Re entry is available until 02:45.
 
 ## Outside
 
@@ -36,7 +36,7 @@
 
 ## Access and welfare
 
-<!-- Steps, toilets, seating, somewhere quiet, water, welfare staff. -->
+Toilets are provided in both the pub and cellar, with the cellar ones generally used as unisex. The cellar is only accessible by steep stairs.
 
 ## Getting home
 
