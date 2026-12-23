@@ -6,6 +6,7 @@
   "address": "The Crown Sawmills, Eugene Street, Bristol BS5 0TW",
   "area": "St Jude's",
   "city": "Bristol",
+  "website": "https://www.sawmills.space/",
   "lat": 51.46015,
   "lng": -2.57889,
   "status": "Under threat",
@@ -27,12 +28,24 @@
     "industrial"
   ],
   "original_use": "Sawmill and timber yard",
+  "entry_min": 10,
+  "entry_max": 35,
+  "cloakroom": "Lockers, first come first served; no bags bigger than A4",
+  "payment": "Card only",
+  "search_level": "Thorough",
+  "re_entry": false,
+  "dress_code": "Casual; no football shirts",
+  "smoking_area": true,
+  "terrace": false,
   "yard": true,
+  "outdoor_cover": "Partial",
   "outdoor_music": true,
   "step_free": true,
   "accessible_toilets": true,
-  "entry_min": 10,
-  "entry_max": 35,
+  "seating": true,
+  "welfare_staff": true,
+  "medics": true,
+  "late_food": "Food traders at some events, mostly in the daytime",
   "rooms": [
     {
       "name": "Main room",
@@ -45,15 +58,6 @@
       "title": "First full programme of events"
     }
   ],
-  "website": "https://www.sawmills.space/",
-  "re_entry": false,
-  "search_level": "Everyone, on entry",
-  "dress_code": "Casual; no football shirts",
-  "cloakroom": "Lockers, first come first served; no bags bigger than A4",
-  "payment": "Card only",
-  "welfare_staff": true,
-  "medics": true,
-  "late_food": "Food traders at some events, mostly in the daytime",
   "sources": [
     {
       "title": "Bristol24/7 on Sawmills",
