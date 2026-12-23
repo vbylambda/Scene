@@ -52,5 +52,35 @@
       "heading": "Then and now",
       "prompt": "How has it changed over the years, and what was it like before?"
     }
+  ],
+  "about": [
+    {
+      "heading": "What Scene is",
+      "prompt": "What is this site for, and who is it for?"
+    },
+    {
+      "heading": "Who writes it",
+      "prompt": "Who are you, and why Bristol’s venues?"
+    },
+    {
+      "heading": "How venues are chosen",
+      "prompt": "What gets a venue a page, and what keeps one out?"
+    },
+    {
+      "heading": "How the scores work",
+      "prompt": "Who gives the scores, and what are they based on? What do a 1 and a 5 mean for Light, Space, Finish, Sound, Mood, and Discovery?"
+    },
+    {
+      "heading": "Where the facts come from",
+      "prompt": "How are capacities, prices, and times found and checked, and what does “c.” mean?"
+    },
+    {
+      "heading": "Corrections",
+      "prompt": "What should someone do if a page is wrong or out of date?"
+    },
+    {
+      "heading": "Get in touch",
+      "prompt": "How can people reach you?"
+    }
   ]
 }

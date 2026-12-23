@@ -14,7 +14,8 @@ Everything can also be edited here on GitHub:
 | A venue’s facts | `venues/<venue>/facts.json` |
 | Notes to write from, not shown on the site | `venues/<venue>/notes.md` |
 | Home and About text | `pages/` |
-| Site name, headline, and the headings and prompts every venue starts with | `site.json` |
+| Site name, headline, and the headings and prompts that every venue and the About page start with | `site.json` |
+| How similar and nearby venues are picked | `src/similar.js` |
 | The list of possible facts | `src/schema.js` |
 | The streets on the map | `tools/make-map.py`, which redraws `src/assets/map.json` |
 | Colours and type | `src/assets/style.css` |

@@ -114,7 +114,11 @@ input::placeholder, textarea::placeholder { color: var(--soft); opacity: 1; }
 .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; padding: 9px 20px 9px 0; border-bottom: 1px solid var(--line); } thead th { font-weight: 400; color: var(--soft); font-size: 0.9rem; } tbody th { font-weight: 650; } td { font-variant-numeric: tabular-nums; }
 .timeline li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--line); } .timeline time { font-weight: 650; }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; } .photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.near { display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 650; }
+.whats-on { margin-top: 28px; } .whats-on a { display: inline-block; background: #141414; color: #fff; font-weight: 750; font-size: 1.1rem; padding: 11px 18px; text-decoration: none; } .whats-on span { font-weight: 400; } .whats-on a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+/* Similar and nearby venues, each on its own colour of paper */
+.more-note { color: var(--soft); margin: -10px 0 14px; } .more { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .more a { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; height: 100%; min-height: 130px; padding: 14px 16px; text-decoration: none; }
+.more b { font-weight: 800; font-stretch: 75%; font-size: 1.7rem; line-height: 1; overflow-wrap: break-word; } .more span { font-size: 0.9rem; line-height: 1.35; } .more a:hover b { text-decoration: underline; text-decoration-thickness: 3px; }
+@media (max-width: 900px) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 420px) { .more a { min-height: 110px; padding: 12px; } .more b { font-size: 1.4rem; } }
 .sources { margin-top: 64px; font-size: 0.95rem; } .sources summary { cursor: pointer; padding-block: 8px; } .sources ul { padding-left: 1.2em; margin-top: 8px; }
 
 /* Numbers */

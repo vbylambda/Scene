@@ -142,6 +142,11 @@ const section = (s) => `<section id="s-${esc(encodeURIComponent(s.heading))}" da
 <div class="sec-head">${s.extra ? `<label style="flex:1">Heading<input data-title value="${esc(s.heading)}"></label>` : `<h2>${esc(s.heading || "Before the first heading")}</h2>`}<small></small></div>
 <textarea data-md aria-label="${esc(s.heading || "Opening text")}" placeholder="${esc(s.prompt || "Write here")}">${esc(s.text)}</textarea></section>`;
 
+const readSections = () => $$(".writing section").map((el) => ({ heading: $("[data-title]", el)?.value.replace(/^#+\s*/, "").trim() ?? el.dataset.heading, prompt: el.dataset.prompt, text: $("textarea", el).value, extra: Boolean($("[data-title]", el)) }));
+const addSection = (b, grow) => { const el = html(section({ heading: "", prompt: "", text: "", extra: true })).firstChild; b.parentElement.before(el); grow($("textarea", el)); $("input", el).focus(); };
+const ADD_SECTION = '<p style="margin-top:32px"><button type="button" class="btn" data-section>Add a section of your own</button></p>';
+const countIn = (el) => { const n = countWords($("textarea", el).value); $("small", el).textContent = n ? plural(n, "word") : ""; };
+
 const KNOWN = ["name", "type", "other_types", "summary", "updated", "checked", ...FACT_GROUPS.flatMap((g) => g.fields.map((f) => f.key)), "scales", ...Object.keys(TABLES), "photos"];
 const inOrder = (o) => Object.fromEntries([...KNOWN, ...Object.keys(o).filter((k) => !KNOWN.includes(k))].filter((k) => filled(o[k])).map((k) => [k, o[k]]));
 
@@ -175,7 +180,7 @@ async function editVenue(slug) {
     if (!Object.keys(facts.scales).length) delete facts.scales;
     for (const t of Object.keys(TABLES)) facts[t] = $$(`[data-table=${t}] .line`).map((el) => Object.fromEntries(TABLES[t].cols.map((c) => [c.key, readControl(c, $(`[data-key="${c.key}"]`, el))]).filter(([, v]) => filled(v)))).filter((r) => Object.keys(r).length);
     facts.photos = photos.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => filled(v))));
-    const sections = $$(".writing section").map((el) => ({ heading: $("[data-title]", el)?.value.replace(/^#+\s*/, "").trim() ?? el.dataset.heading, prompt: el.dataset.prompt, text: $("textarea", el).value, extra: Boolean($("[data-title]", el)) }));
+    const sections = readSections();
     return { facts: inOrder(facts), sections, notes: $("[data-notes]").value };
   };
 
@@ -201,7 +206,7 @@ async function editVenue(slug) {
 <div class="also" role="group" aria-label="Also in">Also in<div class="toggles" data-types>${Object.keys(TYPES).map((t) => `<button type="button" aria-pressed="${t !== f.type && typesOf(f).includes(t)}"${t === f.type ? " hidden" : ""}>${esc(t)}</button>`).join("")}</div></div>
 <input class="name" data-name aria-label="Name" value="${esc(f.name)}">
 <label>In one line<textarea class="sum" data-summary rows="1" placeholder="Sum it up in a sentence">${esc(f.summary)}</textarea></label></div></div>
-<div class="columns"><div class="writing"><p class="hint">Write as much or as little as you like. Sections you leave empty don’t appear on the public page. ${MD_HINT}</p>${value.sections.map(section).join("")}<p style="margin-top:32px"><button type="button" class="btn" data-section>Add a section of your own</button></p></div>
+<div class="columns"><div class="writing"><p class="hint">Write as much or as little as you like. Sections you leave empty don’t appear on the public page. ${MD_HINT}</p>${value.sections.map(section).join("")}${ADD_SECTION}</div>
 <div class="panel"><p class="hint">Leave anything you don’t know blank.</p>
 ${FACT_GROUPS.map((g, i) => `<details${i < 2 ? " open" : ""}><summary>${g.title}</summary><div class="stack">${g.fields.map((x) => factField(x, f[x.key])).join("")}</div></details>`).join("")}
 <details${f.scales ? " open" : ""}><summary>What it’s like, 1 to 5</summary><div class="stack">${SCALES.map((s) => `<div><b>${s.label}</b><div class="pick" data-scale="${s.key}" role="group" aria-label="${s.label}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-score="${shownScore(s, n)}" aria-pressed="${f.scales?.[s.key] === shownScore(s, n)}">${n}</button>`).join("")}</div><span class="ends"><span>${s.low}</span><span>${s.high}</span></span></div>`).join("")}</div></details></div></div>
@@ -211,8 +216,7 @@ ${Object.entries(TABLES).map(([t, d]) => `<section class="wide" data-table="${t}
 <section class="wide"><button type="button" class="btn" data-delete>Delete this venue</button></section>`;
 
   editor({ key: slug, seen: based, draft: saved, collect, save, body, extra: `<a class="btn" href="${base}venues/${slug}/">View page</a>`, ready({ changed, grow, say, isDirty }) {
-    const count = (el) => { const n = countWords($("textarea", el).value); $("small", el).textContent = n ? plural(n, "word") : ""; };
-    $$(".writing section").forEach(count);
+    $$(".writing section").forEach(countIn);
     const drawPhotos = () => {
       $(".pics").replaceChildren(...photos.map((x, i) => {
         const el = html(`<div class="stack"><img alt=""><label>Caption<input data-cap value="${esc(x.caption)}"></label><label>Credit<input data-credit value="${esc(x.credit)}"></label><div class="acts">${i ? '<button type="button" class="btn small" data-first>Put first</button>' : ""}<button type="button" class="btn small" data-off>Remove</button></div></div>`).firstChild;
@@ -242,7 +246,7 @@ ${Object.entries(TABLES).map(([t, d]) => `<section class="wide" data-table="${t}
     onbeforeunload = (e) => { if (isDirty() && fresh.size) e.preventDefault(); };
     const box = $(".editing");
     box.addEventListener("input", (e) => {
-      const sec = e.target.closest(".writing section"); if (sec) count(sec);
+      const sec = e.target.closest(".writing section"); if (sec) countIn(sec);
       if (e.target.matches("[data-type]")) { $(".editing > .stock").className = `stock stock-${TYPES[e.target.value]}`; $$("[data-types] button").forEach((b) => { b.hidden = b.textContent === e.target.value; }); }
       const t = $(`.toggles[data-for="${e.target.dataset.key}"]`); if (t) { const on = splitList(e.target.value); $$("button", t).forEach((b) => b.setAttribute("aria-pressed", on.includes(b.textContent))); }
     });
@@ -257,7 +261,7 @@ ${Object.entries(TABLES).map(([t, d]) => `<section class="wide" data-table="${t}
         const on = b.getAttribute("aria-pressed") === "true"; $$("button", b.parentElement).forEach((o) => o.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", String(!on)); changed();
       } else if ("add" in b.dataset) { const sec = b.closest("[data-table]"); $(".lines", sec).append(html(line(sec.dataset.table))); $(".line:last-child input", sec).focus(); }
       else if ("remove" in b.dataset) { b.closest(".line").remove(); changed(); }
-      else if ("section" in b.dataset) { const el = html(section({ heading: "", prompt: "", text: "", extra: true })).firstChild; b.parentElement.before(el); grow($("textarea", el)); $("input", el).focus(); }
+      else if ("section" in b.dataset) addSection(b, grow);
       else if ("delete" in b.dataset) confirmThen(`Delete ${was.name}?`, "Its page, writing, facts and photos leave the site. You could still get them back from the repository’s history on GitHub.", "Delete", async () => {
         const now = await gh.snapshot();
         await gh.save(Object.fromEntries([...now.files.keys()].filter((x) => x.startsWith(`venues/${slug}/`)).map((x) => [x, null])), `Delete ${was.name}`, seen);
@@ -293,13 +297,22 @@ async function editPage(name) {
   const path = `pages/${name}.md`, snap = await gh.snapshot(), home = name === "home";
   const seen = { [path]: snap.files.get(path) ?? null, ...(home ? { "site.json": snap.files.get("site.json") } : {}) };
   const text = await gh.readBlob(seen[path]), siteText = home ? await gh.readBlob(seen["site.json"]) : "", saved = load(`draft:page-${name}`);
-  const now = home ? JSON.parse(siteText) : data.site, v = saved?.value ?? { text: text.replace(/<!--[\s\S]*?-->/g, "").trim(), title: now.title, tagline: now.tagline };
-  const collect = () => ({ text: $("[data-md]").value, title: $("[data-title]")?.value.trim(), tagline: $("[data-tag]")?.value.trim() });
+  const now = home ? JSON.parse(siteText) : data.site, v = saved?.value ?? { text: home ? text.replace(/<!--[\s\S]*?-->/g, "").trim() : text, title: now.title, tagline: now.tagline };
+  const collect = () => ({ text: home ? $("[data-md]").value : toMarkdown(readSections()), title: $("[data-title]")?.value.trim(), tagline: $("[data-tag]")?.value.trim() });
   editor({
     key: `page-${name}`, seen: saved?.seen ?? seen, draft: saved, collect,
-    body: `${top(home ? "Home page" : "About page")}<div class="wide stack prose-edit" style="max-width:54rem;margin-left:max(0px,calc((100% - var(--max) - 2 * var(--edge)) / 2))">${home ? `<label>Site name<input data-title value="${esc(v.title)}"></label><label>Headline<input data-tag value="${esc(v.tagline)}"></label>` : ""}<label>${home ? "Introduction" : "Text"}<textarea data-md placeholder="${home ? "What this site is, who it is for, and where to start." : "Who writes this, how you choose venues, and how to get in touch."}">${esc(v.text)}</textarea></label><p class="hint">${MD_HINT} For a heading, start a line with “## ”.</p></div>`,
+    body: home ? `${top("Home page")}<div class="wide stack prose-edit" style="max-width:54rem;margin-left:max(0px,calc((100% - var(--max) - 2 * var(--edge)) / 2))"><label>Site name<input data-title value="${esc(v.title)}"></label><label>Headline<input data-tag value="${esc(v.tagline)}"></label><label>Introduction<textarea data-md placeholder="What this site is, who it is for, and where to start.">${esc(v.text)}</textarea></label><p class="hint">${MD_HINT} For a heading, start a line with “## ”.</p></div>` : `${top("About page")}<div class="wide"><div class="writing"><p class="hint">Sections you leave empty don’t appear on the public page. ${MD_HINT}</p>${layOut(v.text, data.site.about ?? []).map(section).join("")}${ADD_SECTION}</div></div>`,
+    ready({ grow }) {
+      if (home) return;
+      const box = $(".editing");
+      $$(".writing section").forEach(countIn);
+      box.addEventListener("input", (e) => { const sec = e.target.closest(".writing section"); if (sec) countIn(sec); });
+      box.addEventListener("click", (e) => { const b = e.target.closest("[data-section]"); if (b) addSection(b, grow); });
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    },
     async save() {
       const c = collect(), files = { [path]: `${c.text.trim()}\n` };
+      if (!home && readSections().some((s) => s.extra && !s.heading && s.text.trim())) throw new Error("One of the sections you added needs a heading.");
       if (home) {
         if (!c.title || !c.tagline) throw new Error("The site needs a name and a headline.");
         if (c.title !== now.title || c.tagline !== now.tagline) files["site.json"] = `${JSON.stringify({ ...now, title: c.title, tagline: c.tagline }, null, 2)}\n`;

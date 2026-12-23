@@ -8,7 +8,8 @@ import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
 import { core, gather, points } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
-import { capacityLine, capacityText, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
+import { aboutBody, capacityLine, capacityText, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
+import { distanceText, nearestTo, similarTo } from "../src/similar.js";
 import { slugify, typesOf, withTypesNow } from "../src/schema.js";
 import { layOut, parseWriting, toMarkdown } from "../src/writing.js";
 import { fakeGithub } from "./fake-github.js";
@@ -162,4 +163,30 @@ test("venues close together share a marker, and a distant one doesn't stretch th
   assert.deepEqual(gather([{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 90, y: 0 }], 20).map((g) => g.all.length), [2, 1]);
   const town = [0, 100, 200, 300, 400].map((x) => ({ x, y: 0 }));
   assert.equal(core([...town, { x: 9000, y: 0 }]).length, 5); assert.equal(core(town).length, 5);
+test("similar venues go by scores and music, and never include a closed venue or the page itself", () => {
+  const v = (slug, scales, genres, more) => ({ slug, writing: "", facts: { name: slug, type: "Nightclub", scales, genres, ...more } });
+  const dark = { light: 1, space: 1, finish: 1, sound: 5, mood: 5, discovery: 3 }, bright = { light: 5, space: 5, finish: 5, sound: 1, mood: 1, discovery: 3 };
+  const me = v("me", dark, ["Techno"]), all = [me, v("twin", dark, ["Techno"]), v("opposite", bright, ["Pop"]), v("shut", dark, ["Techno"], { status: "Closed" }), v("unscored", undefined, ["Techno"]), v("blank")];
+  const out = similarTo(me, all);
+  assert.deepEqual(out.map((x) => x.venue.slug), ["twin", "unscored"]);
+  assert.deepEqual(out[0].shared, ["Dark", "Packed", "Raw", "Superb sound", "Party mood", "Techno"]);
+  assert.deepEqual(out[1].shared, ["Techno"]);
+  assert.deepEqual(similarTo(v("blank"), all), []);
+});
+test("nearby venues are the closest first, with rough distances", () => {
+  const v = (slug, lat, lng, status) => ({ slug, facts: { name: slug, lat, lng, status } });
+  const me = v("me", 51.45, -2.6), all = [me, v("far", 51.47, -2.6), v("near", 51.4527, -2.6), v("shut", 51.45, -2.6, "Demolished"), v("nowhere")];
+  assert.deepEqual(nearestTo(me, all).map((x) => [x.venue.slug, distanceText(x.metres)]), [["near", "About 300 m away"], ["far", "About 2.2 km away"]]);
+  assert.deepEqual(nearestTo(v("nowhere"), all), []);
+});
+test("the What’s on link names where it goes, and is left off when it can’t be used", () => {
+  const show = (facts) => { const v = { slug: "x", writing: "", facts: { name: "X", type: "Pub", ...facts } }; return venueBody({ v, venues: [v], site: { sections: [] }, base: "/" }); };
+  assert.match(show({ whats_on: "https://www.headfirstbristol.co.uk/whats-on/x" }), /href="https:\/\/www\.headfirstbristol\.co\.uk\/whats-on\/x"[^>]*>What’s on <span>via Headfirst</);
+  assert.match(show({ whats_on: "https://x.example/whats-on", website: "www.x.example" }), /via their website/);
+  for (const bad of [{}, { whats_on: "javascript:alert(1)" }, { whats_on: "nonsense" }, { whats_on: "https://x.example/", status: "Closed" }]) assert.doesNotMatch(show(bad), /whats-on|javascript/);
+});
+test("empty parts of the About page are prompts for the owner only", () => {
+  const site = { about: SECTIONS }, html = aboutBody({ site, base: "/", text: "## Overview\n\nHello.\n\n## Sound\n\n<!-- How does it sound? -->\n" });
+  assert.match(html, /<section><h2>Overview<\/h2><p>Hello/);
+  assert.match(html, /<section class="blank" data-owner hidden><h2>Sound<\/h2><p><a href="\/edit\/\?page=about#s-Sound">/);
 });
