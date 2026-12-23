@@ -6,7 +6,7 @@ import test from "node:test";
 import { build, loadVenues } from "../src/build.js";
 import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
-import { core, gather, points } from "../src/assets/map.js";
+import { along, core, gather, points } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
 import { closest, differs } from "../src/assets/desk.js";
 import { pack } from "../src/assets/numbers.js";
@@ -269,4 +269,9 @@ test("the list's address brings back the same filters, and nonsense in it is ign
 test("the venues page can't be broken by what is typed into a venue", () => {
   const v = { slug: "x", writing: "", facts: { name: "X", type: "Pub", summary: "</script><b>x" } }, html = venuesBody({ venues: [v], site: { sections: [] }, base: "/" });
   assert.doesNotMatch(html, /<b>x/); assert.match(JSON.parse(/id="venues-data">(.*)<\/script>/.exec(html)[1]).venues[0].find, /<\/script><b>x/);
+});
+test("nearby venues end up in one marker however they are listed, and names sit on their street", () => {
+  const row = [0, 20, 40, 200].map((x) => ({ x, y: 0 })), sizes = (l) => gather(l, 25).map((g) => g.all.length).sort().join();
+  assert.equal(sizes(row), sizes([...row].reverse())); assert.equal(gather(row, 0).length, 4);
+  assert.deepEqual(along({ pts: [[0, 0], [10, 0], [10, 10]], at: [0, 10, 20] }, 15), [10, 5]);
 });
