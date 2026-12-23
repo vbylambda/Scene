@@ -33,15 +33,24 @@ if (follow) import("./numbers.js").then((m) => m.startNumbers(follow));
 
 const venues = document.getElementById("venues");
 if (venues) {
-  let map;
-  const rows = startVenues(venues, () => map?.refresh());
-  // The map loads when it is nearly in view, as most visits never reach it.
-  const section = document.getElementById("map");
-  section.hidden = document.querySelector("[data-to-map]").hidden = false;
-  new IntersectionObserver((seen, watch) => {
-    if (!seen.some((e) => e.isIntersecting)) return;
-    watch.disconnect();
+  let map, asked = false;
+  const rows = startVenues(venues, () => map?.refresh()), section = document.getElementById("map"), views = document.querySelector(".views");
+  // The list or the map, under the same filters. The map loads the first time it is asked for.
+  const show = (view) => {
+    const mapped = view === "map";
+    document.body.classList.toggle("mapped", mapped); section.hidden = !mapped;
+    for (const b of views.children) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+    if (!mapped || asked) return;
+    asked = true;
     import("./map.js").then((m) => m.startMap(section, rows)).then((m) => { map = m; }).catch(() => { section.querySelector(".map").textContent = "The map didn’t load. Reload the page to try again."; });
-  }, { rootMargin: "500px" }).observe(section);
-  if (location.hash === "#map") section.scrollIntoView();
+  };
+  const follow = () => show(location.hash === "#map" ? "map" : "list");
+  views.hidden = false;
+  views.addEventListener("click", (e) => {
+    const view = e.target.closest("button")?.dataset.view;
+    if (!view) return;
+    history.replaceState(null, "", location.pathname + location.search + (view === "map" ? "#map" : ""));
+    show(view); scrollTo(0, 0);
+  });
+  addEventListener("hashchange", follow); follow();
 }
