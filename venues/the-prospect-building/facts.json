@@ -2,24 +2,16 @@
   "name": "The Prospect Building",
   "type": "Warehouse",
   "summary": "A large warehouse venue for big-name DJs and live acts.",
-  "tags": [
-    "industrial"
-  ],
+  "checked": "2026-12-22",
+  "address": "45 Feeder Road, Bristol BS2 0SE",
+  "area": "St Philip's",
+  "city": "Bristol",
+  "website": "https://www.theprospectbuilding.com/",
   "lat": 51.448961,
   "lng": -2.574062,
-  "checked": "2026-12-22",
-  "former_names": [
-    "Propyard"
-  ],
-  "status": "Open",
-  "city": "Bristol",
-  "area": "St Philip's",
-  "address": "45 Feeder Road, Bristol BS2 0SE",
-  "original_use": "Warehouse",
+  "status": "Occasional",
   "capacity": 4350,
   "room_count": 2,
-  "yard": true,
-  "step_free": true,
   "genres": [
     "Drum & bass",
     "Jungle",
@@ -29,8 +21,26 @@
     "Garage",
     "Live bands"
   ],
+  "former_names": [
+    "Propyard"
+  ],
+  "tags": [
+    "industrial"
+  ],
+  "original_use": "Warehouse",
   "entry_min": 10,
   "entry_max": 50,
+  "cloakroom": "Paid",
+  "search_level": "Everyone, on entry",
+  "smoking_area": true,
+  "yard": true,
+  "outdoor_cover": "Partial",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "welfare_staff": true,
+  "medics": true,
+  "late_food": "Food traders in the courtyard",
   "rooms": [
     {
       "name": "Room One",
@@ -53,14 +63,6 @@
       "title": "Propyard closed"
     }
   ],
-  "website": "https://www.theprospectbuilding.com/",
-  "accessible_toilets": true,
-  "search_level": "Everyone, on entry",
-  "cloakroom": "Paid",
-  "smoking_area": true,
-  "welfare_staff": true,
-  "medics": true,
-  "late_food": "Food traders in the courtyard",
   "sources": [
     {
       "title": "Headfirst, The Prospect Building venue page",
