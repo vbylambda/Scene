@@ -1,26 +1,26 @@
 ## Overview
 
-<!-- What is this place, and what should someone know before they go? -->
+After dark is an underground live music venue, focusing on house and garage. It is an intimate venue offering a high quality sound system, seating area, and beer pong.
 
 ## The building
 
-<!-- What was it before? How old is it, what is it made of, how easy is the entrance to find, and what stands out once you are in? -->
+The club is located in a period building on St Stephen's street, occupying it's ground and basement floors.
 
 ## The rooms
 
-<!-- Take the rooms one by one: shape, ceiling, floor, booth, bar, pillars, bottlenecks, where to sit, where you can see from. -->
+The club has one rectangular dance floor with a low arched ceiling made of stone. It adjoins the bar area and an area with seating and beer pong through to the toilets.
 
 ## Sound
 
-<!-- How does the system sound? Bass, clarity, loudness, the best spot to stand, the dead spots, echo, noise from the next room. -->
+The Martin Audio sound system, along with acoustic panels on the walls provide excellent bass and clarity with great volume for a venue of this size.
 
 ## Light
 
-<!-- How dark is it? Strobes, lasers, LEDs, haze, projections, daylight at the end of the night. -->
+There are lasers, strobe lights, and LED strips, however the dance floor is still relatively dark.
 
 ## Atmosphere
 
-<!-- Who goes, and what are they like together? Energy, talking, heat, air, sweat on the ceiling. -->
+The club is frequented by young people and students, but it's common to see people of all ages there. When busy, it can have a lively atmosphere, otherwise the venue lends itself to a more low-key vibe.
 
 ## Music
 
