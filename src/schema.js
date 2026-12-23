@@ -65,14 +65,18 @@ export const FACT_GROUPS = [
 ];
 export const FIELDS = FACT_GROUPS.flatMap((g) => g.fields);
 
+// Scores run from 1 (low) to 5 (high). `flip` marks one stored the other way
+// round, as the Scene app does (1 is packed): always read it through shownScore.
 export const SCALES = [
-  { key: "light", label: "Light", low: "Pitch black", high: "Fully lit" },
-  { key: "space", label: "Space", low: "Shoulder to shoulder", high: "Room to roam" },
+  { key: "light", label: "Light", low: "Dark", high: "Bright" },
+  { key: "space", label: "Space", low: "Roomy", high: "Packed", flip: true },
   { key: "finish", label: "Finish", low: "Raw", high: "Polished" },
-  { key: "sound", label: "Sound system", low: "Poor", high: "Superb" },
-  { key: "mood", label: "Mood", low: "Heads-down", high: "Party" },
-  { key: "discovery", label: "Discovery", low: "Everyone knows it", high: "Barely known" },
+  { key: "sound", label: "Sound", low: "Poor", high: "Superb" },
+  { key: "mood", label: "Mood", low: "Laid-back", high: "Party" },
+  { key: "discovery", label: "Discovery", low: "Hidden", high: "Famous", flip: true },
 ];
+/** Turns a stored score into the one shown, and a shown one back into the stored one. */
+export const shownScore = (scale, n) => (scale.flip ? 6 - Number(n) : Number(n));
 
 // Lists with several boxes per line.
 export const TABLES = {

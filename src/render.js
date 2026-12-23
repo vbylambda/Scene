@@ -1,7 +1,7 @@
 // Page templates. Used by the build, and by the editor to show a page the
 // moment it is saved. Everything here returns a string of HTML.
 import { Marked } from "./vendor/marked.js";
-import { FACT_GROUPS, GONE, SCALES, TYPES, filled } from "./schema.js";
+import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore } from "./schema.js";
 import { countWords, layOut } from "./writing.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -101,6 +101,11 @@ const niceDate = (d) => {
   return [m[3] && Number(m[3]), month, m[1]].filter(Boolean).join(" ");
 };
 
+const scored = (facts) => SCALES.filter((s) => filled(facts.scales?.[s.key])).map((s) => ({ ...s, n: shownScore(s, facts.scales[s.key]) }));
+const scoreLabel = (s) => `role="img" aria-label="${s.label}: ${s.n} out of 5, from ${s.low.toLowerCase()} to ${s.high.toLowerCase()}"`;
+/** The scores as faders in the header. Only for a full set: a few on their own go in the side panel instead. */
+const mixingDesk = (scores) => `<div class="desk" role="group" aria-label="What it’s like">${scores.map((s) => `<div class="fader" ${scoreLabel(s)}><span>${s.high}</span><span class="slot"><i style="bottom:${(s.n - 1) * 25}%">${s.n}</i></span><span>${s.low}</span><b>${s.label}</b></div>`).join("")}</div>`;
+
 function factsPanel(v, venues, base) {
   const { facts } = v, size = capacityLine(v, venues);
   const groups = FACT_GROUPS.map((g) => {
@@ -110,11 +115,8 @@ function factsPanel(v, venues, base) {
       ? `<p class="aside-note"><a href="https://www.openstreetmap.org/?mlat=${Number(facts.lat)}&amp;mlon=${Number(facts.lng)}#map=18/${Number(facts.lat)}/${Number(facts.lng)}" rel="noopener">See it on a map</a></p>` : "";
     return `<section class="facts"><h2>${g.title}</h2><dl>${rows.map((f) => `<div><dt>${f.label}</dt><dd>${f.key === "area" ? `<a href="${base}venues/?area=${encodeURIComponent(facts.area)}">${esc(facts.area)}</a>` : f.key === "capacity" ? capacityText(facts) : factText(f, facts[f.key])}</dd></div>`).join("")}</dl>${g.title === "The place" && size ? `<p class="aside-note">${size}</p>` : ""}${map}</section>`;
   });
-  const scales = SCALES.filter((s) => filled(facts.scales?.[s.key]));
-  if (scales.length) groups.unshift(`<section class="facts scales"><h2>What it’s like</h2>${scales.map((s) => {
-    const n = Number(facts.scales[s.key]);
-    return `<div class="scale" role="img" aria-label="${s.label}: ${n} out of 5, from ${s.low.toLowerCase()} to ${s.high.toLowerCase()}"><b>${s.label}</b><span class="track">${[1, 2, 3, 4, 5].map((i) => `<i${i === n ? ' class="on"' : ""}></i>`).join("")}</span><span class="ends"><span>${s.low}</span><span>${s.high}</span></span></div>`;
-  }).join("")}</section>`);
+  const scores = scored(facts);
+  if (scores.length && scores.length < SCALES.length) groups.unshift(`<section class="facts scales"><h2>What it’s like</h2>${scores.map((s) => `<div class="scale" ${scoreLabel(s)}><b>${s.label}</b><span class="track">${[1, 2, 3, 4, 5].map((i) => `<i${i === s.n ? ' class="on"' : ""}></i>`).join("")}</span><span class="ends"><span>${s.low}</span><span>${s.high}</span></span></div>`).join("")}</section>`);
   return groups.join("");
 }
 
@@ -131,7 +133,7 @@ export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}
   const written = sections.some((s) => s.text);
   const [cover, ...photos] = facts.photos ?? [];
   const figure = (p, cls = "") => `<figure${cls}><img src="${esc(photoUrl(p.file))}" alt="${esc(p.caption || `${facts.name}`)}" loading="lazy">${p.caption || p.credit ? `<figcaption>${esc(p.caption)}${p.credit ? ` <span>Photo: ${esc(p.credit)}</span>` : ""}</figcaption>` : ""}</figure>`;
-  const top = headline(facts), rooms = facts.rooms?.length ? roomsTable(facts.rooms) : "";
+  const top = headline(facts), scores = scored(facts), rooms = facts.rooms?.length ? roomsTable(facts.rooms) : "";
   const text = sections.map((s) => {
     if (s.text) return `<section>${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${markdown(s.text)}</section>`;
     return s.prompt ? `<section class="blank" data-owner hidden><h2>${esc(s.heading)}</h2><p><a href="${base}edit/?${edit}#s-${encodeURIComponent(s.heading)}">${esc(s.prompt)}</a></p></section>` : "";
@@ -140,10 +142,12 @@ export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}
   return `<article class="venue stock-${TYPES[facts.type]}${written ? "" : " unwritten"}">
 <header class="stock stock-${TYPES[facts.type]}">
   <p class="crumb"><a href="${base}venues/">Venues</a> / <a href="${base}venues/?type=${encodeURIComponent(facts.type)}">${esc(facts.type)}</a>${editLink(base, edit)}</p>
+  <div class="lead"><div>
   <h1>${esc(facts.name)}</h1>
   ${facts.summary ? `<p class="summary">${esc(facts.summary)}</p>` : ""}
   ${facts.status && facts.status !== "Open" ? `<p class="status">${esc(facts.status)}</p>` : ""}
   ${top.length ? `<dl class="headline">${top.map(([n, l]) => `<div><dd>${esc(n)}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}
+  </div>${scores.length === SCALES.length ? mixingDesk(scores) : ""}</div>
 </header>
 ${cover ? figure(cover, ' class="cover"') : ""}
 <div class="columns">

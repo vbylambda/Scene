@@ -78,6 +78,13 @@ input::placeholder, textarea::placeholder { color: var(--soft); opacity: 1; }
 .blank h2 { color: var(--soft); } .blank p a { color: var(--soft); font-style: italic; text-decoration: none; } .blank p a:hover { text-decoration: underline; }
 .panel { font-size: 0.95rem; } .facts + .facts { margin-top: 32px; } .facts h2 { font-size: 1.05rem; padding-bottom: 8px; border-bottom: 3px solid var(--paper, var(--ink)); }
 .facts dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); } .facts dt { color: var(--soft); } .facts dd { overflow-wrap: anywhere; } .aside-note { padding-top: 8px; color: var(--soft); }
+/* The scores as a mixing desk, on the right of the header */
+.desk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 36px; max-width: 440px; font-size: 0.85rem; line-height: 1.3; }
+.fader { display: grid; justify-items: center; white-space: nowrap; } .fader b { margin-top: 10px; font-size: 0.95rem; font-weight: 750; font-stretch: 82%; }
+.slot { position: relative; width: 100%; height: 141px; margin-block: 20px; background: linear-gradient(#141414, #141414) center / 2px 100% no-repeat, repeating-linear-gradient(rgb(20 20 20 / 0.45) 0 1px, transparent 1px 35px) center / 24px 100% no-repeat; }
+.slot i { position: absolute; left: 50%; transform: translate(-50%, 50%); display: grid; place-items: center; width: 38px; height: 26px; background: #141414; color: var(--paper); font: 750 0.95rem/1 var(--sans); }
+@media (min-width: 900px) { .lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 5vw, 72px); align-items: end; } .desk { width: 400px; margin-top: 20px; } }
+@media (max-width: 420px) { .desk { font-size: 0.78rem; } .fader b { font-size: 0.8rem; } }
 /* Nothing written yet: the facts take the whole width. */
 .unwritten:not(.owner) .columns { display: block; } .unwritten:not(.owner) .writing { display: none; } .unwritten:not(.owner) .panel { columns: 20rem; column-gap: 56px; } .unwritten:not(.owner) .facts { break-inside: avoid; margin: 0 0 36px; }
 .scale { padding: 10px 0; border-bottom: 1px solid var(--line); } .track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin: 6px 0 4px; } .track i { height: 10px; background: var(--field); } .track .on { background: var(--paper, var(--ink)); outline: 2px solid var(--ink); outline-offset: -2px; } .ends { display: flex; justify-content: space-between; color: var(--soft); font-size: 0.85rem; }
