@@ -2,20 +2,17 @@
   "name": "Lost Horizon",
   "type": "Arts space",
   "summary": "A bar, club, and arts space from the team behind Glastonbury's Shangri-La.",
+  "checked": "2026-12-22",
+  "address": "1-3 Elton Street, Bristol BS2 9EH",
+  "area": "St Jude's",
+  "city": "Bristol",
+  "website": "https://www.losthorizonlive.com/",
   "lat": 51.460593,
   "lng": -2.58021,
-  "checked": "2026-12-22",
-  "nicknames": [
-    "Lost Horizon HQ"
-  ],
   "status": "Open",
-  "city": "Bristol",
-  "area": "St Jude's",
-  "address": "1-3 Elton Street, Bristol BS2 9EH",
   "capacity": 450,
-  "yard": true,
-  "closing_time": "03:00",
-  "step_free": true,
+  "room_count": 1,
+  "floor_count": 1,
   "genres": [
     "Dub & reggae",
     "Drum & bass",
@@ -24,11 +21,26 @@
     "House",
     "Techno",
     "Live bands",
-    "Disco"
+    "Disco",
+    "Tekno",
+    "Dubstep"
   ],
+  "other_types": [
+    "Arts space"
+  ],
+  "closing_time": "03:00",
   "last_entry": "01:00",
   "entry_min": 10,
   "entry_max": 20,
+  "search_level": "Light",
+  "re_entry": false,
+  "smoking_area": true,
+  "yard": true,
+  "outdoor_cover": "Partial",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "strobe_warnings": true,
   "rooms": [
     {
       "name": "Main room",
@@ -41,10 +53,6 @@
       "title": "Opened as a bar and arts centre"
     }
   ],
-  "website": "https://www.losthorizonlive.com/",
-  "accessible_toilets": true,
-  "strobe_warnings": true,
-  "floor_count": 1,
   "sources": [
     {
       "title": "Skiddle, Lost Horizon HQ (capacity)",
