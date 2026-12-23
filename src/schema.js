@@ -72,7 +72,7 @@ export const SCALES = [
   { key: "space", label: "Space", low: "Roomy", high: "Packed", flip: true },
   { key: "finish", label: "Finish", low: "Raw", high: "Polished" },
   { key: "sound", label: "Sound", low: "Poor", high: "Superb" },
-  { key: "mood", label: "Mood", low: "Deep", high: "Wild" },
+  { key: "mood", label: "Mood", low: "Laid-back", high: "Party" },
   { key: "discovery", label: "Discovery", low: "Hidden", high: "Famous", flip: true },
 ];
 /** Turns a stored score into the one shown, and a shown one back into the stored one. */
