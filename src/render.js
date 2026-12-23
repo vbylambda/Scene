@@ -2,6 +2,7 @@
 // moment it is saved. Everything here returns a string of HTML.
 import { Marked } from "./vendor/marked.js";
 import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore, typesOf } from "./schema.js";
+import { distanceText, nearestTo, similarTo } from "./similar.js";
 import { countWords, layOut } from "./writing.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -79,6 +80,25 @@ const entry = ({ entry_min: a, entry_max: b }) => {
 };
 export const wordsIn = (v, site) => layOut(v.writing, site.sections).reduce((n, s) => n + countWords(s.text), 0);
 
+// Listings sites by name. Any other link goes by its address.
+const LISTINGS = { "headfirstbristol.co.uk": "Headfirst", "skiddle.com": "Skiddle", "fixr.co": "FIXR", "fatsoma.com": "Fatsoma", "whatnightout.uk": "whatnightout", "designmynight.com": "DesignMyNight", "ra.co": "Resident Advisor", "dice.fm": "DICE", "instagram.com": "Instagram", "facebook.com": "Facebook" };
+const hostOf = (url) => { try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? u.hostname.replace(/^www\./, "") : ""; } catch { return ""; } };
+function whatsOn({ whats_on: url, website, status }) {
+  const host = GONE.includes(status) ? "" : hostOf(url);
+  if (!host) return "";
+  const own = host === hostOf(/^https?:/i.test(website ?? "") ? website : `https://${website}`);
+  return `<p class="whats-on"><a href="${esc(url)}" rel="noopener">What’s on <span>${own ? "via their website" : `via ${esc(LISTINGS[host] ?? host)}`}</span></a></p>`;
+}
+
+/** The end of a venue's page: others like it, and others close by. */
+function moreVenues(v, venues, base) {
+  const alike = similarTo(v, venues), near = nearestTo(v, venues), { area } = v.facts;
+  const more = area && venues.filter((o) => o.facts.area === area).length > 1 ? `<p class="aside-note"><a href="${base}venues/?area=${encodeURIComponent(area)}">Everything in ${esc(area)}</a></p>` : "";
+  const list = (title, items, note = "") => `<section class="wide"><h2>${title}</h2>${note}<ul class="more">${items.map(([o, note]) => `<li><a class="stock stock-${TYPES[o.facts.type]}" href="${base}venues/${o.slug}/"><b>${esc(o.facts.name)}</b><span>${esc(note)}</span></a></li>`).join("")}</ul>`;
+  return (alike.length ? `${list("Similar venues", alike.map((x) => [x.venue, x.shared.join(", ")]), `<p class="more-note">Matched on scores and music. Each one shows what they have in common.</p>`)}</section>` : "")
+    + (near.length ? `${list(near[0].metres < 1500 ? "Nearby" : "Nearest venues", near.map((x) => [x.venue, distanceText(x.metres)]))}${more}</section>` : "");
+}
+
 /** "Bigger than 11 of the 18 others with a known capacity." */
 export function capacityLine(v, venues) {
   const others = venues.filter((o) => o.slug !== v.slug && o.facts.capacity);
@@ -126,6 +146,12 @@ const roomsTable = (rooms) => {
   return `<div class="scroll"><table><thead><tr><th>Room</th>${cols.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rooms.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${cols.map(([k, , show]) => `<td>${filled(r[k]) ? show(r[k], r) : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 };
 
+/** One section of writing, or for the owner only, its prompt and a link to write it. */
+const writtenOr = (s, edit) => {
+  if (s.text) return `<section>${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${markdown(s.text)}</section>`;
+  return s.prompt ? `<section class="blank" data-owner hidden><h2>${esc(s.heading)}</h2><p><a href="${edit}#s-${encodeURIComponent(s.heading)}">${esc(s.prompt)}</a></p></section>` : "";
+};
+
 /** photoUrl turns a photo's file name into an address; the editor passes its own for photos not yet published. */
 export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}venues/${v.slug}/${encodeURIComponent(file)}` }) {
   const { facts } = v, edit = `venue=${v.slug}`;
@@ -134,11 +160,7 @@ export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}
   const [cover, ...photos] = facts.photos ?? [];
   const figure = (p, cls = "") => `<figure${cls}><img src="${esc(photoUrl(p.file))}" alt="${esc(p.caption || `${facts.name}`)}" loading="lazy">${p.caption || p.credit ? `<figcaption>${esc(p.caption)}${p.credit ? ` <span>Photo: ${esc(p.credit)}</span>` : ""}</figcaption>` : ""}</figure>`;
   const top = headline(facts), scores = scored(facts), rooms = facts.rooms?.length ? roomsTable(facts.rooms) : "";
-  const text = sections.map((s) => {
-    if (s.text) return `<section>${s.heading ? `<h2>${esc(s.heading)}</h2>` : ""}${markdown(s.text)}</section>`;
-    return s.prompt ? `<section class="blank" data-owner hidden><h2>${esc(s.heading)}</h2><p><a href="${base}edit/?${edit}#s-${encodeURIComponent(s.heading)}">${esc(s.prompt)}</a></p></section>` : "";
-  }).join("");
-  const near = venues.filter((o) => o.slug !== v.slug && facts.area && o.facts.area === facts.area);
+  const text = sections.map((s) => writtenOr(s, `${base}edit/?${edit}`)).join("");
   return `<article class="venue stock-${TYPES[facts.type]}${written ? "" : " unwritten"}">
 <header class="stock stock-${TYPES[facts.type]}">
   <p class="crumb"><a href="${base}venues/">Venues</a> / <span>${typesOf(facts).map((t) => `<a href="${base}venues/?type=${encodeURIComponent(t)}">${esc(t)}</a>`).join(", ")}</span>${editLink(base, edit)}</p>
@@ -147,6 +169,7 @@ export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}
   ${facts.summary ? `<p class="summary">${esc(facts.summary)}</p>` : ""}
   ${facts.status && facts.status !== "Open" ? `<p class="status">${esc(facts.status)}</p>` : ""}
   ${top.length ? `<dl class="headline">${top.map(([n, l]) => `<div><dd>${esc(n)}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}
+  ${whatsOn(facts)}
   </div>${scores.length === SCALES.length ? mixingDesk(scores) : ""}</div>
 </header>
 ${cover ? figure(cover, ' class="cover"') : ""}
@@ -157,7 +180,7 @@ ${cover ? figure(cover, ' class="cover"') : ""}
 ${rooms ? `<section class="wide"><h2>Room by room</h2>${rooms}</section>` : ""}
 ${facts.history?.length ? `<section class="wide"><h2>History</h2><ol class="timeline">${facts.history.map((h) => `<li><time>${h.date ? niceDate(h.date) : "Undated"}</time><span>${esc(h.title)}</span></li>`).join("")}</ol></section>` : ""}
 ${photos.length ? `<section class="wide"><h2>Photos</h2><div class="photos">${photos.map((p) => figure(p)).join("")}</div></section>` : ""}
-${near.length ? `<section class="wide"><h2>Also in ${esc(facts.area)}</h2><p class="near">${near.map((o) => `<a href="${base}venues/${o.slug}/">${esc(o.facts.name)}</a>`).join("")}</p></section>` : ""}
+${moreVenues(v, venues, base)}
 ${facts.sources?.length ? `<details class="wide sources"><summary>Where the facts come from</summary>${facts.checked ? `<p>Last checked ${niceDate(facts.checked)}. Prices and hours change, so check with the venue.</p>` : ""}<ul>${facts.sources.map((s) => `<li>${/^https?:/i.test(s.url ?? "") ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title || s.url)}</a>` : esc(s.title)}</li>`).join("")}</ul></details>` : ""}
 </article>`;
 }
@@ -203,8 +226,9 @@ const proseBlock = (text, base, name, prompt) => {
   const md = text.replace(/<!--[\s\S]*?-->/g, "").trim();
   return md ? `<div class="prose wide">${markdown(md)}</div>` : `<div class="prose wide blank" data-owner hidden><p><a href="${base}edit/?page=${name}">${prompt}</a></p></div>`;
 };
-export const aboutBody = ({ base, text }) => `<div class="wide top"><h1>About</h1>${editLink(base, "page=about")}</div>
-${proseBlock(text, base, "about", "Say who writes this, how you choose venues, and how to get in touch.")}`;
+/** About is written in sections, like a venue: visitors see the ones with something in them, and the owner sees prompts for the rest. */
+export const aboutBody = ({ site, base, text }) => `<div class="wide top"><h1>About</h1>${editLink(base, "page=about")}</div>
+<div class="wide"><div class="writing">${layOut(text, site.about ?? []).map((s) => writtenOr(s, `${base}edit/?page=about`)).join("")}</div></div>`;
 
 const bars = (title, list, note, of = Math.max(...list.map(([, n]) => n))) => `<section class="chart"><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}<table class="bars"><tbody>${list.map(([l, n, href, shown = num(n)]) => `<tr><th scope="row">${href ? `<a href="${esc(href)}">${esc(l)}</a>` : esc(l)}</th><td><span class="bar" style="width:${(n / of) * 100}%"></span><b>${shown}</b></td></tr>`).join("")}</tbody></table></section>`;
 

@@ -40,7 +40,7 @@ export async function build({ root = ROOT, out = join(ROOT, "dist"), base = proc
     for (const p of v.facts.photos ?? []) await cp(join(root, "venues", v.slug, p.file), join(out, "venues", v.slug, p.file));
   }
   await cp(join(root, "src/assets"), join(out, "assets"), { recursive: true });
-  for (const f of ["schema.js", "writing.js", "render.js", "import.js", "github.js", "vendor"]) await cp(join(root, "src", f), join(out, "assets", f), { recursive: true });
+  for (const f of ["schema.js", "writing.js", "render.js", "similar.js", "import.js", "github.js", "vendor"]) await cp(join(root, "src", f), join(out, "assets", f), { recursive: true });
   // For the editor: enough about every venue to list it and compare it.
   await writeFile(join(out, "assets/site-data.json"), JSON.stringify({ site, venues: venues.map((v) => ({ slug: v.slug, facts: v.facts, words: wordsIn(v, site) })) }));
   // Without this, Pages would skip any file starting with an underscore.
