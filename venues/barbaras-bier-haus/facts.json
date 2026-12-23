@@ -6,9 +6,11 @@
   "address": "Barbara's Bier Haus, Canon's Road, Bristol BS1 5UH (part of The South Buildings)",
   "area": "Harbourside",
   "city": "Bristol",
+  "website": "https://barbarasbierhaus.co.uk/bristol/",
   "lat": 51.450853,
   "lng": -2.598378,
   "status": "Open",
+  "capacity": 800,
   "room_count": 3,
   "floor_count": 2,
   "genres": [
@@ -21,14 +23,14 @@
   ],
   "closing_time": "03:00",
   "licensed_until": "03:00",
+  "last_entry": "02:00",
+  "entry_min": 0,
   "drink_price": "Fair",
   "smoking_area": true,
   "terrace": true,
   "step_free": true,
   "seating": true,
   "late_food": "Pizza at the bar",
-  "last_entry": "02:00",
-  "entry_min": 0,
   "scales": {
     "light": 4,
     "space": 3,
@@ -54,7 +56,6 @@
       "capacity_approx": true
     }
   ],
-  "website": "https://barbarasbierhaus.co.uk/bristol/",
   "sources": [
     {
       "title": "DesignMyNight, Barbara's Bier Haus Bristol",
