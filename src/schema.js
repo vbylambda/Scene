@@ -38,6 +38,7 @@ const f = (key, label, type = "text", more = {}) => ({ key, label, type, ...more
 export const FACT_GROUPS = [
   { title: "Where", fields: [
     f("address", "Address"), f("area", "Area"), f("city", "City"), f("website", "Website", "text", { link: true }),
+    f("whats_on", "What’s on (link to the venue’s Headfirst page, or another listings page)", "text", { hidden: true }),
     f("lat", "Latitude", "number", { hidden: true }), f("lng", "Longitude", "number", { hidden: true }),
   ] },
   { title: "The place", fields: [
