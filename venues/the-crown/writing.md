@@ -36,7 +36,7 @@ ID will be checked upon entry to the venue and handbags are also sometimes searc
 
 ## Access and welfare
 
-Toilets are provided in both the pub and cellar, with the cellar ones generally used as unisex. The cellar is only accessible by steep stairs.
+Toilets are provided in both the pub and cellar, with an accessible toilet upstairs, and the cellar ones generally being used as unisex. The cellar is only accessible by steep stairs.
 
 ## Getting home
 
