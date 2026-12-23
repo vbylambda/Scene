@@ -17,6 +17,7 @@ Everything can also be edited here on GitHub:
 | Site name, headline, and the headings and prompts that every venue and the About page start with | `site.json` |
 | How similar and nearby venues are picked | `src/similar.js` |
 | The list of possible facts | `src/schema.js` |
+| The streets on the map | `tools/make-map.py`, which redraws `src/assets/map.json` |
 | Colours and type | `src/assets/style.css` |
 
 In `writing.md`, text under a `## Heading` becomes a section. A heading with nothing under it stays off the public page.
@@ -35,3 +36,5 @@ npm test
 ```
 
 The site uses [marked](https://github.com/markedjs/marked) (MIT licence, in `src/vendor`) and the Archivo and Source Serif fonts (SIL Open Font Licence, in `src/assets/fonts`).
+
+The streets on the map come from [OpenStreetMap](https://www.openstreetmap.org/copyright) (Open Database Licence) through the [Overture Maps Foundation](https://overturemaps.org/). Their credit has to stay under the map.

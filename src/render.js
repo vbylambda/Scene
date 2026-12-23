@@ -49,6 +49,7 @@ export function page({ site, base, title, description, body, path = "", type, sc
 <header class="masthead">
   <a class="brand" href="${base}">${esc(site.title)}</a>
   <nav aria-label="Main">${nav.map(([to, label]) => `<a href="${base}${to}"${path.startsWith(to) ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
+  <form class="find" role="search" action="${base}venues/"><input type="search" name="q" placeholder="Search" aria-label="Search venues, areas, and music" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="find-list"><ul id="find-list" role="listbox" aria-label="Suggestions" hidden></ul></form>
 </header>
 <main id="main">
 ${body}
@@ -187,8 +188,8 @@ ${facts.sources?.length ? `<details class="wide sources"><summary>Where the fact
 
 const row = (v, site, base) => {
   const f = v.facts, n = wordsIn(v, site);
-  const find = [f.name, f.summary, f.area, f.address, ...(f.former_names ?? []), ...(f.nicknames ?? []), ...(f.tags ?? []), ...(f.genres ?? [])].filter(Boolean).join(" ").toLowerCase();
-  return `<li class="row stock-${TYPES[f.type]}" data-find="${esc(find)}" data-type="${esc(typesOf(f).join("|"))}" data-area="${esc(f.area ?? "")}" data-music="${esc((f.genres ?? []).join("|"))}" data-name="${esc(f.name)}" data-capacity="${esc(f.capacity ?? "")}" data-gone="${GONE.includes(f.status)}">
+  const find = [f.name, f.summary, f.area, f.address, ...(f.former_names ?? []), ...(f.nicknames ?? []), ...(f.tags ?? []), ...(f.genres ?? []), ...typesOf(f)].filter(Boolean).join(" ").toLowerCase();
+  return `<li class="row stock-${TYPES[f.type]}" data-find="${esc(find)}" data-type="${esc(typesOf(f).join("|"))}" data-area="${esc(f.area ?? "")}" data-music="${esc((f.genres ?? []).join("|"))}" data-name="${esc(f.name)}" data-capacity="${esc(f.capacity ?? "")}" data-gone="${GONE.includes(f.status)}"${filled(f.lat) && filled(f.lng) ? ` data-at="${Number(f.lat)},${Number(f.lng)}"` : ""}>
 <a href="${base}venues/${v.slug}/"><span class="row-name">${esc(f.name)}</span>${f.summary ? `<span class="row-sum">${esc(f.summary)}</span>` : ""}</a>
 <span class="row-type">${esc(typesOf(f).join(", "))}${f.status && f.status !== "Open" ? `, ${esc(f.status.toLowerCase())}` : ""}</span><span class="row-area">${esc(f.area ?? "")}</span><span class="row-cap">${f.capacity ? `${capacityText(f)}<small> cap.</small>` : ""}</span>
 <span class="row-words" data-owner hidden>${n ? plural(n, "word") : "Not written yet"}</span></li>`;
@@ -206,10 +207,16 @@ export function venuesBody({ venues, site, base }) {
 ${pick("type", "Type", Object.keys(TYPES).filter((t) => venues.some((v) => typesOf(v.facts).includes(t))))}${pick("area", "Area", abc(venues.map((v) => v.facts.area)))}${pick("music", "Music", abc(venues.flatMap((v) => v.facts.genres ?? [])))}
 <label>Order<select name="sort"><option value="">A to Z</option><option value="big">Biggest first</option><option value="small">Smallest first</option></select></label>
 </form>
-<p class="wide count" aria-live="polite">${plural(venues.length, "venue")}</p>
+<p class="wide count"><span aria-live="polite">${plural(venues.length, "venue")}</span> <a href="#map" data-to-map hidden>See them on the map</a></p>
 <ul class="wide rows">${sorted(venues).map((v) => row(v, site, base)).join("\n")}</ul>
-<p class="wide none" hidden>Nothing matches. <button type="button" class="link" data-clear>Clear the filters</button></p>`;
+<p class="wide none" hidden>Nothing matches. <button type="button" class="link" data-clear>Clear the filters</button></p>
+<section class="on-map" id="map" hidden><div class="wide map-top"><h2>On the map</h2><p data-map-says aria-live="polite"></p></div>
+<div class="map" tabindex="0" role="group" aria-label="Map of the venues in the list. Arrow keys move it, plus and minus zoom."></div>
+<p class="wide map-credit">Streets © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org/" rel="noopener">Overture Maps Foundation</a></p></section>`;
 }
+
+/** What the search box at the top of every page looks through. */
+export const searchIndex = (venues) => sorted(venues).map(({ slug, facts: f }) => ({ slug, name: f.name, paper: TYPES[f.type], types: typesOf(f), area: f.area, address: f.address, summary: f.summary, names: [...(f.former_names ?? []), ...(f.nicknames ?? [])], music: f.genres }));
 
 /* ----------------------------------------------------- the other pages */
 
