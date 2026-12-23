@@ -1,1 +1,1 @@
-
+Scene is a resource for anyone who wants to know about nightlife in Bristol. Covering 36 venues from pub basements to warehouses to boats, you can find anything you want to know about a venue from the backstory to the bass.
