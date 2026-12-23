@@ -37,6 +37,14 @@
   "last_entry": "00:00",
   "entry_min": 10,
   "entry_max": 30,
+  "scales": {
+    "light": 3,
+    "space": 2,
+    "finish": 5,
+    "sound": 3,
+    "mood": 3,
+    "discovery": 1
+  },
   "rooms": [
     {
       "name": "Main room",

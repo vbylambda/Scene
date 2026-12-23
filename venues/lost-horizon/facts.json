@@ -41,6 +41,14 @@
   "accessible_toilets": true,
   "seating": true,
   "strobe_warnings": true,
+  "scales": {
+    "light": 3,
+    "space": 3,
+    "finish": 4,
+    "sound": 4,
+    "mood": 4,
+    "discovery": 4
+  },
   "rooms": [
     {
       "name": "Main room",

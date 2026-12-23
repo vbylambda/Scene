@@ -41,6 +41,14 @@
   "welfare_staff": true,
   "medics": true,
   "late_food": "Food traders in the courtyard",
+  "scales": {
+    "light": 3,
+    "space": 2,
+    "finish": 2,
+    "sound": 4,
+    "mood": 5,
+    "discovery": 2
+  },
   "rooms": [
     {
       "name": "Room One",

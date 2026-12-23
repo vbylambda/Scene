@@ -31,6 +31,9 @@
   "closing_time": "04:00",
   "entry_min": 10,
   "entry_max": 30,
+  "scales": {
+    "discovery": 3
+  },
   "rooms": [
     {
       "name": "Outdoor area",

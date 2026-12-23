@@ -19,6 +19,12 @@
     "House"
   ],
   "closing_time": "03:00",
+  "scales": {
+    "light": 2,
+    "finish": 4,
+    "mood": 4,
+    "discovery": 3
+  },
   "rooms": [
     {
       "name": "Main room",

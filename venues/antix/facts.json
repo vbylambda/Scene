@@ -28,6 +28,14 @@
   "smoking_area": true,
   "search_level": "Everyone, including with metal detector wands",
   "dress_code": "Smart casual at weekends; no joggers, caps, or hats",
+  "scales": {
+    "light": 4,
+    "space": 3,
+    "finish": 4,
+    "sound": 2,
+    "mood": 2,
+    "discovery": 3
+  },
   "sources": [
     {
       "title": "Nightflow, Antix",

@@ -48,6 +48,14 @@
   "welfare_staff": true,
   "medics": true,
   "strobe_warnings": true,
+  "scales": {
+    "light": 2,
+    "space": 2,
+    "finish": 4,
+    "sound": 5,
+    "mood": 5,
+    "discovery": 1
+  },
   "sources": [
     {
       "title": "Skiddle, Lakota (capacity)",

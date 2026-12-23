@@ -46,6 +46,14 @@
   "night_bus": "74, 75,76",
   "walkability": "Short walk to city centre",
   "late_food": "Taka Taka Broadmead",
+  "scales": {
+    "light": 2,
+    "space": 2,
+    "finish": 4,
+    "sound": 5,
+    "mood": 4,
+    "discovery": 1
+  },
   "sources": [
     {
       "title": "Skiddle, best clubs in Bristol",

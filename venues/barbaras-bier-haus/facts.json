@@ -29,6 +29,14 @@
   "late_food": "Pizza at the bar",
   "last_entry": "02:00",
   "entry_min": 0,
+  "scales": {
+    "light": 4,
+    "space": 3,
+    "finish": 4,
+    "sound": 2,
+    "mood": 3,
+    "discovery": 2
+  },
   "rooms": [
     {
       "name": "Bar 1",

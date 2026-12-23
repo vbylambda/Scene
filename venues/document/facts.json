@@ -32,6 +32,14 @@
   "closing_time": "03:00",
   "entry_min": 10,
   "entry_max": 50,
+  "scales": {
+    "light": 2,
+    "space": 1,
+    "finish": 3,
+    "sound": 4,
+    "mood": 4,
+    "discovery": 4
+  },
   "rooms": [
     {
       "name": "Facility"

@@ -22,6 +22,9 @@
   "listed": "Grade II*",
   "entry_min": 9,
   "entry_max": 25,
+  "scales": {
+    "discovery": 4
+  },
   "rooms": [
     {
       "name": "Main Hall",

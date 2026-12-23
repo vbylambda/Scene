@@ -35,6 +35,14 @@
   "lng": -2.5989296,
   "website": "https://circuitclub.co.uk/bristol/",
   "checked": "2026-12-22",
+  "scales": {
+    "light": 3,
+    "space": 2,
+    "finish": 4,
+    "sound": 1,
+    "mood": 4,
+    "discovery": 1
+  },
   "sources": [
     {
       "title": "Tagvenue, Circuit Bristol (capacity: its four spaces added together)",

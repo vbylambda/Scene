@@ -31,6 +31,14 @@
   "seating": true,
   "night_bus": "8. U1N",
   "walkability": "Short walk to city centre",
+  "scales": {
+    "light": 1,
+    "space": 1,
+    "finish": 3,
+    "sound": 4,
+    "mood": 5,
+    "discovery": 1
+  },
   "sources": [
     {
       "title": "Capacity: an estimate, as no published figure was found"

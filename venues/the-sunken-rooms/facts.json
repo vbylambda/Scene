@@ -32,6 +32,14 @@
   "medics": false,
   "night_bus": "8, U1N",
   "late_food": "Jason Donnervan, Taco Bell, Triangle Grill",
+  "scales": {
+    "light": 2,
+    "space": 5,
+    "finish": 5,
+    "sound": 2,
+    "mood": 2,
+    "discovery": 5
+  },
   "rooms": [
     {
       "name": "Main club",
