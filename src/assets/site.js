@@ -1,5 +1,6 @@
 // The public pages: shows the edit links to whoever has signed in on this
-// device, and runs the filters on the list of venues.
+// device, and runs the search box, the filters on the list of venues and its map.
+import { plain, startSearch } from "./search.js";
 export const TOKEN = "scene-github-token";
 export function showOwner(root = document) {
   let on = false;
@@ -9,11 +10,13 @@ export function showOwner(root = document) {
   root.querySelectorAll(".unwritten").forEach((el) => el.classList.add("owner"));
 }
 showOwner();
+const find = document.querySelector(".find");
+if (find) startSearch(find);
 
 const form = document.querySelector(".filters");
 if (form) {
-  const list = document.querySelector(".rows"), rows = [...list.children], count = document.querySelector(".count"), none = document.querySelector(".none");
-  const plain = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "");
+  const list = document.querySelector(".rows"), rows = [...list.children], count = document.querySelector(".count span"), none = document.querySelector(".none");
+  let map;
   const abc = new Map(rows.map((r, i) => [r, i]));
   const apply = () => {
     const f = Object.fromEntries(new FormData(form)), words = plain(f.q).split(/\s+/).filter(Boolean);
@@ -32,7 +35,8 @@ if (form) {
     count.textContent = (shown === rows.length ? `${shown} venues` : `${shown} of ${rows.length} venues`) + (f.type && mainly < shown ? `, ${mainly || "none"} with ${f.type} as the main category` : "");
     none.hidden = shown > 0;
     const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
-    history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
+    history.replaceState(null, "", (q.size ? `?${q}` : location.pathname) + location.hash);
+    map?.refresh();
   };
   for (const [k, v] of new URLSearchParams(location.search)) {
     const el = form.elements[k];
@@ -42,4 +46,16 @@ if (form) {
   form.addEventListener("submit", (e) => e.preventDefault());
   document.querySelector("[data-clear]").addEventListener("click", () => { form.reset(); apply(); });
   apply();
+
+  // The map loads when it is nearly in view, as most visits never reach it.
+  const section = document.getElementById("map"), link = document.querySelector("[data-to-map]");
+  if (section) {
+    section.hidden = link.hidden = false;
+    new IntersectionObserver((seen, watch) => {
+      if (!seen.some((e) => e.isIntersecting)) return;
+      watch.disconnect();
+      import("./map.js").then((m) => m.startMap(section, rows)).then((m) => { map = m; }).catch(() => { section.querySelector(".map").textContent = "The map didn’t load. Reload the page to try again."; });
+    }, { rootMargin: "500px" }).observe(section);
+    if (location.hash === "#map") section.scrollIntoView();
+  }
 }

@@ -6,7 +6,9 @@ import test from "node:test";
 import { build, loadVenues } from "../src/build.js";
 import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
-import { capacityLine, capacityText, homeBody, markdown, numbersBody, venueBody, venuesBody } from "../src/render.js";
+import { core, gather, points } from "../src/assets/map.js";
+import { suggest } from "../src/assets/search.js";
+import { capacityLine, capacityText, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
 import { slugify, typesOf, withTypesNow } from "../src/schema.js";
 import { layOut, parseWriting, toMarkdown } from "../src/writing.js";
 import { fakeGithub } from "./fake-github.js";
@@ -137,4 +139,27 @@ test("a venue in several categories shows in each but counts once, and old names
   assert.ok(venuesBody({ venues, site, base: "/" }).includes('data-type="Nightclub|Boat|Late bar"'));
   assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("<b>1</b><span>Nightclub"));
   assert.match(numbersBody({ venues, base: "/" }), /Nightclub<.a><.th><td>.*?<b>1<.b>/);
+});
+
+test("search finds venues by name, old name and slip of the finger, and offers filters", () => {
+  const venue = (slug, facts) => ({ slug, writing: "", facts: { name: slug, type: "Nightclub", ...facts } });
+  const index = searchIndex([venue("thekla", { name: "Thekla", area: "Harbourside", genres: ["Techno"] }), venue("the-crown", { name: "The Crown", type: "Pub", area: "Old City", former_names: ["Death Disco"] }), venue("ruin", { name: "The Mothers' Ruin", area: "Old City" })]);
+  const labels = (q) => suggest(index, q).map((s) => s.label);
+  assert.deepEqual(labels("crown"), ["The Crown"]); assert.deepEqual(labels("mothers ruin"), ["The Mothers' Ruin"]);
+  assert.match(suggest(index, "death")[0].note, /Death Disco/);
+  assert.equal(suggest(index, "old c")[0].kind, "area"); assert.equal(suggest(index, "techno")[0].kind, "music"); assert.equal(suggest(index, "pub")[0].kind, "type");
+  assert.deepEqual(labels("thelka"), ["Thekla"]); assert.equal(suggest(index, "thelka")[0].guess, true);
+  assert.deepEqual(labels("zzzzzz"), []); assert.deepEqual(labels("  "), []);
+});
+test("the map's land is land and its water is water", async () => {
+  // Fixed places, not the venues: a new venue off the map must never stop the site publishing.
+  const map = JSON.parse(await readFile(new URL("../src/assets/map.json", import.meta.url), "utf8"));
+  const inside = (rings, x, y) => rings.reduce((odd, ring) => { const p = points(ring); p.forEach(([ax, ay], i) => { const [bx, by] = p[(i + 1) % p.length]; if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) odd = !odd; }); return odd; }, false);
+  const wet = (lat, lng) => map.water.some((w) => inside(w, (lng - map.at[0]) * map.scale[0], (map.at[1] - lat) * map.scale[1]));
+  assert.equal(wet(51.4522, -2.5894), false, "Redcliffe, with the harbour all round it"); assert.equal(wet(51.4637, -2.5899), false, "Stokes Croft"); assert.equal(wet(51.4500, -2.5978), true, "the Floating Harbour");
+});
+test("venues close together share a marker, and a distant one doesn't stretch the first view", () => {
+  assert.deepEqual(gather([{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 90, y: 0 }], 20).map((g) => g.all.length), [2, 1]);
+  const town = [0, 100, 200, 300, 400].map((x) => ({ x, y: 0 }));
+  assert.equal(core([...town, { x: 9000, y: 0 }]).length, 5); assert.equal(core(town).length, 5);
 });

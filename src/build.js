@@ -2,7 +2,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { aboutBody, homeBody, numbersBody, page, venueBody, venuesBody, wordsIn } from "./render.js";
+import { aboutBody, homeBody, numbersBody, page, searchIndex, venueBody, venuesBody, wordsIn } from "./render.js";
 import { TYPES, withTypesNow } from "./schema.js";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -43,6 +43,7 @@ export async function build({ root = ROOT, out = join(ROOT, "dist"), base = proc
   for (const f of ["schema.js", "writing.js", "render.js", "import.js", "github.js", "vendor"]) await cp(join(root, "src", f), join(out, "assets", f), { recursive: true });
   // For the editor: enough about every venue to list it and compare it.
   await writeFile(join(out, "assets/site-data.json"), JSON.stringify({ site, venues: venues.map((v) => ({ slug: v.slug, facts: v.facts, words: wordsIn(v, site) })) }));
+  await writeFile(join(out, "assets/search.json"), JSON.stringify(searchIndex(venues)));
   // Without this, Pages would skip any file starting with an underscore.
   await writeFile(join(out, ".nojekyll"), "");
   return { venues: venues.length, base };
