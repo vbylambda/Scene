@@ -2,6 +2,7 @@
 // moment it is saved. Everything here returns a string of HTML.
 import { Marked } from "./vendor/marked.js";
 import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore, typeName, typesOf } from "./schema.js";
+import { byName, figures } from "./figures.js";
 import { distanceText, nearestTo, similarTo } from "./similar.js";
 import { countWords, layOut } from "./writing.js";
 
@@ -28,7 +29,7 @@ export const markdown = (text) => marked.parse(text);
 /* ------------------------------------------------------------ the shell */
 
 export function page({ site, base, title, description, body, path = "", type, script = "site.js" }) {
-  const nav = [["venues/", "Venues"], ["numbers/", "Numbers"], ["about/", "About"]];
+  const nav = [["venues/", "Venues"], ["desk/", "Desk"], ["numbers/", "Numbers"], ["about/", "About"]];
   const full = title ? `${title} · ${site.title}` : site.title;
   return `<!doctype html>
 <html lang="en-GB">
@@ -171,7 +172,7 @@ export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}
   ${facts.status && facts.status !== "Open" ? `<p class="status">${esc(facts.status)}</p>` : ""}
   ${top.length ? `<dl class="headline">${top.map(([n, l]) => `<div><dd>${esc(n)}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}
   ${whatsOn(facts)}
-  </div>${scores.length === SCALES.length ? mixingDesk(scores) : ""}</div>
+  </div>${scores.length === SCALES.length ? `<div class="desk-side">${mixingDesk(scores)}${GONE.includes(facts.status) ? "" : `<p class="to-desk"><a href="${base}desk/?from=${v.slug}">Move these faders</a> to find somewhere like this, but different.</p>`}</div>` : ""}</div>
 </header>
 ${cover ? figure(cover, ' class="cover"') : ""}
 <div class="columns">
@@ -246,29 +247,35 @@ const proseBlock = (text, base, name, prompt) => {
 export const aboutBody = ({ site, base, text }) => `<div class="wide top"><h1>About</h1>${editLink(base, "page=about")}</div>
 <div class="wide"><div class="writing">${layOut(text, site.about ?? []).map((s) => writtenOr(s, `${base}edit/?page=about`)).join("")}</div></div>`;
 
-const bars = (title, list, note, of = Math.max(...list.map(([, n]) => n))) => `<section class="chart"><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}<table class="bars"><tbody>${list.map(([l, n, href, shown = num(n)]) => `<tr><th scope="row">${href ? `<a href="${esc(href)}">${esc(l)}</a>` : esc(l)}</th><td><span class="bar" style="width:${(n / of) * 100}%"></span><b>${shown}</b></td></tr>`).join("")}</tbody></table></section>`;
+const venueLink = (v, base) => `<a href="${base}venues/${v.slug}/">${esc(v.facts.name)}</a>`;
+const colour = (v) => `stock-${TYPES[v.facts.type]}`;
+const optionsOf = (venues) => byName(venues).map((v) => `<option value="${v.slug}">${esc(v.facts.name)}</option>`).join("");
+const going = (venues) => venues.filter((v) => !GONE.includes(v.facts.status));
 
+/** The Desk: faders to set, filled in and answered by assets/desk.js. */
+export function deskBody({ venues, base }) {
+  const all = going(venues), genres = [...new Set(all.flatMap((v) => v.facts.genres ?? []))].sort((a, b) => a.localeCompare(b, "en-GB"));
+  const data = { base, venues: all.map((v) => ({ slug: v.slug, name: v.facts.name, summary: v.facts.summary, colour: TYPES[v.facts.type], genres: v.facts.genres ?? [], scores: Object.fromEntries(scored(v.facts).map((s) => [s.key, s.n])) })) };
+  return `<section class="stock stock-place band mix">
+<div class="tools"><label>Start from<select id="from"><option value="">A blank desk</option>${optionsOf(all.filter((v) => scored(v.facts).length === SCALES.length))}</select></label><label>Playing<select id="music"><option value="">Any music</option>${genres.map((g) => `<option>${esc(g)}</option>`).join("")}</select></label><button type="button" id="random">Random</button><button type="button" id="clear">Clear</button></div>
+<div class="board"><div class="desk" role="group" aria-label="The night you want">${SCALES.map((s) => `<div class="fader any" data-k="${s.key}"><span>${s.high}</span><span class="slot"><u hidden></u><em hidden></em><input type="range" min="1" max="5" step="1" aria-label="${s.label}, from ${s.low.toLowerCase()} to ${s.high.toLowerCase()}"><i style="bottom:50%"></i></span><span>${s.low}</span><b>${s.label}</b><button type="button" aria-label="Any ${s.label.toLowerCase()}">Any</button></div>`).join("")}</div>
+<div class="best" id="best" aria-live="polite"><h1>Desk</h1><noscript><p class="summary">The desk needs JavaScript. <a href="${base}venues/">See every venue</a> instead.</p></noscript></div></div></section>
+<section class="wide" id="others"><h2>Everywhere else</h2><p class="note">The bigger the name, the closer the fit.</p><ul class="fits"></ul><p class="note" id="unscored"></p></section>
+<script type="application/json" id="desk-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+/** Numbers, in order. The figures themselves are in figures.js. */
 export function numbersBody({ venues, base }) {
-  const live = venues.filter((v) => !GONE.includes(v.facts.status)), all = live.length;
-  const known = (key) => live.filter((v) => filled(v.facts[key]));
-  const sized = known("capacity").sort((a, b) => b.facts.capacity - a.facts.capacity);
-  const approx = sized.some((v) => v.facts.capacity_approx), total = (n) => capacityText({ capacity: n, capacity_approx: approx });
-  const mid = (l) => (l.length % 2 ? l[(l.length - 1) / 2] : Math.round((l[l.length / 2 - 1] + l[l.length / 2]) / 2));
-  const closes = known("closing_time").filter((v) => /^\d\d:\d\d$/.test(v.facts.closing_time));
-  // Clubs' clocks start in the evening, so 01:00 comes after 23:00.
-  const late = (t) => (Number(t.slice(0, 2)) + 12) % 24;
-  const yes = [["step_free", "Step-free entry"], ["accessible_toilets", "Accessible toilets"], ["seating", "Seating"], ["smoking_area", "Smoking area"], ["yard", "Yard"], ["terrace", "Terrace"]].filter(([k]) => known(k).length);
-  const to = (q, x) => `${base}venues/?${q}=${encodeURIComponent(x)}`;
-  const tiles = [[num(all), all === venues.length ? "venues" : `venues still going, and ${venues.length - all} gone`], sized.length && [total(sized.reduce((n, v) => n + v.facts.capacity, 0)), `people, if the ${sized.length} with a known capacity all filled up`], sized.length && [total(mid(sized.map((v) => v.facts.capacity))), "typical (median) capacity"]].filter(Boolean);
-  return `<div class="wide top"><h1>Numbers</h1></div>
-<p class="wide lede">Counted from the facts on each venue’s page. Blanks are left out, never counted as a no.</p>
-<dl class="wide headline big">${tiles.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join("")}</dl>
-<div class="wide charts">
-${bars("Venues by type", tally(live.map((v) => v.facts.type)).map(([t, n]) => [typeName(t, n), n, to("type", t)]), "Each venue counts once, under its main category.")}
-${bars("Venues by area", tally(known("area").map((v) => v.facts.area)).map(([a, n]) => [a, n, to("area", a)]))}
-${sized.length ? bars("Capacity", sized.map((v) => [v.facts.name, v.facts.capacity, `${base}venues/${v.slug}/`, capacityText(v.facts)]), `Known for ${sized.length} of ${all}.${approx ? " “c.” marks an approximate figure." : ""}`) : ""}
-${known("genres").length ? bars("Music", tally(live.flatMap((v) => v.facts.genres ?? [])).map(([g, n]) => [g, n, to("music", g)]), `Venues where you can hear each kind. Known for ${known("genres").length} of ${all}.`) : ""}
-${closes.length ? bars("Usual closing time", tally(closes.map((v) => v.facts.closing_time)).sort((a, b) => late(a[0]) - late(b[0]) || a[0].localeCompare(b[0])), `Known for ${closes.length} of ${all}.`) : ""}
-${yes.length ? `<section class="chart"><h2>Has it got…</h2><p>Out of ${all} venues. “Not known” means nobody has checked yet.</p><div class="scroll"><table class="has"><thead><tr><th></th><th>Yes</th><th>No</th><th>Not known</th></tr></thead><tbody>${yes.map(([k, l]) => { const y = known(k).filter((v) => v.facts[k] === true).length, n = known(k).length - y; return `<tr><th scope="row">${l}</th><td>${y}</td><td>${n}</td><td>${all - y - n}</td></tr>`; }).join("")}</tbody></table></div></section>` : ""}
-</div>`;
+  const all = going(venues), list = figures(all), byType = byName(all).sort((a, b) => a.facts.type.localeCompare(b.facts.type));
+  const sized = all.filter((v) => v.facts.capacity).sort((a, b) => b.facts.capacity - a.facts.capacity || a.facts.name.localeCompare(b.facts.name));
+  const sum = (vs) => vs.reduce((n, v) => n + v.facts.capacity, 0), total = (vs) => capacityText({ capacity: sum(vs), capacity_approx: vs.some((v) => v.facts.capacity_approx) });
+  const kinds = tally(sized.map((v) => v.facts.type)).map(([type]) => [type, sized.filter((v) => v.facts.type === type)]).sort((a, b) => sum(b[1]) - sum(a[1]));
+  const who = ({ who: w, list: names }) => (names ? `<p>${names.map((a) => `<a href="${base}venues/?area=${encodeURIComponent(a)}">${esc(a)}</a>`).join(", ")}</p>` : w.length === all.length ? "" : w.length <= 3 ? `<p>${w.map((v) => venueLink(v, base)).join(w.length === 2 ? " and " : ", ")}</p>` : `<details><summary>Which ones?</summary><p>${w.map((v) => venueLink(v, base)).join(", ")}</p></details>`);
+  const blocks = (w) => `<span class="blocks" aria-hidden="true">${byType.map((v) => `<i class="${w.includes(v) ? colour(v) : "out"}" data-v="${v.slug}" title="${esc(v.facts.name)}"></i>`).join("")}</span>`;
+  const look = (x) => (x.blocks ? `counted${x.who.length > 9 ? " broad" : ""}` : x.who.length ? `stock ${colour(x.who[0])}` : "counted");
+  return `<div class="wide top count-top"><div><h1>Numbers</h1>${sized.length ? `<p class="note">In order, from 0 to ${num(sum(sized))}.</p>` : ""}</div><label hidden>Follow a venue<select id="follow"><option value="">Nobody in particular</option>${optionsOf(all)}</select></label></div>
+<p class="wide note" id="followed" aria-live="polite"></p>
+<ol class="wide figures">${list.map((x) => `<li class="figure ${look(x)}" data-who="${x.who.map((v) => v.slug).join(" ")}"><strong>${esc(x.shown)}${x.unit ? `<small>${x.unit}</small>` : ""}</strong><b>${esc(x.text)}</b>${x.note ? `<p>${esc(x.note)}</p>` : ""}${x.blocks ? blocks(x.who) : ""}${who(x)}</li>`).join("\n")}</ol>
+${sized.length ? `<section class="stock band finale"><strong>${total(sized)}</strong><b>people, if everywhere filled up at once</b><p class="says" id="says"></p><div class="room" id="room">${kinds.flatMap(([, vs]) => vs).map((v) => `<a class="${colour(v)}" data-v="${v.slug}" data-size="${esc(v.facts.capacity)}" href="${base}venues/${v.slug}/" aria-label="${esc(v.facts.name)}, ${capacityText(v.facts)}"><b>${esc(v.facts.name)}</b><span>${capacityText(v.facts)}</span></a>`).join("")}</div><ul class="sides">${kinds.map(([type, vs]) => `<li class="stock-${TYPES[type]}"><b>${total(vs)}</b> in ${typeName(type, vs.length).toLowerCase()}</li>`).join("")}</ul></section>` : ""}
+<div class="wide"><p class="note count-note">Counted from the facts on each venue’s page. Blanks are left out, never counted as a no. “c.” marks an approximate figure.</p></div>`;
 }

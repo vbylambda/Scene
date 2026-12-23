@@ -16,6 +16,7 @@ Everything can also be edited here on GitHub:
 | Home and About text | `pages/` |
 | Site name, headline, and the headings and prompts that every venue and the About page start with | `site.json` |
 | How similar and nearby venues are picked | `src/similar.js` |
+| The figures on the Numbers page | `src/figures.js` |
 | The list of possible facts | `src/schema.js` |
 | The streets on the map | `tools/make-map.py`, which redraws `src/assets/map.json` |
 | Colours and type | `src/assets/style.css` |

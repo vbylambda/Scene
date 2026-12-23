@@ -2,7 +2,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { aboutBody, homeBody, numbersBody, page, searchIndex, venueBody, venuesBody, wordsIn } from "./render.js";
+import { aboutBody, deskBody, homeBody, numbersBody, page, searchIndex, venueBody, venuesBody, wordsIn } from "./render.js";
 import { TYPES, withTypesNow } from "./schema.js";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -31,6 +31,7 @@ export async function build({ root = ROOT, out = join(ROOT, "dist"), base = proc
   };
   await put("", { body: homeBody({ ...ctx, text: await read(join(root, "pages/home.md")) }) });
   await put("venues/", { title: "Venues", body: venuesBody(ctx) });
+  await put("desk/", { title: "Desk", description: "Set six faders to the night you want, and find the closest venue.", body: deskBody(ctx) });
   await put("numbers/", { title: "Numbers", body: numbersBody(ctx) });
   await put("about/", { title: "About", body: aboutBody({ ...ctx, text: await read(join(root, "pages/about.md")) }) });
   await put("edit/", { title: "Edit", script: "edit.js", body: `<div id="editor"><p class="wide">Opening the editor…</p><noscript><p class="wide">The editor needs JavaScript.</p></noscript></div>` });
@@ -40,7 +41,7 @@ export async function build({ root = ROOT, out = join(ROOT, "dist"), base = proc
     for (const p of v.facts.photos ?? []) await cp(join(root, "venues", v.slug, p.file), join(out, "venues", v.slug, p.file));
   }
   await cp(join(root, "src/assets"), join(out, "assets"), { recursive: true });
-  for (const f of ["schema.js", "writing.js", "render.js", "similar.js", "import.js", "github.js", "vendor"]) await cp(join(root, "src", f), join(out, "assets", f), { recursive: true });
+  for (const f of ["schema.js", "writing.js", "render.js", "figures.js", "similar.js", "import.js", "github.js", "vendor"]) await cp(join(root, "src", f), join(out, "assets", f), { recursive: true });
   // For the editor: enough about every venue to list it and compare it.
   await writeFile(join(out, "assets/site-data.json"), JSON.stringify({ site, venues: venues.map((v) => ({ slug: v.slug, facts: v.facts, words: wordsIn(v, site) })) }));
   await writeFile(join(out, "assets/search.json"), JSON.stringify(searchIndex(venues)));
