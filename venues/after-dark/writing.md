@@ -4,7 +4,7 @@ After Dark is an underground dance music venue, focusing on house and garage. It
 
 ## The building
 
-The club is located in a period building on St Stephen's Street, occupying its ground and basement floors.
+The club is located in the basement of a period building on St Stephen's Street, and is entered through the ground floor.
 
 ## The rooms
 
