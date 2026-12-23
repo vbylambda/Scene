@@ -3,7 +3,7 @@
 import { github, Conflict } from "./github.js";
 import { mergeVenue, readSceneFile } from "./import.js";
 import { aboutBody, esc, homeBody, venueBody } from "./render.js";
-import { FACT_GROUPS, SCALES, TABLES, TYPES, filled, slugify } from "./schema.js";
+import { FACT_GROUPS, SCALES, TABLES, TYPES, filled, shownScore, slugify } from "./schema.js";
 import { TOKEN, showOwner } from "./site.js";
 import { countWords, layOut, toMarkdown } from "./writing.js";
 
@@ -171,7 +171,7 @@ async function editVenue(slug) {
   const collect = () => {
     const facts = { ...f, name: $("[data-name]").value.trim(), type: $("[data-type]").value, summary: $("[data-summary]").value.trim() };
     for (const field of FACT_GROUPS.flatMap((g) => g.fields)) facts[field.key] = readControl(field, $(`.panel [data-key="${field.key}"]`));
-    facts.scales = Object.fromEntries($$(".pick").map((el) => [el.dataset.scale, Number($("[aria-pressed=true]", el)?.textContent)]).filter(([, n]) => n));
+    facts.scales = Object.fromEntries($$(".pick").map((el) => [el.dataset.scale, Number($("[aria-pressed=true]", el)?.dataset.score)]).filter(([, n]) => n));
     if (!Object.keys(facts.scales).length) delete facts.scales;
     for (const t of Object.keys(TABLES)) facts[t] = $$(`[data-table=${t}] .line`).map((el) => Object.fromEntries(TABLES[t].cols.map((c) => [c.key, readControl(c, $(`[data-key="${c.key}"]`, el))]).filter(([, v]) => filled(v)))).filter((r) => Object.keys(r).length);
     facts.photos = photos.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => filled(v))));
@@ -203,7 +203,7 @@ async function editVenue(slug) {
 <div class="columns"><div class="writing"><p class="hint">Write as much or as little as you like. Sections you leave empty don’t appear on the public page. ${MD_HINT}</p>${value.sections.map(section).join("")}<p style="margin-top:32px"><button type="button" class="btn" data-section>Add a section of your own</button></p></div>
 <div class="panel"><p class="hint">Leave anything you don’t know blank.</p>
 ${FACT_GROUPS.map((g, i) => `<details${i < 2 ? " open" : ""}><summary>${g.title}</summary><div class="stack">${g.fields.map((x) => factField(x, f[x.key])).join("")}</div></details>`).join("")}
-<details${f.scales ? " open" : ""}><summary>What it’s like, 1 to 5</summary><div class="stack">${SCALES.map((s) => `<div><b>${s.label}</b><div class="pick" data-scale="${s.key}" role="group" aria-label="${s.label}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-pressed="${f.scales?.[s.key] === n}">${n}</button>`).join("")}</div><span class="ends"><span>${s.low}</span><span>${s.high}</span></span></div>`).join("")}</div></details></div></div>
+<details${f.scales ? " open" : ""}><summary>What it’s like, 1 to 5</summary><div class="stack">${SCALES.map((s) => `<div><b>${s.label}</b><div class="pick" data-scale="${s.key}" role="group" aria-label="${s.label}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-score="${shownScore(s, n)}" aria-pressed="${f.scales?.[s.key] === shownScore(s, n)}">${n}</button>`).join("")}</div><span class="ends"><span>${s.low}</span><span>${s.high}</span></span></div>`).join("")}</div></details></div></div>
 <section class="wide"><h2>Photos</h2><p class="hint">The first one goes across the top of the page. Large photos are made smaller, and location data is removed.</p><div class="pics"></div><label class="btn" style="display:inline-flex">Add photos<input type="file" accept="image/*" multiple hidden data-photos></label></section>
 ${Object.entries(TABLES).map(([t, d]) => `<section class="wide" data-table="${t}"><h2>${d.title}</h2>${t === "history" ? '<p class="hint">Dates can be a year, a month or a day: 1998, 1998-06 or 1998-06-20.</p>' : ""}<div class="lines">${(f[t] ?? []).map((r) => line(t, r)).join("")}</div><button type="button" class="btn small" data-add>${d.add}</button></section>`).join("")}
 <section class="wide"><h2>Notes</h2><p class="hint">Not shown on the site, but anyone can read them in the public GitHub repository. ${notes ? "These came with the facts and may help while you write." : ""}</p><textarea data-notes aria-label="Notes">${esc(value.notes)}</textarea></section>

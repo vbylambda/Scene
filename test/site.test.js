@@ -116,3 +116,14 @@ test("an imported approximate mark never lands on a capacity already here", () =
   assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Club", summary: "x", capacity: 150 }, notes: "" }, v).facts.capacity_approx, undefined);
   assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Club", summary: "x" }, notes: "" }, v).facts.capacity_approx, true);
 });
+
+test("a full set of scores is a mixing desk in the header, and an incomplete one goes in the side panel", () => {
+  const show = (scales) => { const v = { slug: "x", writing: "", facts: { name: "X", type: "Club", scales } }; return venueBody({ v, venues: [v], site: { sections: [] }, base: "/" }); };
+  const all = { light: 1, space: 1, finish: 3, sound: 5, mood: 4, discovery: 5 }, full = show(all);
+  assert.match(full, /class="desk"/); assert.doesNotMatch(full, /class="scale"/);
+  // Stored as 1 for packed and 5 for barely known, but shown with Packed and Famous at the top.
+  assert.match(full, /Space: 5 out of 5, from roomy to packed/); assert.match(full, /Discovery: 1 out of 5, from hidden to famous/); assert.match(full, /Light: 1 out of 5/);
+  const part = show({ ...all, sound: undefined });
+  assert.doesNotMatch(part, /class="desk"/); assert.equal(part.split('class="scale"').length - 1, 5);
+  assert.doesNotMatch(show(undefined), /class="desk"|class="scale"/);
+});
