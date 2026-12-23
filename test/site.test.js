@@ -6,7 +6,7 @@ import test from "node:test";
 import { build, loadVenues } from "../src/build.js";
 import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
-import { along, core, gather, points } from "../src/assets/map.js";
+import { core, points, shapes } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
 import { closest, differs } from "../src/assets/desk.js";
 import { pack } from "../src/assets/numbers.js";
@@ -186,7 +186,6 @@ test("the map's land is land and its water is water", async () => {
   assert.equal(wet(51.4522, -2.5894), false, "Redcliffe, with the harbour all round it"); assert.equal(wet(51.4637, -2.5899), false, "Stokes Croft"); assert.equal(wet(51.4500, -2.5978), true, "the Floating Harbour");
 });
 test("venues close together share a marker, and a distant one doesn't stretch the first view", () => {
-  assert.deepEqual(gather([{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 90, y: 0 }], 20).map((g) => g.all.length), [2, 1]);
   const town = [0, 100, 200, 300, 400].map((x) => ({ x, y: 0 }));
   assert.equal(core([...town, { x: 9000, y: 0 }]).length, 5); assert.equal(core(town).length, 5);
 });
@@ -270,8 +269,10 @@ test("the venues page can't be broken by what is typed into a venue", () => {
   const v = { slug: "x", writing: "", facts: { name: "X", type: "Pub", summary: "</script><b>x" } }, html = venuesBody({ venues: [v], site: { sections: [] }, base: "/" });
   assert.doesNotMatch(html, /<b>x/); assert.match(JSON.parse(/id="venues-data">(.*)<\/script>/.exec(html)[1]).venues[0].find, /<\/script><b>x/);
 });
-test("nearby venues end up in one marker however they are listed, and names sit on their street", () => {
-  const row = [0, 20, 40, 200].map((x) => ({ x, y: 0 })), sizes = (l) => gather(l, 25).map((g) => g.all.length).sort().join();
-  assert.equal(sizes(row), sizes([...row].reverse())); assert.equal(gather(row, 0).length, 4);
-  assert.deepEqual(along({ pts: [[0, 0], [10, 0], [10, 10]], at: [0, 10, 20] }, 15), [10, 5]);
+test("the street drawing turns into places on the globe", () => {
+  const drawn = shapes({ at: [-2.6, 51.5], scale: [1000, 1000], box: [-100, -100, 100, 100], names: ["High Street"], roads: [[0, 0, [0, 0, 10, 0]], [2, -1, [0, 0, 0, 10]]], rail: [], flows: [], places: [["Town", 100, 100]], green: [], water: [[[0, 0, 10, 0, 0, 10]]] });
+  assert.deepEqual(drawn.roads.features.map((f) => f.properties.name), ["High Street", ""]);
+  assert.deepEqual(drawn.places.features[0].geometry.coordinates.map((n) => n.toFixed(2)), ["-2.50", "51.40"]);
+  const ring = drawn.water.features[0].geometry.coordinates[0];
+  assert.deepEqual(ring[0], ring.at(-1)); assert.equal(ring.length, 4);
 });
