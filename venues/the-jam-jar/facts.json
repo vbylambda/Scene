@@ -1,6 +1,9 @@
 {
   "name": "The Jam Jar",
   "type": "Gig venue",
+  "other_types": [
+    "Nightclub"
+  ],
   "summary": "A volunteer-led venue for live music from around the world.",
   "tags": [
     "community-run"

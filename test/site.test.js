@@ -128,13 +128,13 @@ test("a full set of scores is a mixing desk in the header, and an incomplete one
   assert.doesNotMatch(show(undefined), /class="desk"|class="scale"/);
 });
 
-test("a venue in several categories shows and counts in each, and old names still work", () => {
+test("a venue in several categories shows in each but counts once, and old names still work", () => {
   const facts = withTypesNow({ name: "Ship", type: "Club", other_types: ["Boat", "Bar", "Nightclub", "Nonsense"] });
   assert.deepEqual(typesOf(facts), ["Nightclub", "Boat", "Late bar"]);
   assert.deepEqual(withTypesNow({ name: "Plain", type: "Pub or back room" }), { name: "Plain", type: "Pub" });
   const v = { slug: "ship", writing: "", facts }, venues = [v, { slug: "pub", writing: "", facts: { name: "Pub", type: "Pub", other_types: ["Nightclub"] } }], site = { sections: [], tagline: "" };
   for (const t of ["Nightclub", "Boat", "Late%20bar"]) assert.ok(venueBody({ v, venues, site, base: "/" }).includes(`/venues/?type=${t}"`), t);
   assert.ok(venuesBody({ venues, site, base: "/" }).includes('data-type="Nightclub|Boat|Late bar"'));
-  assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("<b>2</b><span>Nightclub"));
-  assert.match(numbersBody({ venues, base: "/" }), /Nightclub<.a><.th><td>.*?<b>2<.b>/);
+  assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("<b>1</b><span>Nightclub"));
+  assert.match(numbersBody({ venues, base: "/" }), /Nightclub<.a><.th><td>.*?<b>1<.b>/);
 });

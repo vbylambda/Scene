@@ -191,7 +191,7 @@ ${pick("type", "Type", Object.keys(TYPES).filter((t) => venues.some((v) => types
 /* ----------------------------------------------------- the other pages */
 
 export function homeBody({ venues, site, base, text }) {
-  const types = Object.keys(TYPES).map((t) => [t, venues.filter((v) => typesOf(v.facts).includes(t)).length]).filter(([, n]) => n);
+  const types = Object.keys(TYPES).map((t) => [t, venues.filter((v) => v.facts.type === t).length]).filter(([, n]) => n);
   const latest = venues.filter((v) => v.facts.updated && wordsIn(v, site)).sort((a, b) => b.facts.updated.localeCompare(a.facts.updated)).slice(0, 5);
   return `<div class="wide home-top"><h1>${esc(site.tagline)}</h1>${editLink(base, "page=home")}</div>
 ${proseBlock(text, base, "home", "Write an introduction: what this site is, who it is for, and where to start.")}
@@ -224,7 +224,7 @@ export function numbersBody({ venues, base }) {
 <p class="wide lede">Counted from the facts on each venue’s page. Blanks are left out, never counted as a no.</p>
 <dl class="wide headline big">${tiles.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join("")}</dl>
 <div class="wide charts">
-${bars("Venues by type", tally(live.flatMap((v) => typesOf(v.facts))).map(([t, n]) => [t, n, to("type", t)]), "A venue in several categories counts in each.")}
+${bars("Venues by type", tally(live.map((v) => v.facts.type)).map(([t, n]) => [t, n, to("type", t)]), "Each venue counts once, under its main category.")}
 ${bars("Venues by area", tally(known("area").map((v) => v.facts.area)).map(([a, n]) => [a, n, to("area", a)]))}
 ${sized.length ? bars("Capacity", sized.map((v) => [v.facts.name, v.facts.capacity, `${base}venues/${v.slug}/`, capacityText(v.facts)]), `Known for ${sized.length} of ${all}.${approx ? " “c.” marks an approximate figure." : ""}`) : ""}
 ${known("genres").length ? bars("Music", tally(live.flatMap((v) => v.facts.genres ?? [])).map(([g, n]) => [g, n, to("music", g)]), `Venues where you can hear each kind. Known for ${known("genres").length} of ${all}.`) : ""}
