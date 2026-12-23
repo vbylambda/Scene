@@ -221,7 +221,10 @@ export const searchIndex = (venues) => sorted(venues).map(({ slug, facts: f }) =
 /* ----------------------------------------------------- the other pages */
 
 /** A venue on the home page's wall. The size of the name follows the capacity; without one it is set small. */
-const flyer = ({ slug, facts: f }, base) => `<li class="stock stock-${TYPES[f.type]}" data-type="${esc(f.type)}" style="--size:${(1.15 + 5.1 * Math.sqrt(Math.min(f.capacity || 150, 5000) / 4350)).toFixed(2)}"><a href="${base}venues/${slug}/"><b>${esc(f.name)}</b><span>${esc(f.area ?? "")}</span></a></li>`;
+// Letters have a sliver of space on their left that grows with the size of the
+// name. This is how much, in ems, so that names and areas share one left edge.
+const inset = (name) => (/^[BDEFHIKLMNPRU]/i.test(name) ? 0.051 : /^[CGOQS\d]/i.test(name) ? 0.03 : /^[TZ]/i.test(name) ? 0.016 : 0);
+const flyer = ({ slug, facts: f }, base) => `<li class="stock stock-${TYPES[f.type]}" data-type="${esc(f.type)}" style="--size:${(1.15 + 5.1 * Math.sqrt(Math.min(f.capacity || 150, 5000) / 4350)).toFixed(2)};--inset:${inset(f.name)}"><a href="${base}venues/${slug}/"><b>${esc(f.name)}</b><span>${esc(f.area ?? "")}</span></a></li>`;
 
 export function homeBody({ venues, site, base, text }) {
   const types = Object.keys(TYPES).map((t) => [t, venues.filter((v) => v.facts.type === t).length]).filter(([, n]) => n);

@@ -8,6 +8,7 @@ import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
 import { core, gather, points } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
+import { rowsOf } from "../src/assets/wall.js";
 import { aboutBody, capacityLine, capacityText, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
 import { distanceText, nearestTo, similarTo } from "../src/similar.js";
 import { slugify, typesOf, withTypesNow } from "../src/schema.js";
@@ -150,6 +151,17 @@ test("category names are plural for groups and counts, and links keep the plain 
   const list = venuesBody({ venues, site, base: "/" });
   assert.ok(list.includes('<option value="Pub">Pubs</option><option value="Outdoor">Outdoor</option>')); assert.ok(list.includes('<span class="row-type">Pub, Outdoor</span>'));
   for (const q of ["pub", "pubs"]) { const s = suggest(searchIndex(venues), q).find((x) => x.kind === "type"); assert.deepEqual([s.label, s.value], ["Pubs", "Pub"]); }
+});
+
+test("the wall fills its rows without dropping or reordering a venue", () => {
+  const boxes = [100, 260, 140, 90, 400, 120, 180, 75].map((n) => ({ narrow: n, wide: n * 1.5 }));
+  const rows = rowsOf(boxes, 500, 4);
+  assert.deepEqual(rows.flatMap((r) => boxes.slice(r.start, r.end)), boxes);
+  for (const { start, end, fill } of rows) {
+    const width = boxes.slice(start, end).reduce((n, b) => n + b.narrow + (b.wide - b.narrow) * fill, (end - start - 1) * 4);
+    assert.ok(fill === 1 ? width <= 500 : Math.abs(width - 500) < 0.01, `${width}`);
+  }
+  assert.deepEqual(rowsOf([{ narrow: 900, wide: 1200 }], 300, 4), [{ start: 0, end: 1, fill: 0 }]);
 });
 
 test("search finds venues by name, old name and slip of the finger, and offers filters", () => {

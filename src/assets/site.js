@@ -1,6 +1,7 @@
 // The public pages: shows the edit links to whoever has signed in on this
 // device, and runs the search box, the filters on the list of venues and its map.
 import { plain, startSearch } from "./search.js";
+import { straighten } from "./wall.js";
 export const TOKEN = "scene-github-token";
 export function showOwner(root = document) {
   let on = false;
@@ -14,6 +15,8 @@ const find = document.querySelector(".find");
 if (find) startSearch(find);
 
 // The wall on the home page: a type's button picks out its venues, and pressing it again lets go.
+const wall = document.querySelector(".wall");
+if (wall) straighten(wall);
 document.addEventListener("click", (e) => {
   const button = e.target.closest?.("[data-pick]"), wall = document.querySelector(".wall");
   if (!button) return;
