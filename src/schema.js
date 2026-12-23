@@ -17,6 +17,8 @@ export const TYPES = {
   "Boat": "place",
   "Outdoor": "place",
 };
+/** A category as a label: plural for a group or a count, "6 Pubs", and as it is for one venue. */
+export const typeName = (type, n = 2) => (n === 1 || type === "Outdoor" ? type : `${type}s`);
 // Names used before, and still used by the Scene app.
 const RENAMED = { "Club": "Nightclub", "Bar": "Late bar", "Pub or back room": "Pub", "One-off": "Event space" };
 const typeNow = (t) => RENAMED[t] ?? t;

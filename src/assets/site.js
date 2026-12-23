@@ -13,6 +13,16 @@ showOwner();
 const find = document.querySelector(".find");
 if (find) startSearch(find);
 
+// The wall on the home page: a type's button picks out its venues, and pressing it again lets go.
+document.addEventListener("click", (e) => {
+  const button = e.target.closest?.("[data-pick]"), wall = document.querySelector(".wall");
+  if (!button) return;
+  const on = button.getAttribute("aria-pressed") !== "true";
+  for (const b of button.parentElement.children) b.setAttribute("aria-pressed", String(on && b === button));
+  wall.classList.toggle("picking", on);
+  for (const li of wall.children) li.classList.toggle("on", on && li.dataset.type === button.dataset.pick);
+});
+
 const form = document.querySelector(".filters");
 if (form) {
   const list = document.querySelector(".rows"), rows = [...list.children], count = document.querySelector(".count span"), none = document.querySelector(".none");

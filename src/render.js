@@ -1,7 +1,7 @@
 // Page templates. Used by the build, and by the editor to show a page the
 // moment it is saved. Everything here returns a string of HTML.
 import { Marked } from "./vendor/marked.js";
-import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore, typesOf } from "./schema.js";
+import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore, typeName, typesOf } from "./schema.js";
 import { distanceText, nearestTo, similarTo } from "./similar.js";
 import { countWords, layOut } from "./writing.js";
 
@@ -199,7 +199,7 @@ const tally = (list) => [...list.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1),
 const sorted = (venues) => [...venues].sort((a, b) => a.facts.name.replace(/^the /i, "").localeCompare(b.facts.name.replace(/^the /i, ""), "en-GB"));
 
 export function venuesBody({ venues, site, base }) {
-  const pick = (id, label, options) => `<label>${label}<select name="${id}"><option value="">Any</option>${options.map((o) => `<option>${esc(o)}</option>`).join("")}</select></label>`;
+  const pick = (id, label, options) => `<label>${label}<select name="${id}"><option value="">Any</option>${options.map((o) => (id === "type" ? `<option value="${esc(o)}">${esc(typeName(o))}</option>` : `<option>${esc(o)}</option>`)).join("")}</select></label>`;
   const abc = (list) => [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, "en-GB"));
   return `<div class="wide top"><h1>Venues</h1>${editLink(base, "new", "Add a venue")}</div>
 <form class="wide filters" role="search">
@@ -216,16 +216,22 @@ ${pick("type", "Type", Object.keys(TYPES).filter((t) => venues.some((v) => types
 }
 
 /** What the search box at the top of every page looks through. */
-export const searchIndex = (venues) => sorted(venues).map(({ slug, facts: f }) => ({ slug, name: f.name, paper: TYPES[f.type], types: typesOf(f), area: f.area, address: f.address, summary: f.summary, names: [...(f.former_names ?? []), ...(f.nicknames ?? [])], music: f.genres }));
+export const searchIndex = (venues) => sorted(venues).map(({ slug, facts: f }) => ({ slug, name: f.name, paper: TYPES[f.type], types: typesOf(f), groups: typesOf(f).map((t) => typeName(t)), area: f.area, address: f.address, summary: f.summary, names: [...(f.former_names ?? []), ...(f.nicknames ?? [])], music: f.genres }));
 
 /* ----------------------------------------------------- the other pages */
+
+/** A venue on the home page's wall. The size of the name follows the capacity; without one it is set small. */
+const flyer = ({ slug, facts: f }, base) => `<li class="stock stock-${TYPES[f.type]}" data-type="${esc(f.type)}" style="--size:${(1.15 + 5.1 * Math.sqrt(Math.min(f.capacity || 150, 5000) / 4350)).toFixed(2)}"><a href="${base}venues/${slug}/"><b>${esc(f.name)}</b><span>${esc(f.area ?? "")}</span></a></li>`;
 
 export function homeBody({ venues, site, base, text }) {
   const types = Object.keys(TYPES).map((t) => [t, venues.filter((v) => v.facts.type === t).length]).filter(([, n]) => n);
   const latest = venues.filter((v) => v.facts.updated && wordsIn(v, site)).sort((a, b) => b.facts.updated.localeCompare(a.facts.updated)).slice(0, 5);
-  return `<div class="wide home-top"><h1>${esc(site.tagline)}</h1>${editLink(base, "page=home")}</div>
-${proseBlock(text, base, "home", "Write an introduction: what this site is, who it is for, and where to start.")}
-<section class="wide"><h2>By type</h2><ul class="tiles">${types.map(([t, n]) => `<li><a class="tile stock stock-${TYPES[t]}" href="${base}venues/?type=${encodeURIComponent(t)}"><b>${n}</b><span>${esc(t)}</span></a></li>`).join("")}</ul></section>
+  return `<div class="wide home-top"><div><h1>${esc(site.tagline)}</h1>${editLink(base, "page=home")}</div>
+${proseBlock(text, base, "home", "Write an introduction: what this site is, who it is for, and where to start.")}</div>
+<section aria-label="Every venue">
+<div class="wide key" role="group" aria-label="Pick out a type">${types.map(([t, n]) => `<button type="button" class="stock stock-${TYPES[t]}" data-pick="${esc(t)}" aria-pressed="false">${esc(typeName(t, n))} <span>${n}</span></button>`).join("")}</div>
+<ul class="wall">${sorted(venues).map((v) => flyer(v, base)).join("\n")}</ul>
+<p class="wide wall-note">The bigger the name, the bigger the venue.</p></section>
 ${latest.length ? `<section class="wide"><h2>Latest writing</h2><ul class="rows">${latest.map((v) => row(v, site, base)).join("\n")}</ul></section>` : ""}
 <section class="wide"><h2>By area</h2><ul class="areas">${tally(venues.map((v) => v.facts.area).filter(Boolean)).map(([a, n]) => `<li><a href="${base}venues/?area=${encodeURIComponent(a)}">${esc(a)}</a> <span>${n}</span></li>`).join("")}</ul></section>`;
 }
@@ -255,7 +261,7 @@ export function numbersBody({ venues, base }) {
 <p class="wide lede">Counted from the facts on each venue’s page. Blanks are left out, never counted as a no.</p>
 <dl class="wide headline big">${tiles.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join("")}</dl>
 <div class="wide charts">
-${bars("Venues by type", tally(live.map((v) => v.facts.type)).map(([t, n]) => [t, n, to("type", t)]), "Each venue counts once, under its main category.")}
+${bars("Venues by type", tally(live.map((v) => v.facts.type)).map(([t, n]) => [typeName(t, n), n, to("type", t)]), "Each venue counts once, under its main category.")}
 ${bars("Venues by area", tally(known("area").map((v) => v.facts.area)).map(([a, n]) => [a, n, to("area", a)]))}
 ${sized.length ? bars("Capacity", sized.map((v) => [v.facts.name, v.facts.capacity, `${base}venues/${v.slug}/`, capacityText(v.facts)]), `Known for ${sized.length} of ${all}.${approx ? " “c.” marks an approximate figure." : ""}`) : ""}
 ${known("genres").length ? bars("Music", tally(live.flatMap((v) => v.facts.genres ?? [])).map(([g, n]) => [g, n, to("music", g)]), `Venues where you can hear each kind. Known for ${known("genres").length} of ${all}.`) : ""}

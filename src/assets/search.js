@@ -28,9 +28,9 @@ export function suggest(index, typed, most = 8) {
     else if (words.every((w) => plain([v.name, v.summary, v.area, v.address, ...v.types, ...(v.music ?? [])].filter(Boolean).join(" ")).includes(w))) loose.push(venue(v));
   }
   const filters = [["area", (v) => [v.area], "area"], ["type", (v) => v.types, "type"], ["music", (v) => v.music ?? [], "music"]].flatMap(([kind, of]) => {
-    const n = new Map();
-    for (const v of index) for (const x of of(v)) if (x && starts(plain(x))) n.set(x, (n.get(x) ?? 0) + 1);
-    return [...n].sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ kind, label, note: `${{ area: "area", type: "type of venue", music: "music" }[kind]}, ${count} ${count === 1 ? "venue" : "venues"}` }));
+    const n = new Map(), shown = new Map();
+    for (const v of index) for (const [i, x] of of(v).entries()) { if (!x) continue; const label = kind === "type" ? v.groups?.[i] ?? x : x; shown.set(x, label); if (starts(plain(label))) n.set(x, (n.get(x) ?? 0) + 1); }
+    return [...n].sort((a, b) => b[1] - a[1]).map(([value, count]) => ({ kind, value, label: shown.get(value), note: `${{ area: "area", type: "type of venue", music: "music" }[kind]}, ${count} ${count === 1 ? "venue" : "venues"}` }));
   });
   const found = [...byName.sort((a, b) => a[0] - b[0]).map(([, v]) => venue(v)), ...byOther, ...filters.slice(0, 3), ...loose];
   if (found.length || q.length < 4) return found.slice(0, most);
@@ -44,7 +44,7 @@ export function startSearch(form) {
   const { base } = document.body.dataset, input = form.elements.q, list = form.querySelector("ul");
   let index, loading, items = [], active = -1;
   const load = () => (loading ??= fetch(`${base}assets/search.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then((x) => { index = x; }).catch(() => { loading = null; }));
-  const href = (s) => (s.kind === "venue" ? `${base}venues/${s.slug}/` : `${base}venues/?${s.kind}=${encodeURIComponent(s.label)}`);
+  const href = (s) => (s.kind === "venue" ? `${base}venues/${s.slug}/` : `${base}venues/?${s.kind}=${encodeURIComponent(s.value)}`);
   const mark = (n) => {
     active = n;
     [...list.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === n)));
