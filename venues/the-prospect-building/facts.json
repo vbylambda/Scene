@@ -1,6 +1,10 @@
 {
   "name": "The Prospect Building",
-  "type": "Warehouse",
+  "type": "Event space",
+  "other_types": [
+    "Warehouse",
+    "Gig venue"
+  ],
   "summary": "A large warehouse venue for big-name DJs and live acts.",
   "checked": "2026-12-22",
   "address": "45 Feeder Road, Bristol BS2 0SE",

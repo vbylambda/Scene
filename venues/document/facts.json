@@ -1,6 +1,9 @@
 {
   "name": "DOCUMENT",
-  "type": "Warehouse",
+  "type": "Event space",
+  "other_types": [
+    "Warehouse"
+  ],
   "summary": "A former document store hosting occasional large raves.",
   "tags": [
     "industrial"

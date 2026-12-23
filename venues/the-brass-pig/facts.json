@@ -1,6 +1,9 @@
 {
   "name": "The Brass Pig",
-  "type": "Club",
+  "type": "Nightclub",
+  "other_types": [
+    "Late bar"
+  ],
   "summary": "A two-floor bar and student club with a balcony terrace.",
   "checked": "2026-12-22",
   "address": "1 Clifton Heights, 45 Triangle West, Bristol BS8 1EJ",

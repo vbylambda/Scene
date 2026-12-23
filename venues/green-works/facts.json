@@ -1,6 +1,9 @@
 {
   "name": "Green Works",
-  "type": "Warehouse",
+  "type": "Event space",
+  "other_types": [
+    "Warehouse"
+  ],
   "summary": "A Brislington warehouse built around sound system culture.",
   "checked": "2026-12-22",
   "address": "16 Clothier Road, Bristol BS4 5PS",

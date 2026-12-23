@@ -1,6 +1,10 @@
 {
   "name": "Lost Horizon",
   "type": "Arts space",
+  "other_types": [
+    "Nightclub",
+    "Late bar"
+  ],
   "summary": "A bar, club, and arts space from the team behind Glastonbury's Shangri-La.",
   "checked": "2026-12-22",
   "address": "1-3 Elton Street, Bristol BS2 9EH",
@@ -24,9 +28,6 @@
     "Disco",
     "Tekno",
     "Dubstep"
-  ],
-  "other_types": [
-    "Arts space"
   ],
   "closing_time": "03:00",
   "last_entry": "01:00",

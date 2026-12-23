@@ -1,6 +1,9 @@
 {
   "name": "The Love Inn",
-  "type": "Pub or back room",
+  "type": "Pub",
+  "other_types": [
+    "Late bar"
+  ],
   "summary": "A small Stokes Croft pub with DJs until late.",
   "lat": 51.463178,
   "lng": -2.589823,

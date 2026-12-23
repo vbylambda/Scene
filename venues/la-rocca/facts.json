@@ -1,13 +1,13 @@
 {
   "name": "La Rocca",
-  "type": "Club",
+  "type": "Nightclub",
+  "other_types": [
+    "Basement"
+  ],
   "summary": "A basement club on the Triangle, popular with students.",
   "lat": 51.456184,
   "lng": -2.607285,
   "checked": "2026-12-22",
-  "other_types": [
-    "Basement"
-  ],
   "city": "Bristol",
   "area": "Clifton Triangle",
   "status": "Open",

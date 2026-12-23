@@ -1,6 +1,9 @@
 {
   "name": "Cosies",
-  "type": "Basement",
+  "type": "Late bar",
+  "other_types": [
+    "Basement"
+  ],
   "summary": "A candlelit bar with reggae, dub, and bass nights in a former wine cellar.",
   "lat": 51.460816,
   "lng": -2.586146,

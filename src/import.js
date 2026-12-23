@@ -2,9 +2,9 @@
 // app's own export ("scene-catalogue") and its import files ("scene-import").
 // Facts land in the fact boxes. Anything written, or without a box here, goes
 // into the venue's notes, which the site never shows.
-import { FIELDS, SCALES, TYPES, filled, slugify } from "./schema.js";
+import { FIELDS, SCALES, TYPES, filled, slugify, withTypesNow } from "./schema.js";
 
-const FACT_KEYS = new Set(FIELDS.map((f) => f.key));
+const FACT_KEYS = new Set(["other_types", ...FIELDS.map((f) => f.key)]);
 const SCALE_KEYS = new Set(SCALES.map((s) => `scale_${s.key}`));
 const say = (v) => (v === true ? "yes" : v === false ? "no" : Array.isArray(v) ? v.join(", ") : String(v));
 const label = (key) => key.replace(/^scale_/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
@@ -14,7 +14,7 @@ const systemText = (s) => [s.maker, s.type].filter(Boolean).join(" ") || s.name;
 
 /** One venue from { name, type, values: {key: {value, confidence, url, title}}, rooms, history, tags, notes, lat, lng } */
 function venue(s, checked) {
-  const facts = clean({ name: s.name, type: s.type in TYPES ? s.type : "One-off", tags: s.tags, lat: s.lat, lng: s.lng, checked });
+  const facts = clean({ name: s.name, type: withTypesNow({ type: s.type }).type in TYPES ? s.type : "Event space", tags: s.tags, lat: s.lat, lng: s.lng, checked });
   const notes = s.notes ? [s.notes.trim()] : [], extra = [], scales = {}, genres = new Set(), sources = new Map();
   const cite = (x) => { if (x?.url && /^https?:/.test(x.url)) sources.set(x.url, { title: x.title || new URL(x.url).hostname, url: x.url }); };
   const doubt = (v) => (v.confidence === "rumour" ? " (unconfirmed)" : "");
@@ -49,7 +49,7 @@ function venue(s, checked) {
   s.history.filter((h) => h.note).forEach((h) => extra.push(`- ${h.date ?? "Undated"}, ${h.title || h.kind}: ${h.note}`));
   if (sources.size) facts.sources = [...sources.values()];
   if (extra.length) notes.push(extra.join("\n").trim());
-  return { slug: slugify(s.name), facts, notes: notes.length ? `${notes.join("\n\n")}\n` : "" };
+  return { slug: slugify(s.name), facts: withTypesNow(facts), notes: notes.length ? `${notes.join("\n\n")}\n` : "" };
 }
 
 function fromImport(d) {

@@ -1,6 +1,10 @@
 {
   "name": "Sawmills",
-  "type": "Warehouse",
+  "type": "Event space",
+  "other_types": [
+    "Warehouse",
+    "Outdoor"
+  ],
   "summary": "A large temporary rave venue in an old sawmill that is due for demolition.",
   "checked": "2026-12-22",
   "address": "The Crown Sawmills, Eugene Street, Bristol BS5 0TW",
@@ -20,9 +24,6 @@
     "Grime",
     "Tekno",
     "Live bands"
-  ],
-  "other_types": [
-    "Outdoor"
   ],
   "tags": [
     "industrial"

@@ -1,7 +1,7 @@
 // Page templates. Used by the build, and by the editor to show a page the
 // moment it is saved. Everything here returns a string of HTML.
 import { Marked } from "./vendor/marked.js";
-import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore } from "./schema.js";
+import { FACT_GROUPS, GONE, SCALES, TYPES, filled, shownScore, typesOf } from "./schema.js";
 import { countWords, layOut } from "./writing.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -141,7 +141,7 @@ export function venueBody({ v, venues, site, base, photoUrl = (file) => `${base}
   const near = venues.filter((o) => o.slug !== v.slug && facts.area && o.facts.area === facts.area);
   return `<article class="venue stock-${TYPES[facts.type]}${written ? "" : " unwritten"}">
 <header class="stock stock-${TYPES[facts.type]}">
-  <p class="crumb"><a href="${base}venues/">Venues</a> / <a href="${base}venues/?type=${encodeURIComponent(facts.type)}">${esc(facts.type)}</a>${editLink(base, edit)}</p>
+  <p class="crumb"><a href="${base}venues/">Venues</a> / <span>${typesOf(facts).map((t) => `<a href="${base}venues/?type=${encodeURIComponent(t)}">${esc(t)}</a>`).join(", ")}</span>${editLink(base, edit)}</p>
   <div class="lead"><div>
   <h1>${esc(facts.name)}</h1>
   ${facts.summary ? `<p class="summary">${esc(facts.summary)}</p>` : ""}
@@ -165,9 +165,9 @@ ${facts.sources?.length ? `<details class="wide sources"><summary>Where the fact
 const row = (v, site, base) => {
   const f = v.facts, n = wordsIn(v, site);
   const find = [f.name, f.summary, f.area, f.address, ...(f.former_names ?? []), ...(f.nicknames ?? []), ...(f.tags ?? []), ...(f.genres ?? [])].filter(Boolean).join(" ").toLowerCase();
-  return `<li class="row stock-${TYPES[f.type]}" data-find="${esc(find)}" data-type="${esc([f.type, ...(f.other_types ?? [])].join("|"))}" data-area="${esc(f.area ?? "")}" data-music="${esc((f.genres ?? []).join("|"))}" data-name="${esc(f.name)}" data-capacity="${esc(f.capacity ?? "")}" data-gone="${GONE.includes(f.status)}">
+  return `<li class="row stock-${TYPES[f.type]}" data-find="${esc(find)}" data-type="${esc(typesOf(f).join("|"))}" data-area="${esc(f.area ?? "")}" data-music="${esc((f.genres ?? []).join("|"))}" data-name="${esc(f.name)}" data-capacity="${esc(f.capacity ?? "")}" data-gone="${GONE.includes(f.status)}">
 <a href="${base}venues/${v.slug}/"><span class="row-name">${esc(f.name)}</span>${f.summary ? `<span class="row-sum">${esc(f.summary)}</span>` : ""}</a>
-<span class="row-type">${esc(f.type)}${f.status && f.status !== "Open" ? `, ${esc(f.status.toLowerCase())}` : ""}</span><span class="row-area">${esc(f.area ?? "")}</span><span class="row-cap">${f.capacity ? `${capacityText(f)}<small> cap.</small>` : ""}</span>
+<span class="row-type">${esc(typesOf(f).join(", "))}${f.status && f.status !== "Open" ? `, ${esc(f.status.toLowerCase())}` : ""}</span><span class="row-area">${esc(f.area ?? "")}</span><span class="row-cap">${f.capacity ? `${capacityText(f)}<small> cap.</small>` : ""}</span>
 <span class="row-words" data-owner hidden>${n ? plural(n, "word") : "Not written yet"}</span></li>`;
 };
 
@@ -180,7 +180,7 @@ export function venuesBody({ venues, site, base }) {
   return `<div class="wide top"><h1>Venues</h1>${editLink(base, "new", "Add a venue")}</div>
 <form class="wide filters" role="search">
 <label class="grow">Search<input type="search" name="q" placeholder="Name, old name, area, music" autocomplete="off"></label>
-${pick("type", "Type", abc(venues.flatMap((v) => [v.facts.type, ...(v.facts.other_types ?? [])])))}${pick("area", "Area", abc(venues.map((v) => v.facts.area)))}${pick("music", "Music", abc(venues.flatMap((v) => v.facts.genres ?? [])))}
+${pick("type", "Type", Object.keys(TYPES).filter((t) => venues.some((v) => typesOf(v.facts).includes(t))))}${pick("area", "Area", abc(venues.map((v) => v.facts.area)))}${pick("music", "Music", abc(venues.flatMap((v) => v.facts.genres ?? [])))}
 <label>Order<select name="sort"><option value="">A to Z</option><option value="big">Biggest first</option><option value="small">Smallest first</option></select></label>
 </form>
 <p class="wide count" aria-live="polite">${plural(venues.length, "venue")}</p>
@@ -191,7 +191,7 @@ ${pick("type", "Type", abc(venues.flatMap((v) => [v.facts.type, ...(v.facts.othe
 /* ----------------------------------------------------- the other pages */
 
 export function homeBody({ venues, site, base, text }) {
-  const types = Object.keys(TYPES).map((t) => [t, venues.filter((v) => v.facts.type === t).length]).filter(([, n]) => n);
+  const types = Object.keys(TYPES).map((t) => [t, venues.filter((v) => typesOf(v.facts).includes(t)).length]).filter(([, n]) => n);
   const latest = venues.filter((v) => v.facts.updated && wordsIn(v, site)).sort((a, b) => b.facts.updated.localeCompare(a.facts.updated)).slice(0, 5);
   return `<div class="wide home-top"><h1>${esc(site.tagline)}</h1>${editLink(base, "page=home")}</div>
 ${proseBlock(text, base, "home", "Write an introduction: what this site is, who it is for, and where to start.")}
@@ -224,7 +224,7 @@ export function numbersBody({ venues, base }) {
 <p class="wide lede">Counted from the facts on each venue’s page. Blanks are left out, never counted as a no.</p>
 <dl class="wide headline big">${tiles.map(([n, l]) => `<div><dd>${n}</dd><dt>${l}</dt></div>`).join("")}</dl>
 <div class="wide charts">
-${bars("Venues by type", tally(live.map((v) => v.facts.type)).map(([t, n]) => [t, n, to("type", t)]))}
+${bars("Venues by type", tally(live.flatMap((v) => typesOf(v.facts))).map(([t, n]) => [t, n, to("type", t)]), "A venue in several categories counts in each.")}
 ${bars("Venues by area", tally(known("area").map((v) => v.facts.area)).map(([a, n]) => [a, n, to("area", a)]))}
 ${sized.length ? bars("Capacity", sized.map((v) => [v.facts.name, v.facts.capacity, `${base}venues/${v.slug}/`, capacityText(v.facts)]), `Known for ${sized.length} of ${all}.${approx ? " “c.” marks an approximate figure." : ""}`) : ""}
 ${known("genres").length ? bars("Music", tally(live.flatMap((v) => v.facts.genres ?? [])).map(([g, n]) => [g, n, to("music", g)]), `Venues where you can hear each kind. Known for ${known("genres").length} of ${all}.`) : ""}

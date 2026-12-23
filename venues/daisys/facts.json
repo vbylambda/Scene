@@ -1,6 +1,9 @@
 {
   "name": "Daisy's",
-  "type": "Club",
+  "type": "Nightclub",
+  "other_types": [
+    "Late bar"
+  ],
   "summary": "A retro-inspired student club and bar, playing pop music.",
   "lat": 51.456551,
   "lng": -2.607754,

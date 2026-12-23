@@ -3,7 +3,7 @@
 import { github, Conflict } from "./github.js";
 import { mergeVenue, readSceneFile } from "./import.js";
 import { aboutBody, esc, homeBody, venueBody } from "./render.js";
-import { FACT_GROUPS, SCALES, TABLES, TYPES, filled, shownScore, slugify } from "./schema.js";
+import { FACT_GROUPS, SCALES, TABLES, TYPES, filled, shownScore, slugify, typesOf, withTypesNow } from "./schema.js";
 import { TOKEN, showOwner } from "./site.js";
 import { countWords, layOut, toMarkdown } from "./writing.js";
 
@@ -142,7 +142,7 @@ const section = (s) => `<section id="s-${esc(encodeURIComponent(s.heading))}" da
 <div class="sec-head">${s.extra ? `<label style="flex:1">Heading<input data-title value="${esc(s.heading)}"></label>` : `<h2>${esc(s.heading || "Before the first heading")}</h2>`}<small></small></div>
 <textarea data-md aria-label="${esc(s.heading || "Opening text")}" placeholder="${esc(s.prompt || "Write here")}">${esc(s.text)}</textarea></section>`;
 
-const KNOWN = ["name", "type", "summary", "updated", "checked", ...FACT_GROUPS.flatMap((g) => g.fields.map((f) => f.key)), "scales", ...Object.keys(TABLES), "photos"];
+const KNOWN = ["name", "type", "other_types", "summary", "updated", "checked", ...FACT_GROUPS.flatMap((g) => g.fields.map((f) => f.key)), "scales", ...Object.keys(TABLES), "photos"];
 const inOrder = (o) => Object.fromEntries([...KNOWN, ...Object.keys(o).filter((k) => !KNOWN.includes(k))].filter((k) => filled(o[k])).map((k) => [k, o[k]]));
 
 async function shrink(file) {
@@ -165,11 +165,11 @@ async function editVenue(slug) {
   const value = saved?.value ?? { facts: was, sections: layOut(writing, data.site.sections), notes }, based = saved?.seen ?? seen;
   const fresh = new Map(), oldPhotos = (was.photos ?? []).map((x) => x.file);
   let photos = (value.facts.photos ?? []).filter((x) => snap.files.has(`venues/${slug}/${x.file}`)).map((x) => ({ ...x }));
-  const f = value.facts;
+  const f = withTypesNow(value.facts);
   const srcs = new Map();
 
   const collect = () => {
-    const facts = { ...f, name: $("[data-name]").value.trim(), type: $("[data-type]").value, summary: $("[data-summary]").value.trim() };
+    const facts = { ...f, name: $("[data-name]").value.trim(), type: $("[data-type]").value, other_types: $$("[data-types] [aria-pressed=true]:not([hidden])").map((b) => b.textContent), summary: $("[data-summary]").value.trim() };
     for (const field of FACT_GROUPS.flatMap((g) => g.fields)) facts[field.key] = readControl(field, $(`.panel [data-key="${field.key}"]`));
     facts.scales = Object.fromEntries($$(".pick").map((el) => [el.dataset.scale, Number($("[aria-pressed=true]", el)?.dataset.score)]).filter(([, n]) => n));
     if (!Object.keys(facts.scales).length) delete facts.scales;
@@ -197,7 +197,8 @@ async function editVenue(slug) {
   };
 
   const body = `<div class="stock stock-${TYPES[f.type]}"><div class="wide" style="padding-top:20px">
-<label class="kind">Type<select data-type>${Object.keys(TYPES).map((t) => `<option${t === f.type ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+<label class="kind">Main category<select data-type>${Object.keys(TYPES).map((t) => `<option${t === f.type ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+<div class="also" role="group" aria-label="Also in">Also in<div class="toggles" data-types>${Object.keys(TYPES).map((t) => `<button type="button" aria-pressed="${t !== f.type && typesOf(f).includes(t)}"${t === f.type ? " hidden" : ""}>${esc(t)}</button>`).join("")}</div></div>
 <input class="name" data-name aria-label="Name" value="${esc(f.name)}">
 <label>In one line<textarea class="sum" data-summary rows="1" placeholder="Sum it up in a sentence">${esc(f.summary)}</textarea></label></div></div>
 <div class="columns"><div class="writing"><p class="hint">Write as much or as little as you like. Sections you leave empty don’t appear on the public page. ${MD_HINT}</p>${value.sections.map(section).join("")}<p style="margin-top:32px"><button type="button" class="btn" data-section>Add a section of your own</button></p></div>
@@ -242,12 +243,13 @@ ${Object.entries(TABLES).map(([t, d]) => `<section class="wide" data-table="${t}
     const box = $(".editing");
     box.addEventListener("input", (e) => {
       const sec = e.target.closest(".writing section"); if (sec) count(sec);
-      if (e.target.matches("[data-type]")) $(".editing > .stock").className = `stock stock-${TYPES[e.target.value]}`;
+      if (e.target.matches("[data-type]")) { $(".editing > .stock").className = `stock stock-${TYPES[e.target.value]}`; $$("[data-types] button").forEach((b) => { b.hidden = b.textContent === e.target.value; }); }
       const t = $(`.toggles[data-for="${e.target.dataset.key}"]`); if (t) { const on = splitList(e.target.value); $$("button", t).forEach((b) => b.setAttribute("aria-pressed", on.includes(b.textContent))); }
     });
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      if (b.closest(".toggles")) {
+      if (b.closest("[data-types]")) { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); changed(); }
+      else if (b.closest(".toggles")) {
         const input = $(`.panel [data-key="${b.closest(".toggles").dataset.for}"]`), on = splitList(input.value), x = b.textContent;
         input.value = (on.includes(x) ? on.filter((o) => o !== x) : [...on, x]).join(", ");
         input.dispatchEvent(new InputEvent("input", { bubbles: true }));
@@ -268,7 +270,7 @@ ${Object.entries(TABLES).map(([t, d]) => `<section class="wide" data-table="${t}
 }
 
 function addVenue() {
-  root.replaceChildren(html(`${top("Add a venue")}<div class="wide signin"><form><label>Name<input name="name" required autocomplete="off"></label><label>Type<select name="type">${Object.keys(TYPES).map((t) => `<option>${esc(t)}</option>`).join("")}</select></label><p class="bad" role="alert"></p><button class="btn main">Create and start writing</button></form></div>`));
+  root.replaceChildren(html(`${top("Add a venue")}<div class="wide signin"><form><label>Name<input name="name" required autocomplete="off"></label><label>Main category<select name="type">${Object.keys(TYPES).map((t) => `<option>${esc(t)}</option>`).join("")}</select></label><p class="bad" role="alert"></p><button class="btn main">Create and start writing</button></form></div>`));
   $("[name=name]").focus();
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();

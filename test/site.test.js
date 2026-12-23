@@ -6,8 +6,8 @@ import test from "node:test";
 import { build, loadVenues } from "../src/build.js";
 import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
-import { capacityLine, capacityText, markdown, numbersBody, venueBody } from "../src/render.js";
-import { slugify } from "../src/schema.js";
+import { capacityLine, capacityText, homeBody, markdown, numbersBody, venueBody, venuesBody } from "../src/render.js";
+import { slugify, typesOf, withTypesNow } from "../src/schema.js";
 import { layOut, parseWriting, toMarkdown } from "../src/writing.js";
 import { fakeGithub } from "./fake-github.js";
 
@@ -30,7 +30,7 @@ test("writing survives being saved and opened, including extra sections, stray t
 test("written text can't run code on the page", () => {
   const out = markdown('<script>alert(1)</script> [x](javascript:alert) <img src=x onerror=alert(1)> ![y](javascript:y)');
   assert.doesNotMatch(out, /<script|="javascript|<img src=x/);
-  const v = { slug: "x", facts: { name: "<b>X</b>", type: "Club", website: "javascript:alert(1)" }, writing: "" };
+  const v = { slug: "x", facts: { name: "<b>X</b>", type: "Nightclub", website: "javascript:alert(1)" }, writing: "" };
   assert.doesNotMatch(venueBody({ v, venues: [v], site: { sections: SECTIONS }, base: "/" }), /<b>X|href="javascript/);
 });
 test("names become addresses", () => {
@@ -62,7 +62,7 @@ test("importing never changes what is already there", () => {
   const out = mergeVenue(mine, v);
   assert.equal(out.facts.capacity, 150); assert.equal(out.facts.type, "Basement"); assert.equal(out.facts.scales.light, 5); assert.equal(out.notes, "Mine");
   assert.deepEqual(out.facts.genres, ["Techno"]);
-  assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Boat" } }, v).facts.type, "Club");
+  assert.equal(mergeVenue({ facts: { name: "Test Room", type: "Boat" } }, v).facts.type, "Nightclub");
 });
 
 const api = (gh, token = "good") => github({ repo: "a/b", branch: "main", token, fetch: gh.fetch });
@@ -100,7 +100,7 @@ test("the whole site builds, and every link inside it works", async () => {
 });
 
 test("an approximate capacity shows as c. everywhere, and still counts as a number", () => {
-  const v = (slug, capacity, capacity_approx) => ({ slug, writing: "", facts: { name: slug, type: "Club", capacity, capacity_approx, rooms: [{ name: "Main", capacity, capacity_approx }, { name: "Bar" }] } });
+  const v = (slug, capacity, capacity_approx) => ({ slug, writing: "", facts: { name: slug, type: "Nightclub", capacity, capacity_approx, rooms: [{ name: "Main", capacity, capacity_approx }, { name: "Bar" }] } });
   const venues = [v("rough", 1200, true), v("firm", 600)], site = { sections: [] };
   assert.equal(capacityText(venues[0].facts), "c.\u00a01,200"); assert.equal(capacityText(venues[1].facts), "600");
   const page = venueBody({ v: venues[0], venues, site, base: "/" });
@@ -118,7 +118,7 @@ test("an imported approximate mark never lands on a capacity already here", () =
 });
 
 test("a full set of scores is a mixing desk in the header, and an incomplete one goes in the side panel", () => {
-  const show = (scales) => { const v = { slug: "x", writing: "", facts: { name: "X", type: "Club", scales } }; return venueBody({ v, venues: [v], site: { sections: [] }, base: "/" }); };
+  const show = (scales) => { const v = { slug: "x", writing: "", facts: { name: "X", type: "Nightclub", scales } }; return venueBody({ v, venues: [v], site: { sections: [] }, base: "/" }); };
   const all = { light: 1, space: 1, finish: 3, sound: 5, mood: 4, discovery: 5 }, full = show(all);
   assert.match(full, /class="desk"/); assert.doesNotMatch(full, /class="scale"/);
   // Stored as 1 for packed and 5 for barely known, but shown with Packed and Famous at the top.
@@ -126,4 +126,15 @@ test("a full set of scores is a mixing desk in the header, and an incomplete one
   const part = show({ ...all, sound: undefined });
   assert.doesNotMatch(part, /class="desk"/); assert.equal(part.split('class="scale"').length - 1, 5);
   assert.doesNotMatch(show(undefined), /class="desk"|class="scale"/);
+});
+
+test("a venue in several categories shows and counts in each, and old names still work", () => {
+  const facts = withTypesNow({ name: "Ship", type: "Club", other_types: ["Boat", "Bar", "Nightclub", "Nonsense"] });
+  assert.deepEqual(typesOf(facts), ["Nightclub", "Boat", "Late bar"]);
+  assert.deepEqual(withTypesNow({ name: "Plain", type: "Pub or back room" }), { name: "Plain", type: "Pub" });
+  const v = { slug: "ship", writing: "", facts }, venues = [v, { slug: "pub", writing: "", facts: { name: "Pub", type: "Pub", other_types: ["Nightclub"] } }], site = { sections: [], tagline: "" };
+  for (const t of ["Nightclub", "Boat", "Late%20bar"]) assert.ok(venueBody({ v, venues, site, base: "/" }).includes(`/venues/?type=${t}"`), t);
+  assert.ok(venuesBody({ venues, site, base: "/" }).includes('data-type="Nightclub|Boat|Late bar"'));
+  assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("<b>2</b><span>Nightclub"));
+  assert.match(numbersBody({ venues, base: "/" }), /Nightclub<.a><.th><td>.*?<b>2<.b>/);
 });

@@ -1,6 +1,9 @@
 {
   "name": "The Fleece",
-  "type": "Pub or back room",
+  "type": "Pub",
+  "other_types": [
+    "Gig venue"
+  ],
   "summary": "A live music pub in a former wool market.",
   "lat": 51.4522,
   "lng": -2.5894,

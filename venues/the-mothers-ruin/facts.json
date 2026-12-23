@@ -1,6 +1,9 @@
 {
   "name": "The Mothers' Ruin",
-  "type": "Pub or back room",
+  "type": "Pub",
+  "other_types": [
+    "Basement"
+  ],
   "summary": "A multi-floor pub in the old city with occasional dance music nights in its basement.",
   "lat": 51.453856,
   "lng": -2.593105,
