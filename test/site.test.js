@@ -8,8 +8,11 @@ import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
 import { core, gather, points } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
+import { closest, differs } from "../src/assets/desk.js";
+import { pack } from "../src/assets/numbers.js";
 import { rowsOf } from "../src/assets/wall.js";
-import { aboutBody, capacityLine, capacityText, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
+import { aboutBody, capacityLine, capacityText, deskBody, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
+import { figures } from "../src/figures.js";
 import { distanceText, nearestTo, similarTo } from "../src/similar.js";
 import { slugify, typesOf, withTypesNow } from "../src/schema.js";
 import { layOut, parseWriting, toMarkdown } from "../src/writing.js";
@@ -92,7 +95,7 @@ test("the whole site builds, and every link inside it works", async () => {
   const out = await mkdtemp(join(tmpdir(), "scene-"));
   try {
     await build({ out, base: "/Scene/" });
-    const venues = await loadVenues(), pages = ["", "venues/", "numbers/", "about/", "edit/", ...venues.map((v) => `venues/${v.slug}/`)];
+    const venues = await loadVenues(), pages = ["", "venues/", "desk/", "numbers/", "about/", "edit/", ...venues.map((v) => `venues/${v.slug}/`)];
     const links = new Set();
     for (const p of pages) {
       const html = await readFile(join(out, p, "index.html"), "utf8");
@@ -111,7 +114,7 @@ test("an approximate capacity shows as c. everywhere, and still counts as a numb
   assert.equal(page.split("c.\u00a01,200").length - 1, 3); assert.doesNotMatch(page, /approximate/i);
   assert.doesNotMatch(venueBody({ v: venues[1], venues, site, base: "/" }), /c\.\u00a0/);
   const numbers = numbersBody({ venues, base: "/" });
-  assert.match(numbers, /c\.\u00a01,800/); assert.match(numbers, /<b>c\.\u00a01,200<\/b>/); assert.match(numbers, /<b>600<\/b>/); assert.doesNotMatch(numbers, /NaN/);
+  assert.match(numbers, /c\.\u00a01,800/); assert.match(numbers, /<span>c\.\u00a01,200<\/span>/); assert.match(numbers, /<span>600<\/span>/); assert.doesNotMatch(numbers, /NaN/);
 });
 
 test("an imported approximate mark never lands on a capacity already here", () => {
@@ -141,13 +144,13 @@ test("a venue in several categories shows in each but counts once, and old names
   assert.ok(venuesBody({ venues, site, base: "/" }).includes('data-type="Nightclub|Boat|Late bar"'));
   const home = homeBody({ venues, site, base: "/", text: "" });
   assert.ok(home.includes("Nightclub <span>1</span>")); assert.equal(home.split('data-type="Nightclub"').length - 1, 1);
-  assert.match(numbersBody({ venues, base: "/" }), /Nightclub<.a><.th><td>.*?<b>1<.b>/);
+  assert.deepEqual(figures(venues).find((x) => x.text === "boat").who, [v]);
 });
 
 test("category names are plural for groups and counts, and links keep the plain name", () => {
   const pub = (slug) => ({ slug, writing: "", facts: { name: slug, type: "Pub", other_types: ["Outdoor"] } }), venues = [pub("a"), pub("b")], site = { sections: [], tagline: "" };
   assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("Pubs <span>2</span>"));
-  assert.match(numbersBody({ venues, base: "/" }), /type=Pub">Pubs<.a>/);
+  venues.forEach((v) => { v.facts.capacity = 100; }); assert.match(numbersBody({ venues, base: "/" }), /<b>200<.b> in pubs</);
   const list = venuesBody({ venues, site, base: "/" });
   assert.ok(list.includes('<option value="Pub">Pubs</option><option value="Outdoor">Outdoor</option>')); assert.ok(list.includes('<span class="row-type">Pub, Outdoor</span>'));
   for (const q of ["pub", "pubs"]) { const s = suggest(searchIndex(venues), q).find((x) => x.kind === "type"); assert.deepEqual([s.label, s.value], ["Pubs", "Pub"]); }
@@ -212,4 +215,34 @@ test("empty parts of the About page are prompts for the owner only", () => {
   const site = { about: SECTIONS }, html = aboutBody({ site, base: "/", text: "## Overview\n\nHello.\n\n## Sound\n\n<!-- How does it sound? -->\n" });
   assert.match(html, /<section><h2>Overview<\/h2><p>Hello/);
   assert.match(html, /<section class="blank" data-owner hidden><h2>Sound<\/h2><p><a href="\/edit\/\?page=about#s-Sound">/);
+});
+
+const at = (slug, light, sound, genres = ["Techno"]) => ({ slug, name: slug, genres, scores: { ...(light && { light }), ...(sound && { sound }) } });
+test("the desk ranks by the faders that are set, and names venues it can't place instead of guessing", () => {
+  const venues = [at("bright", 5, 5), at("dark", 1, 4), at("half", 1), at("folk", 1, 5, ["Folk"])], names = (x) => x.map((r) => (r.v ?? r).slug);
+  const both = closest(venues, { light: 1, sound: 5 });
+  assert.deepEqual(names(both.list), ["folk", "dark", "bright"]); assert.deepEqual(names(both.missing), ["half"]);
+  assert.deepEqual(names(closest(venues, { light: 1, sound: null }).list), ["dark", "folk", "half", "bright"]);
+  assert.deepEqual(names(closest(venues, { light: 1, sound: 5 }, { music: "Techno", not: "dark" }).list), ["bright"]);
+  assert.deepEqual(differs({ light: 1, sound: 5 }, { light: 4, sound: 4 }), ["brighter", "a bit weaker on sound"]);
+});
+test("the desk page can't be broken by what is typed into a venue, and leaves out closed ones", () => {
+  const venue = (slug, facts) => ({ slug, writing: "", facts: { name: slug, type: "Pub", ...facts } });
+  const html = deskBody({ venues: [venue("a", { summary: "</script><b>x" }), venue("gone", { status: "Closed" })], base: "/" });
+  assert.equal(html.split("</script>").length, 2); assert.doesNotMatch(html, /gone/);
+  assert.equal(JSON.parse(/id="desk-data">(.*)<\/script>/.exec(html)[1]).venues[0].summary, "</script><b>x");
+});
+test("figures run in order, share a tie, and cope with very little to go on", () => {
+  const venue = (slug, facts) => ({ slug, writing: "", facts: { name: slug, type: "Pub", ...facts } });
+  const out = figures([venue("a", { capacity: 50, closing_time: "03:30", entry_max: 12.5 }), venue("b", { capacity: 50, closing_time: "23:00", history: [{ title: "Undated" }, { date: "1741", title: "Opened" }] })]);
+  assert.deepEqual(out.map((x) => x.n), out.map((x) => x.n).sort((a, b) => a - b));
+  const find = (text) => out.find((x) => x.text.includes(text));
+  assert.equal(find("smallest").who.length, 2); assert.equal(find("latest closing").shown, "3:30"); assert.equal(find("most you’d").shown, "£12.50"); assert.deepEqual([find("earliest").shown, find("earliest").note], ["1741", "Opened"]);
+  assert.deepEqual(figures([]), []);
+  for (const venues of [[], [venue("a")]]) assert.doesNotMatch(numbersBody({ venues, base: "/" }), /undefined|NaN|Infinity/);
+});
+test("the block of venues fills its rectangle, each by its size", () => {
+  const boxes = pack([60, 30, 9, 1], 0, 0, 200, 100, (n) => n);
+  for (const b of boxes) { assert.ok(Math.abs(b.w * b.h - b.i * 200) < 0.01); assert.ok(b.x >= -0.01 && b.y >= -0.01 && b.x + b.w <= 200.01 && b.y + b.h <= 100.01); }
+  assert.equal(boxes.length, 4);
 });

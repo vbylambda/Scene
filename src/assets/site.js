@@ -26,6 +26,10 @@ document.addEventListener("click", (e) => {
   for (const li of wall.children) li.classList.toggle("on", on && li.dataset.type === button.dataset.pick);
 });
 
+const mix = document.querySelector(".mix"), follow = document.getElementById("follow");
+if (mix) import("./desk.js").then((m) => m.startDesk(mix));
+if (follow) import("./numbers.js").then((m) => m.startNumbers(follow));
+
 const form = document.querySelector(".filters");
 if (form) {
   const list = document.querySelector(".rows"), rows = [...list.children], count = document.querySelector(".count span"), none = document.querySelector(".none");
