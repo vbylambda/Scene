@@ -5,7 +5,7 @@
     "Basement"
   ],
   "summary": "An intimate dance music venue in Bristol's old city.",
-  "updated": "2026-12-23T03:03:46",
+  "updated": "2026-12-23T04:11:49",
   "checked": "2026-12-22",
   "address": "Crusader House, 12 St Stephen's Street, Bristol BS1 1EL",
   "area": "Old City",
@@ -36,7 +36,7 @@
     "light": 2,
     "space": 2,
     "finish": 5,
-    "sound": 3,
+    "sound": 4,
     "mood": 4,
     "discovery": 4
   },
