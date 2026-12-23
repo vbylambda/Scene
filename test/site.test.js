@@ -163,6 +163,7 @@ test("venues close together share a marker, and a distant one doesn't stretch th
   assert.deepEqual(gather([{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 90, y: 0 }], 20).map((g) => g.all.length), [2, 1]);
   const town = [0, 100, 200, 300, 400].map((x) => ({ x, y: 0 }));
   assert.equal(core([...town, { x: 9000, y: 0 }]).length, 5); assert.equal(core(town).length, 5);
+});
 test("similar venues go by scores and music, and never include a closed venue or the page itself", () => {
   const v = (slug, scales, genres, more) => ({ slug, writing: "", facts: { name: slug, type: "Nightclub", scales, genres, ...more } });
   const dark = { light: 1, space: 1, finish: 1, sound: 5, mood: 5, discovery: 3 }, bright = { light: 5, space: 5, finish: 5, sound: 1, mood: 1, discovery: 3 };
