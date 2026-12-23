@@ -2,21 +2,16 @@
   "name": "Green Works",
   "type": "Warehouse",
   "summary": "A Brislington warehouse built around sound system culture.",
-  "tags": [
-    "industrial"
-  ],
+  "checked": "2026-12-22",
+  "address": "16 Clothier Road, Bristol BS4 5PS",
+  "area": "Brislington",
+  "city": "Bristol",
   "lat": 51.432511,
   "lng": -2.536871,
-  "checked": "2026-12-22",
   "status": "Open",
-  "city": "Bristol",
-  "area": "Brislington",
-  "address": "16 Clothier Road, Bristol BS4 5PS",
-  "original_use": "Warehouse",
   "capacity": 360,
   "capacity_approx": true,
-  "yard": true,
-  "step_free": true,
+  "room_count": 1,
   "genres": [
     "Drum & bass",
     "Jungle",
@@ -26,12 +21,27 @@
     "Trance",
     "Garage",
     "House",
-    "Hardcore"
+    "Hardcore",
+    "Bassline",
+    "Experimental"
   ],
+  "tags": [
+    "industrial"
+  ],
+  "original_use": "Warehouse",
   "closing_time": "04:00",
   "last_entry": "01:30",
   "entry_min": 0,
   "entry_max": 20,
+  "drink_price": "Fair",
+  "search_level": "None",
+  "smoking_area": true,
+  "yard": true,
+  "outdoor_cover": "Partial",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "night_bus": "39",
   "rooms": [
     {
       "name": "Main room",
@@ -45,7 +55,6 @@
       "title": "First parties over Halloween weekend"
     }
   ],
-  "accessible_toilets": true,
   "sources": [
     {
       "title": "Headfirst, Green Works venue page",
