@@ -5,19 +5,17 @@
     "Nightclub"
   ],
   "summary": "A member-owned dance music and gig venue, with a focus on punk and metal.",
-  "tags": [
-    "community-run"
-  ],
+  "checked": "2026-12-22",
+  "address": "72-73 Old Market Street, Bristol BS2 0EJ",
+  "area": "Old Market",
+  "city": "Bristol",
+  "website": "https://exchangebristol.com/",
   "lat": 51.4556,
   "lng": -2.582493,
-  "checked": "2026-12-22",
   "status": "Open",
-  "city": "Bristol",
-  "area": "Old Market",
-  "address": "72-73 Old Market Street, Bristol BS2 0EJ",
-  "step_free": true,
-  "accessible_toilets": true,
-  "seating": true,
+  "capacity": 350,
+  "room_count": 2,
+  "floor_count": 2,
   "genres": [
     "Live bands",
     "Pop",
@@ -25,8 +23,15 @@
     "Techno",
     "Garage"
   ],
+  "tags": [
+    "community-run"
+  ],
   "entry_min": 5,
   "entry_max": 15,
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "strobe_warnings": true,
   "scales": {
     "light": 1,
     "space": 4,
@@ -55,10 +60,6 @@
       "title": "389 people bought shares and it became member-owned"
     }
   ],
-  "website": "https://exchangebristol.com/",
-  "room_count": 2,
-  "floor_count": 2,
-  "strobe_warnings": true,
   "sources": [
     {
       "title": "Exchange, About",
