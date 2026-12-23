@@ -68,6 +68,12 @@
     "mood": 3,
     "discovery": 2
   },
+  "history": [
+    {
+      "date": "1741",
+      "title": "Opened on this site"
+    }
+  ],
   "sources": [
     {
       "title": "Capacity: an estimate, as no published figure was found"

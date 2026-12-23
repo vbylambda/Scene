@@ -4,7 +4,7 @@ The Crown is a pub in the old city with a two-room former wine cellar at the hea
 
 ## The building
 
-The Crown was built in the 18th century and is a Grade II Listed building located just off St Nicholas Market. The upstairs pub spans three floors, with a large bar and plenty of seating. The cellar is entered through a separate door and has a bar area, two dance floors with low arched ceilings, and toilets.
+The Crown has occupied this site since 1741 and is a Grade II Listed building located just off St Nicholas Market. The upstairs pub spans three floors, with a large bar and plenty of seating. The cellar is entered through a separate door and has a bar area, two dance floors with low arched ceilings, and toilets.
 
 ## The rooms
 
