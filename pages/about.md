@@ -1,6 +1,6 @@
 ## What Scene is
 
-This site is for anyone who wants to know anything about nightlife in Bristol. We don't list individual events or sell tickets, but you can find links to these across the site.
+This site is for anyone who wants to know anything about nightlife in Bristol. I don't list individual events or sell tickets, but you can find links to these across the site.
 
 ## Who writes it
 
