@@ -187,11 +187,11 @@ ${facts.sources?.length ? `<details class="wide sources"><summary>Where the fact
 </article>`;
 }
 
+/** Everything about a venue that the list's search looks through. */
+const findText = (f) => [f.name, f.summary, f.area, f.address, ...(f.former_names ?? []), ...(f.nicknames ?? []), ...(f.tags ?? []), ...(f.genres ?? []), ...typesOf(f), ...typesOf(f).map((t) => typeName(t))].filter(Boolean).join(" ");
 const row = (v, site, base) => {
   const f = v.facts, n = wordsIn(v, site);
-  const find = [f.name, f.summary, f.area, f.address, ...(f.former_names ?? []), ...(f.nicknames ?? []), ...(f.tags ?? []), ...(f.genres ?? []), ...typesOf(f)].filter(Boolean).join(" ").toLowerCase();
-  return `<li class="row stock-${TYPES[f.type]}" data-find="${esc(find)}" data-type="${esc(typesOf(f).join("|"))}" data-area="${esc(f.area ?? "")}" data-music="${esc((f.genres ?? []).join("|"))}" data-name="${esc(f.name)}" data-capacity="${esc(f.capacity ?? "")}" data-gone="${GONE.includes(f.status)}"${filled(f.lat) && filled(f.lng) ? ` data-at="${Number(f.lat)},${Number(f.lng)}"` : ""}>
-<a href="${base}venues/${v.slug}/"><span class="row-name">${esc(f.name)}</span>${f.summary ? `<span class="row-sum">${esc(f.summary)}</span>` : ""}</a>
+  return `<li class="row stock-${TYPES[f.type]}"><a href="${base}venues/${v.slug}/"><span class="row-name">${esc(f.name)}</span>${f.summary ? `<span class="row-sum">${esc(f.summary)}</span>` : ""}</a>
 <span class="row-type">${esc(typesOf(f).join(", "))}${f.status && f.status !== "Open" ? `, ${esc(f.status.toLowerCase())}` : ""}</span><span class="row-area">${esc(f.area ?? "")}</span><span class="row-cap">${f.capacity ? `${capacityText(f)}<small> cap.</small>` : ""}</span>
 <span class="row-words" data-owner hidden>${n ? plural(n, "word") : "Not written yet"}</span></li>`;
 };
@@ -199,18 +199,25 @@ const row = (v, site, base) => {
 const tally = (list) => [...list.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(b[0]));
 const sorted = (venues) => [...venues].sort((a, b) => a.facts.name.replace(/^the /i, "").localeCompare(b.facts.name.replace(/^the /i, ""), "en-GB"));
 
+/** One venue in the list: a big name with its line underneath, and the key facts on the right. */
+const nameRow = (v, site, base) => {
+  const f = v.facts, n = wordsIn(v, site), facts = [f.status && f.status !== "Open" && f.status, filled(f.closing_time) && `Closes ${f.closing_time}`, entry(f)].filter(Boolean);
+  return `<li class="stock-${TYPES[f.type]}" data-name="${esc(f.name)}"${filled(f.lat) && filled(f.lng) ? ` data-at="${Number(f.lat)},${Number(f.lng)}"` : ""}>
+<h2><a href="${base}venues/${v.slug}/">${esc(f.name)}</a></h2><p class="where"><span class="row-type">${esc(f.type)}</span>${f.area ? `, <span class="row-area">${esc(f.area)}</span>` : ""}</p>
+<p class="row-sum">${esc(f.summary ?? "")}</p><p class="gist">${esc(facts.join(" · "))}<span data-owner hidden>${n ? plural(n, "word") : "Not written yet"}</span></p></li>`;
+};
+
 export function venuesBody({ venues, site, base }) {
-  const pick = (id, label, options) => `<label>${label}<select name="${id}"><option value="">Any</option>${options.map((o) => (id === "type" ? `<option value="${esc(o)}">${esc(typeName(o))}</option>` : `<option>${esc(o)}</option>`)).join("")}</select></label>`;
-  const abc = (list) => [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, "en-GB"));
-  return `<div class="wide top"><h1>Venues</h1>${editLink(base, "new", "Add a venue")}</div>
-<form class="wide filters" role="search">
-<label class="grow">Search<input type="search" name="q" placeholder="Name, old name, area, music" autocomplete="off"></label>
-${pick("type", "Type", Object.keys(TYPES).filter((t) => venues.some((v) => typesOf(v.facts).includes(t))))}${pick("area", "Area", abc(venues.map((v) => v.facts.area)))}${pick("music", "Music", abc(venues.flatMap((v) => v.facts.genres ?? [])))}
-<label>Order<select name="sort"><option value="">A to Z</option><option value="big">Biggest first</option><option value="small">Smallest first</option></select></label>
-</form>
-<p class="wide count"><span aria-live="polite">${plural(venues.length, "venue")}</span> <a href="#map" data-to-map hidden>See them on the map</a></p>
-<ul class="wide rows">${sorted(venues).map((v) => row(v, site, base)).join("\n")}</ul>
-<p class="wide none" hidden>Nothing matches. <button type="button" class="link" data-clear>Clear the filters</button></p>
+  const all = sorted(venues), data = {
+    scales: SCALES.map(({ key, label, low, high }) => ({ key, label, low, high })),
+    groups: Object.fromEntries(Object.keys(TYPES).map((t) => [t, typeName(t)])),
+    venues: all.map(({ facts: f }) => ({ find: findText(f), types: typesOf(f), area: f.area ?? "", music: f.genres ?? [], closes: f.closing_time, entry: f.entry_min, capacity: f.capacity, step: f.step_free, smoke: f.smoking_area, scores: Object.fromEntries(scored(f).map((s) => [s.key, s.n])) })),
+  };
+  return `<div class="wide top names-top"><h1>Venues</h1><p class="note"><span id="venues-say" aria-live="polite">${plural(venues.length, "venue")}</span> <a href="#map" data-to-map hidden>Map</a></p>${editLink(base, "new", "Add a venue")}</div>
+<div id="venues"><div class="sift" role="search" aria-label="Filter the venues" hidden><div class="wide"><div class="sift-line"></div><div class="sift-menu" id="sift-menu" hidden></div></div></div>
+<ul class="wide names">${all.map((v) => nameRow(v, site, base)).join("\n")}</ul>
+<p class="wide none" hidden>Nothing matches. <button type="button" class="link" data-clear>Clear the filters</button></p></div>
+<script type="application/json" id="venues-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 <section class="on-map" id="map" hidden><div class="wide map-top"><h2>On the map</h2><p data-map-says aria-live="polite"></p></div>
 <div class="map" tabindex="0" role="group" aria-label="Map of the venues in the list. Arrow keys move it, plus and minus zoom."></div>
 <p class="wide map-credit">Streets © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org/" rel="noopener">Overture Maps Foundation</a></p></section>`;
