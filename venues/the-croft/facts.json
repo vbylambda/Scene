@@ -1,6 +1,9 @@
 {
   "name": "The Croft",
-  "type": "Club",
+  "type": "Pub",
+  "other_types": [
+    "Nightclub"
+  ],
   "summary": "A Stokes Croft pub with dance music nights on in its back room most days.",
   "tags": [
     "community-run"

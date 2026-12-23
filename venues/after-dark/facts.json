@@ -1,6 +1,9 @@
 {
   "name": "After Dark",
-  "type": "Basement",
+  "type": "Nightclub",
+  "other_types": [
+    "Basement"
+  ],
   "summary": "An intimate dance music venue in Bristol's old city.",
   "updated": "2026-12-22T18:18:40",
   "checked": "2026-12-22",

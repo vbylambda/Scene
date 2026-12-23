@@ -1,6 +1,9 @@
 {
   "name": "Electric Bristol",
-  "type": "Club",
+  "type": "Gig venue",
+  "other_types": [
+    "Nightclub"
+  ],
   "summary": "A large events venue, hosting club nights, concerts, and gigs.",
   "lat": 51.456675,
   "lng": -2.592164,

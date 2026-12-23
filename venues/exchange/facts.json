@@ -1,6 +1,9 @@
 {
   "name": "Exchange",
-  "type": "Club",
+  "type": "Gig venue",
+  "other_types": [
+    "Nightclub"
+  ],
   "summary": "A member-owned dance music and gig venue, with a focus on punk and metal.",
   "tags": [
     "community-run"

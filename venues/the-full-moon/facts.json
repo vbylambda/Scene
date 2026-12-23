@@ -1,6 +1,10 @@
 {
   "name": "The Full Moon and Attic Bar",
-  "type": "Pub or back room",
+  "type": "Pub",
+  "other_types": [
+    "Nightclub",
+    "Outdoor"
+  ],
   "summary": "A pub, courtyard, hostel, and club with a low-key atmosphere.",
   "checked": "2026-12-22",
   "address": "1 North Street, Bristol BS1 3PR",
@@ -20,9 +24,6 @@
     "Drum & bass",
     "Jungle",
     "Garage"
-  ],
-  "other_types": [
-    "Outdoor"
   ],
   "nicknames": [
     "The Full Moon & Attic Bar"

@@ -11,8 +11,8 @@
   --edge: clamp(16px, 4vw, 56px); --max: 1200px;
 }
 @media (prefers-color-scheme: dark) { :root { --ink: #f0f0f0; --soft: #a8a8a8; --line: #383838; --page: #151515; --field: #232323; --bar: #f0f0f0; --bad: #ff9a92; } }
-.stock-club { --paper: #c5b4ff; } .stock-warehouse { --paper: #ffa278; } .stock-basement { --paper: #ffa3c0; } .stock-pub { --paper: #ffd84d; }
-.stock-arts { --paper: #7ce3d1; } .stock-boat { --paper: #93caff; } .stock-outdoor { --paper: #93e697; } .stock-oneoff { --paper: #d3d7e0; }
+.stock-club { --paper: #c5b4ff; } .stock-event { --paper: #ffa278; } .stock-bar { --paper: #ffa3c0; } .stock-pub { --paper: #ffd84d; }
+.stock-arts { --paper: #7ce3d1; } .stock-gig { --paper: #93caff; } .stock-place { --paper: #d3d7e0; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -117,3 +117,4 @@ textarea { resize: none; overflow: hidden; field-sizing: content; } .editing .wr
 }
 @media print { .masthead nav, .foot, .edit-link { display: none; } }
 .editing .writing h2 { font-family: var(--sans); } .editing .writing .hint { margin-bottom: 28px; } .signin .btn { justify-self: start; }
+.also { margin-top: 12px; font-size: 0.9rem; } .also .toggles { margin-top: 5px; } .also button { min-height: 36px; border-color: #141414; background: rgb(255 255 255 / 0.45); color: #141414; } .also button[aria-pressed=true] { background: #141414; color: #fff; }

@@ -1,6 +1,10 @@
 {
   "name": "Thekla",
-  "type": "Boat",
+  "type": "Nightclub",
+  "other_types": [
+    "Gig venue",
+    "Boat"
+  ],
   "summary": "A cargo ship in the harbour with a space for all sorts of club nights and gigs in the hold.",
   "lat": 51.44917,
   "lng": -2.59518,

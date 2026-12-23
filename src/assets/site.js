@@ -27,7 +27,9 @@ if (form) {
     // Unknown capacities go last either way.
     const size = (r) => Number(r.dataset.capacity) || (f.sort === "big" ? -1 : Infinity);
     list.append(...[...rows].sort((a, b) => (f.sort === "big" ? size(b) - size(a) : f.sort === "small" ? (size(a) === size(b) ? 0 : size(a) - size(b)) : 0) || abc.get(a) - abc.get(b)));
-    count.textContent = shown === rows.length ? `${shown} venues` : `${shown} of ${rows.length} venues`;
+    // The totals elsewhere count main categories only, so say how many of these are.
+    const mainly = rows.filter((r) => !r.hidden && r.dataset.type.split("|")[0] === f.type).length;
+    count.textContent = (shown === rows.length ? `${shown} venues` : `${shown} of ${rows.length} venues`) + (f.type && mainly < shown ? `, ${mainly || "none"} with ${f.type} as the main category` : "");
     none.hidden = shown > 0;
     const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
     history.replaceState(null, "", q.size ? `?${q}` : location.pathname);

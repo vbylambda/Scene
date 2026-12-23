@@ -1,6 +1,9 @@
 {
   "name": "Basement 45",
-  "type": "Basement",
+  "type": "Nightclub",
+  "other_types": [
+    "Basement"
+  ],
   "summary": "A city centre basement club known for supporting grassroots dance music.",
   "checked": "2026-12-22",
   "address": "8 Frogmore Street, Bristol BS1 5NA",

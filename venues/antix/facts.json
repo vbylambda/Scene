@@ -1,6 +1,9 @@
 {
   "name": "Antix",
-  "type": "Club",
+  "type": "Late bar",
+  "other_types": [
+    "Nightclub"
+  ],
   "summary": "A traditional late night bar and club.",
   "checked": "2026-12-22",
   "address": "44 Park Street, Bristol BS1 5JG",
@@ -18,9 +21,6 @@
     "House",
     "R&B",
     "Pop"
-  ],
-  "other_types": [
-    "Bar"
   ],
   "closing_time": "06:00",
   "entry_min": 0,

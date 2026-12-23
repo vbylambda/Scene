@@ -1,6 +1,9 @@
 {
   "name": "The Boxing Gym",
-  "type": "Club",
+  "type": "Event space",
+  "other_types": [
+    "Outdoor"
+  ],
   "summary": "A working gym that becomes a multi-room rave venue about once a month.",
   "checked": "2026-12-22",
   "address": "Riverside Youth Project, Clement Street, Bristol BS2 9ES",
@@ -19,9 +22,6 @@
     "Disco",
     "Dub & reggae",
     "Hardcore"
-  ],
-  "other_types": [
-    "Outdoor"
   ],
   "former_names": [
     "High Rise"

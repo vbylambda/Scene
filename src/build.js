@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { aboutBody, homeBody, numbersBody, page, venueBody, venuesBody, wordsIn } from "./render.js";
-import { TYPES } from "./schema.js";
+import { TYPES, withTypesNow } from "./schema.js";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFile(path, "utf8").catch((e) => { if (e.code === "ENOENT") return ""; throw e; });
@@ -12,7 +12,7 @@ const json = async (path) => { try { return JSON.parse(await readFile(path, "utf
 export async function loadVenues(root = ROOT) {
   const dirs = (await readdir(join(root, "venues"), { withFileTypes: true })).filter((d) => d.isDirectory());
   return Promise.all(dirs.map(async ({ name: slug }) => {
-    const dir = join(root, "venues", slug), facts = await json(join(dir, "facts.json"));
+    const dir = join(root, "venues", slug), facts = withTypesNow(await json(join(dir, "facts.json")));
     if (!facts.name || !(facts.type in TYPES)) throw new Error(`venues/${slug}/facts.json needs a name, and a type that is one of: ${Object.keys(TYPES).join(", ")}`);
     return { slug, facts, writing: await read(join(dir, "writing.md")) };
   }));

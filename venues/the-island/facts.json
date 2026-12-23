@@ -1,6 +1,10 @@
 {
   "name": "The Island",
   "type": "Arts space",
+  "other_types": [
+    "Nightclub",
+    "Basement"
+  ],
   "summary": "Artists' studios in an old police station, with a club in the basement.",
   "tags": [
     "community-run"
@@ -12,9 +16,6 @@
   "city": "Bristol",
   "area": "City centre",
   "address": "Bridewell Street, Bristol BS1 2QD (entrance on an alley off the street)",
-  "other_types": [
-    "Basement"
-  ],
   "original_use": "Police or fire station",
   "era": "Interwar",
   "listed": "Grade II",

@@ -1,16 +1,32 @@
 // Every fact a venue can have. To add one, add a line here: the page, the
 // editor and the importer all read this list.
 
+// Categories, each with the name of its colour in style.css. A venue has one main
+// one (`type`), which sets its colour, and any number of others (`other_types`).
 export const TYPES = {
-  "Club": "club",
-  "Warehouse": "warehouse",
-  "Basement": "basement",
-  "Pub or back room": "pub",
+  // What a place mainly is
+  "Nightclub": "club",
+  "Late bar": "bar",
+  "Pub": "pub",
+  "Gig venue": "gig",
   "Arts space": "arts",
-  "Boat": "boat",
-  "Outdoor": "outdoor",
-  "One-off": "oneoff",
+  "Event space": "event",
+  // What it is in
+  "Warehouse": "place",
+  "Basement": "place",
+  "Boat": "place",
+  "Outdoor": "place",
 };
+// Names used before, and still used by the Scene app.
+const RENAMED = { "Club": "Nightclub", "Bar": "Late bar", "Pub or back room": "Pub", "One-off": "Event space" };
+const typeNow = (t) => RENAMED[t] ?? t;
+/** Every category a venue is in, main one first. */
+export const typesOf = (facts) => [...new Set([facts.type, ...(facts.other_types ?? [])])];
+/** The same facts with old category names swapped for today's, and repeats and unknown extras dropped. */
+export function withTypesNow({ other_types, ...facts }) {
+  const type = typeNow(facts.type), others = typesOf({ type, other_types: (other_types ?? []).map(typeNow) }).slice(1).filter((t) => t in TYPES);
+  return { ...facts, type, ...(others.length ? { other_types: others } : {}) };
+}
 export const STATUSES = ["Open", "Occasional", "Temporarily closed", "Under threat", "Closed", "Demolished"];
 export const GONE = ["Closed", "Demolished"];
 
@@ -28,7 +44,6 @@ export const FACT_GROUPS = [
     f("status", "Status", "choice", { options: STATUSES, strict: true }),
     f("capacity", "Capacity", "number"), f("capacity_approx", "Capacity is approximate (shown as “c.”)", "yesno", { hidden: true }), f("room_count", "Rooms", "number"), f("floor_count", "Floors", "number"),
     f("genres", "Music", "list", { options: GENRES }),
-    f("other_types", "Also a", "list", { options: Object.keys(TYPES) }),
     f("former_names", "Formerly", "list"), f("nicknames", "Also known as", "list"),
     f("tags", "Tags", "list", { options: ["sweatbox", "maze", "industrial", "DIY", "sunrise-friendly", "vinyl-minded", "queer-led", "community-run", "low ceiling", "hidden entrance"] }),
   ] },

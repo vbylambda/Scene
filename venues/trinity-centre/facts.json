@@ -1,6 +1,10 @@
 {
   "name": "Trinity Centre",
   "type": "Arts space",
+  "other_types": [
+    "Nightclub",
+    "Gig venue"
+  ],
   "summary": "A converted church hosting gigs and dance music nights.",
   "checked": "2026-12-22",
   "address": "Trinity Road, Bristol BS2 0NW",
