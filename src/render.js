@@ -213,14 +213,14 @@ export function venuesBody({ venues, site, base }) {
     groups: Object.fromEntries(Object.keys(TYPES).map((t) => [t, typeName(t)])),
     venues: all.map(({ facts: f }) => ({ find: findText(f), types: typesOf(f), area: f.area ?? "", music: f.genres ?? [], closes: f.closing_time, entry: f.entry_min, capacity: f.capacity, step: f.step_free, smoke: f.smoking_area, scores: Object.fromEntries(scored(f).map((s) => [s.key, s.n])) })),
   };
-  return `<div class="wide top names-top"><h1>Venues</h1><p class="note"><span id="venues-say" aria-live="polite">${plural(venues.length, "venue")}</span> <a href="#map" data-to-map hidden>Map</a></p>${editLink(base, "new", "Add a venue")}</div>
+  return `<div class="wide top names-top"><h1>Venues</h1><p class="note"><span id="venues-say" aria-live="polite">${plural(venues.length, "venue")}</span></p><div class="views" role="group" aria-label="Show the venues as" hidden><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>${editLink(base, "new", "Add a venue")}</div>
 <div id="venues"><div class="sift" role="search" aria-label="Filter the venues" hidden><div class="wide"><div class="sift-line"></div><div class="sift-menu" id="sift-menu" hidden></div></div></div>
 <ul class="wide names">${all.map((v) => nameRow(v, site, base)).join("\n")}</ul>
 <p class="wide none" hidden>Nothing matches. <button type="button" class="link" data-clear>Clear the filters</button></p></div>
 <script type="application/json" id="venues-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
-<section class="on-map" id="map" hidden><div class="wide map-top"><h2>On the map</h2><p data-map-says aria-live="polite"></p></div>
-<div class="map" tabindex="0" role="group" aria-label="Map of the venues in the list. Arrow keys move it, plus and minus zoom."></div>
-<p class="wide map-credit">Streets © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org/" rel="noopener">Overture Maps Foundation</a></p></section>`;
+<section class="on-map" id="map" hidden><div class="map whole" tabindex="0" role="group" aria-label="Map of the venues in the list. Arrow keys move it, plus and minus zoom."></div>
+<p class="map-says" data-map-says aria-live="polite"></p>
+<p class="map-credit">Streets © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org/" rel="noopener">Overture Maps Foundation</a></p></section>`;
 }
 
 /** What the search box at the top of every page looks through. */
