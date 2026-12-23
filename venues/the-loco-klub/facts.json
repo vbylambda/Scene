@@ -2,24 +2,15 @@
   "name": "The Loco Klub",
   "type": "Arts space",
   "summary": "An inclusive venue for raves, cabaret, and theatre in the tunnels under Temple Meads.",
+  "checked": "2026-12-22",
+  "address": "Clock Tower Yard, Bristol BS1 6QH",
+  "area": "Temple Meads",
+  "city": "Bristol",
+  "website": "https://www.locoklub.com/",
   "lat": 51.448932,
   "lng": -2.583545,
-  "checked": "2026-12-22",
   "status": "Open",
-  "city": "Bristol",
-  "area": "Temple Meads",
-  "address": "Clock Tower Yard, Bristol BS1 6QH",
-  "other_types": [
-    "Basement"
-  ],
-  "original_use": "Railway ash pits",
-  "era": "Victorian",
-  "material": [
-    "Stone"
-  ],
   "capacity": 400,
-  "closing_time": "04:00",
-  "accessible_toilets": true,
   "genres": [
     "Techno",
     "House",
@@ -30,11 +21,33 @@
     "Garage",
     "Hardcore",
     "Disco",
-    "Tekno"
+    "Tekno",
+    "Bassline",
+    "Live bands"
   ],
+  "original_use": "Railway ash pits",
+  "era": "Victorian",
+  "material": [
+    "Stone"
+  ],
+  "closing_time": "04:00",
   "last_entry": "01:00",
   "entry_min": 5,
   "entry_max": 25,
+  "drink_price": "Fair",
+  "cloakroom": "Paid",
+  "payment": "Both",
+  "search_level": "On entry, with male and female door staff",
+  "dress_code": "Some events may specify a dress code",
+  "phone_policy": "Phone use is discouraged with stickers places over cameras on entry",
+  "smoking_area": true,
+  "yard": true,
+  "outdoor_cover": "Partial",
+  "step_free": true,
+  "accessible_toilets": true,
+  "seating": true,
+  "welfare_staff": true,
+  "medics": true,
   "rooms": [
     {
       "name": "Main tunnel",
@@ -44,12 +57,6 @@
       "name": "Second tunnel (some nights)"
     }
   ],
-  "website": "https://www.locoklub.com/",
-  "step_free": true,
-  "cloakroom": "Paid",
-  "payment": "Both",
-  "search_level": "On entry, with male and female door staff",
-  "medics": true,
   "sources": [
     {
       "title": "Headfirst, Loco Klub venue page",
