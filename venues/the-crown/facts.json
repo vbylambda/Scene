@@ -2,12 +2,17 @@
   "name": "The Crown",
   "type": "Pub or back room",
   "summary": "An old city pub with dance music nights in its two-room basement six days a week.",
+  "checked": "2026-12-22",
+  "address": "10 All Saints Lane, Bristol BS1 1JH",
+  "area": "Old City",
+  "city": "Bristol",
+  "website": "https://www.thecrownbristol.co.uk/",
+  "lat": 51.4541448,
+  "lng": -2.5928492,
+  "status": "Open",
   "capacity": 150,
   "capacity_approx": true,
-  "closing_time": "03:00",
-  "last_entry": "02:45",
-  "entry_min": 0,
-  "entry_max": 8,
+  "room_count": 2,
   "genres": [
     "Drum & bass",
     "Jungle",
@@ -21,16 +26,12 @@
     "Tekno",
     "Bassline"
   ],
-  "former_names": [
-    "Freetrader & Firkin"
-  ],
   "other_types": [
     "Basement"
   ],
-  "status": "Open",
-  "city": "Bristol",
-  "area": "Old City",
-  "address": "10 All Saints Lane, Bristol BS1 1JH",
+  "former_names": [
+    "Freetrader & Firkin"
+  ],
   "original_use": "Houses",
   "era": "Georgian",
   "material": [
@@ -38,14 +39,24 @@
     "Brick"
   ],
   "listed": "Grade II",
-  "step_free": true,
-  "accessible_toilets": true,
-  "lat": 51.4541448,
-  "lng": -2.5928492,
-  "website": "https://www.thecrownbristol.co.uk/",
-  "late_food": "Pizza slices until late",
+  "closing_time": "03:00",
+  "last_entry": "02:45",
+  "entry_min": 0,
+  "entry_max": 8,
   "drink_price": "4 pints for £10, 16:00 to 20:00",
-  "checked": "2026-12-22",
+  "cloakroom": "No",
+  "search_level": "Light",
+  "re_entry": true,
+  "smoking_area": true,
+  "outdoor_cover": "Saint Nicholas' Market provides cover over the street",
+  "step_free": false,
+  "accessible_toilets": true,
+  "lift": false,
+  "seating": true,
+  "welfare_staff": false,
+  "medics": false,
+  "walkability": "Short walk to city centre and bus stops",
+  "late_food": "Kebab shops on Baldwin Street",
   "sources": [
     {
       "title": "Capacity: an estimate, as no published figure was found"
