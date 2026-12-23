@@ -29,6 +29,8 @@
   ],
   "entry_min": 5,
   "entry_max": 15,
+  "smoking_area": true,
+  "outdoor_cover": "None",
   "step_free": true,
   "accessible_toilets": true,
   "seating": true,
