@@ -8,6 +8,7 @@ import { Conflict, github } from "../src/github.js";
 import { mergeVenue, readSceneFile } from "../src/import.js";
 import { core, gather, points } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
+import { rowsOf } from "../src/assets/wall.js";
 import { aboutBody, capacityLine, capacityText, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
 import { distanceText, nearestTo, similarTo } from "../src/similar.js";
 import { slugify, typesOf, withTypesNow } from "../src/schema.js";
@@ -138,8 +139,29 @@ test("a venue in several categories shows in each but counts once, and old names
   const v = { slug: "ship", writing: "", facts }, venues = [v, { slug: "pub", writing: "", facts: { name: "Pub", type: "Pub", other_types: ["Nightclub"] } }], site = { sections: [], tagline: "" };
   for (const t of ["Nightclub", "Boat", "Late%20bar"]) assert.ok(venueBody({ v, venues, site, base: "/" }).includes(`/venues/?type=${t}"`), t);
   assert.ok(venuesBody({ venues, site, base: "/" }).includes('data-type="Nightclub|Boat|Late bar"'));
-  assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("<b>1</b><span>Nightclub"));
+  const home = homeBody({ venues, site, base: "/", text: "" });
+  assert.ok(home.includes("Nightclub <span>1</span>")); assert.equal(home.split('data-type="Nightclub"').length - 1, 1);
   assert.match(numbersBody({ venues, base: "/" }), /Nightclub<.a><.th><td>.*?<b>1<.b>/);
+});
+
+test("category names are plural for groups and counts, and links keep the plain name", () => {
+  const pub = (slug) => ({ slug, writing: "", facts: { name: slug, type: "Pub", other_types: ["Outdoor"] } }), venues = [pub("a"), pub("b")], site = { sections: [], tagline: "" };
+  assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("Pubs <span>2</span>"));
+  assert.match(numbersBody({ venues, base: "/" }), /type=Pub">Pubs<.a>/);
+  const list = venuesBody({ venues, site, base: "/" });
+  assert.ok(list.includes('<option value="Pub">Pubs</option><option value="Outdoor">Outdoor</option>')); assert.ok(list.includes('<span class="row-type">Pub, Outdoor</span>'));
+  for (const q of ["pub", "pubs"]) { const s = suggest(searchIndex(venues), q).find((x) => x.kind === "type"); assert.deepEqual([s.label, s.value], ["Pubs", "Pub"]); }
+});
+
+test("the wall fills its rows without dropping or reordering a venue", () => {
+  const boxes = [100, 260, 140, 90, 400, 120, 180, 75].map((n) => ({ narrow: n, wide: n * 1.5 }));
+  const rows = rowsOf(boxes, 500, 4);
+  assert.deepEqual(rows.flatMap((r) => boxes.slice(r.start, r.end)), boxes);
+  for (const { start, end, fill } of rows) {
+    const width = boxes.slice(start, end).reduce((n, b) => n + b.narrow + (b.wide - b.narrow) * fill, (end - start - 1) * 4);
+    assert.ok(fill === 1 ? width <= 500 : Math.abs(width - 500) < 0.01, `${width}`);
+  }
+  assert.deepEqual(rowsOf([{ narrow: 900, wide: 1200 }], 300, 4), [{ start: 0, end: 1, fill: 0 }]);
 });
 
 test("search finds venues by name, old name and slip of the finger, and offers filters", () => {
