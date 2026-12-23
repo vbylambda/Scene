@@ -27,6 +27,14 @@
   ],
   "entry_min": 0,
   "entry_max": 15,
+  "scales": {
+    "light": 2,
+    "space": 5,
+    "finish": 3,
+    "sound": 4,
+    "mood": 3,
+    "discovery": 2
+  },
   "rooms": [
     {
       "name": "Main room",

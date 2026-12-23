@@ -28,6 +28,14 @@
     "Hip-hop",
     "House"
   ],
+  "scales": {
+    "light": 4,
+    "space": 4,
+    "finish": 4,
+    "sound": 3,
+    "mood": 3,
+    "discovery": 4
+  },
   "history": [
     {
       "date": "2009",

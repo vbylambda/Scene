@@ -33,6 +33,14 @@
   "seating": true,
   "night_bus": "8, U1N",
   "late_food": "Jason Donnervan, Triangle Grill, Sorento Pizza",
+  "scales": {
+    "light": 4,
+    "space": 1,
+    "finish": 4,
+    "sound": 3,
+    "mood": 5,
+    "discovery": 1
+  },
   "sources": [
     {
       "title": "DesignMyNight, The Brass Pig",

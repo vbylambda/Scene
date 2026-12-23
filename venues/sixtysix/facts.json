@@ -23,6 +23,14 @@
   "last_entry": "02:30",
   "entry_min": 0,
   "entry_max": 5,
+  "scales": {
+    "light": 2,
+    "space": 3,
+    "finish": 4,
+    "sound": 3,
+    "mood": 3,
+    "discovery": 4
+  },
   "sources": [
     {
       "title": "Skiddle, SIXTYSIX Bristol",

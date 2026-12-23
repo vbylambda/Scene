@@ -42,6 +42,14 @@
   "accessible_toilets": true,
   "seating": true,
   "night_bus": "39",
+  "scales": {
+    "light": 2,
+    "space": 4,
+    "finish": 1,
+    "sound": 5,
+    "mood": 4,
+    "discovery": 5
+  },
   "rooms": [
     {
       "name": "Main room",

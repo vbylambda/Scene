@@ -26,6 +26,9 @@
   "licensed_until": "03:00",
   "entry_min": 10,
   "entry_max": 20,
+  "scales": {
+    "discovery": 4
+  },
   "rooms": [
     {
       "name": "Main Event Room",

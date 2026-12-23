@@ -41,6 +41,14 @@
   "payment": "Card only",
   "terrace": true,
   "yard": true,
+  "scales": {
+    "light": 2,
+    "space": 4,
+    "finish": 3,
+    "sound": 4,
+    "mood": 3,
+    "discovery": 3
+  },
   "rooms": [
     {
       "name": "Attic Bar",

@@ -28,6 +28,14 @@
     "Dub & reggae"
   ],
   "last_entry": "01:00",
+  "scales": {
+    "light": 1,
+    "space": 3,
+    "finish": 4,
+    "sound": 3,
+    "mood": 3,
+    "discovery": 5
+  },
   "history": [
     {
       "date": "1984",

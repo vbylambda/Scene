@@ -26,6 +26,14 @@
   "step_free": false,
   "last_entry": "00:00 to 00:30",
   "entry_max": 10,
+  "scales": {
+    "light": 2,
+    "space": 2,
+    "finish": 5,
+    "sound": 3,
+    "mood": 4,
+    "discovery": 4
+  },
   "rooms": [
     {
       "name": "Main room",

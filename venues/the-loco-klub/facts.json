@@ -48,6 +48,14 @@
   "seating": true,
   "welfare_staff": true,
   "medics": true,
+  "scales": {
+    "light": 3,
+    "space": 2,
+    "finish": 5,
+    "sound": 5,
+    "mood": 5,
+    "discovery": 3
+  },
   "rooms": [
     {
       "name": "Main tunnel",

@@ -21,6 +21,14 @@
     "Live bands"
   ],
   "entry_min": 0,
+  "scales": {
+    "light": 2,
+    "space": 1,
+    "finish": 1,
+    "sound": 3,
+    "mood": 3,
+    "discovery": 3
+  },
   "rooms": [
     {
       "name": "Upstairs stage"

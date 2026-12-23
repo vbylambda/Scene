@@ -46,6 +46,14 @@
   "welfare_staff": true,
   "medics": true,
   "late_food": "Food traders at some events, mostly in the daytime",
+  "scales": {
+    "light": 2,
+    "space": 2,
+    "finish": 1,
+    "sound": 5,
+    "mood": 5,
+    "discovery": 3
+  },
   "rooms": [
     {
       "name": "Main room",

@@ -36,6 +36,14 @@
   "last_entry": "00:30",
   "entry_min": 0,
   "entry_max": 11,
+  "scales": {
+    "light": 1,
+    "space": 4,
+    "finish": 1,
+    "sound": 4,
+    "mood": 2,
+    "discovery": 2
+  },
   "rooms": [
     {
       "name": "Live room",
