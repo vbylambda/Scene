@@ -1,25 +1,16 @@
 {
-  "name": "The Full Moon",
+  "name": "The Full Moon and Attic Bar",
   "type": "Pub or back room",
   "summary": "A pub, courtyard, hostel, and club with a low-key atmosphere.",
+  "checked": "2026-12-22",
+  "address": "1 North Street, Bristol BS1 3PR",
+  "area": "Stokes Croft",
+  "city": "Bristol",
+  "website": "https://fmbristol.co.uk/",
   "lat": 51.46043,
   "lng": -2.590589,
-  "checked": "2026-12-22",
-  "nicknames": [
-    "The Full Moon & Attic Bar"
-  ],
   "status": "Open",
-  "city": "Bristol",
-  "area": "Stokes Croft",
-  "address": "1 North Street, Bristol BS1 3PR",
-  "other_types": [
-    "Outdoor"
-  ],
-  "original_use": "Travellers' inn",
-  "era": "Pre-1800",
-  "yard": true,
-  "terrace": true,
-  "closing_time": "02:00",
+  "room_count": 2,
   "genres": [
     "Dub & reggae",
     "Hip-hop",
@@ -30,9 +21,26 @@
     "Jungle",
     "Garage"
   ],
+  "other_types": [
+    "Outdoor"
+  ],
+  "nicknames": [
+    "The Full Moon & Attic Bar"
+  ],
+  "original_use": "Travellers' inn",
+  "era": "Pre-1800",
+  "material": [
+    "Stone",
+    "Brick"
+  ],
+  "listed": "Grade II",
+  "closing_time": "02:00",
   "last_entry": "01:00",
   "entry_min": 0,
   "entry_max": 5,
+  "payment": "Card only",
+  "terrace": true,
+  "yard": true,
   "rooms": [
     {
       "name": "Attic Bar",
@@ -43,14 +51,6 @@
       "name": "Pub"
     }
   ],
-  "website": "https://fmbristol.co.uk/",
-  "listed": "Grade II",
-  "material": [
-    "Stone",
-    "Brick"
-  ],
-  "payment": "Card only",
-  "room_count": 2,
   "sources": [
     {
       "title": "Headfirst, The Full Moon & Attic Bar venue page",
