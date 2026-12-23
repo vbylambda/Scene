@@ -10,6 +10,7 @@ import { core, gather, points } from "../src/assets/map.js";
 import { suggest } from "../src/assets/search.js";
 import { closest, differs } from "../src/assets/desk.js";
 import { pack } from "../src/assets/numbers.js";
+import { fromAddress, hours, inOrder, nothing, passes, toAddress } from "../src/assets/venues.js";
 import { rowsOf } from "../src/assets/wall.js";
 import { aboutBody, capacityLine, capacityText, deskBody, homeBody, markdown, numbersBody, searchIndex, venueBody, venuesBody } from "../src/render.js";
 import { figures } from "../src/figures.js";
@@ -141,7 +142,7 @@ test("a venue in several categories shows in each but counts once, and old names
   assert.deepEqual(withTypesNow({ name: "Plain", type: "Pub or back room" }), { name: "Plain", type: "Pub" });
   const v = { slug: "ship", writing: "", facts }, venues = [v, { slug: "pub", writing: "", facts: { name: "Pub", type: "Pub", other_types: ["Nightclub"] } }], site = { sections: [], tagline: "" };
   for (const t of ["Nightclub", "Boat", "Late%20bar"]) assert.ok(venueBody({ v, venues, site, base: "/" }).includes(`/venues/?type=${t}"`), t);
-  assert.ok(venuesBody({ venues, site, base: "/" }).includes('data-type="Nightclub|Boat|Late bar"'));
+  assert.ok(venuesBody({ venues, site, base: "/" }).includes('"types":["Nightclub","Boat","Late bar"]'));
   const home = homeBody({ venues, site, base: "/", text: "" });
   assert.ok(home.includes("Nightclub <span>1</span>")); assert.equal(home.split('data-type="Nightclub"').length - 1, 1);
   assert.deepEqual(figures(venues).find((x) => x.text === "boat").who, [v]);
@@ -152,7 +153,7 @@ test("category names are plural for groups and counts, and links keep the plain 
   assert.ok(homeBody({ venues, site, base: "/", text: "" }).includes("Pubs <span>2</span>"));
   venues.forEach((v) => { v.facts.capacity = 100; }); assert.match(numbersBody({ venues, base: "/" }), /<b>200<.b> in pubs</);
   const list = venuesBody({ venues, site, base: "/" });
-  assert.ok(list.includes('<option value="Pub">Pubs</option><option value="Outdoor">Outdoor</option>')); assert.ok(list.includes('<span class="row-type">Pub, Outdoor</span>'));
+  assert.ok(list.includes('"Pub":"Pubs"')); assert.ok(list.includes('"Outdoor":"Outdoor"')); assert.ok(list.includes('<span class="row-type">Pub</span>'));
   for (const q of ["pub", "pubs"]) { const s = suggest(searchIndex(venues), q).find((x) => x.kind === "type"); assert.deepEqual([s.label, s.value], ["Pubs", "Pub"]); }
 });
 
@@ -245,4 +246,27 @@ test("the block of venues fills its rectangle, each by its size", () => {
   const boxes = pack([60, 30, 9, 1], 0, 0, 200, 100, (n) => n);
   for (const b of boxes) { assert.ok(Math.abs(b.w * b.h - b.i * 200) < 0.01); assert.ok(b.x >= -0.01 && b.y >= -0.01 && b.x + b.w <= 200.01 && b.y + b.h <= 100.01); }
   assert.equal(boxes.length, 4);
+});
+
+test("the list's filters pass, fail, or say they don't know", () => {
+  const v = { find: "The Crown Old City Techno Pubs", types: ["Pub"], area: "Old City", music: ["Techno"], closes: "03:00", entry: 0, capacity: 150, step: false, scores: { light: 1, sound: 3 } }, is = (f) => passes(v, { ...nothing(), ...f });
+  assert.equal(is({}), true); assert.equal(is({ q: "techno pubs" }), true); assert.equal(is({ q: "house" }), false);
+  assert.equal(is({ feel: { light: "low" } }), true); assert.equal(is({ feel: { sound: "high" } }), false); assert.equal(is({ feel: { mood: "high" } }), null);
+  assert.equal(is({ until: 3 }), true); assert.equal(is({ until: 4 }), false); assert.equal(is({ pay: "0" }), true); assert.equal(is({ least: "100", most: "150" }), true); assert.equal(is({ most: "149" }), false);
+  assert.equal(is({ step: true }), false); assert.equal(is({ smoke: true }), null); assert.equal(is({ smoke: true, step: true }), false, "a no beats a don't know");
+  assert.ok(hours("23:00") < hours("00:00") && hours("00:00") < hours("06:00")); assert.equal(hours("late"), null);
+});
+test("the list orders by a fact with unknowns last, and keeps A to Z for ties", () => {
+  const v = (id, capacity) => ({ id, capacity, scores: {} }), ids = (sort) => inOrder([v("a"), v("b", 100), v("c", 300), v("d", 100)], sort).map((x) => x.id).join("");
+  assert.equal(ids(""), "abcd"); assert.equal(ids("big"), "cbda"); assert.equal(ids("small"), "bdca"); assert.equal(ids("sound"), "abcd");
+});
+test("the list's address brings back the same filters, and nonsense in it is ignored", () => {
+  const known = { types: ["Pub"], areas: ["St Jude's"], music: ["Drum & bass"], scales: ["light", "sound"] };
+  const f = { ...nothing(), q: "a & b", type: "Pub", area: "St Jude's", music: "Drum & bass", feel: { light: "low" }, until: 4, pay: "0", most: "600", step: true, sort: "big" };
+  assert.deepEqual(fromAddress(toAddress(f), known), f); assert.equal(toAddress(nothing()), "");
+  assert.deepEqual(fromAddress("type=Nope&sort=toString&until=99&pay=-1&light=x&least=abc&step=1", known), nothing());
+});
+test("the venues page can't be broken by what is typed into a venue", () => {
+  const v = { slug: "x", writing: "", facts: { name: "X", type: "Pub", summary: "</script><b>x" } }, html = venuesBody({ venues: [v], site: { sections: [] }, base: "/" });
+  assert.doesNotMatch(html, /<b>x/); assert.match(JSON.parse(/id="venues-data">(.*)<\/script>/.exec(html)[1]).venues[0].find, /<\/script><b>x/);
 });
