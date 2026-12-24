@@ -95,7 +95,7 @@ test("a wrong key can't save", async () => { await assert.rejects(api(fakeGithub
 test("the whole site builds, and every link inside it works", async () => {
   const out = await mkdtemp(join(tmpdir(), "scene-"));
   try {
-    await build({ out, base: "/Scene/" });
+    await build({ out, base: "/scene/" });
     const venues = await loadVenues(), pages = ["", "venues/", "desk/", "numbers/", "about/", "edit/", ...venues.map((v) => `venues/${v.slug}/`)];
     const links = new Set();
     for (const p of pages) {
@@ -103,7 +103,7 @@ test("the whole site builds, and every link inside it works", async () => {
       assert.doesNotMatch(html, /undefined|\[object|NaN/, p);
       for (const [, h] of html.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) links.add(h);
     }
-    for (const l of links) { assert.ok(l.startsWith("/Scene/"), l); await readFile(join(out, l.slice(7), l.endsWith("/") ? "index.html" : "")); }
+    for (const l of links) { assert.ok(l.startsWith("/scene/"), l); await readFile(join(out, l.slice(7), l.endsWith("/") ? "index.html" : "")); }
   } finally { await rm(out, { recursive: true, force: true }); }
 });
 
